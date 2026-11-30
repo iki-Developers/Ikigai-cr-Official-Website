@@ -88,6 +88,10 @@
     .btn-cart-toggle:hover {
       background: rgba(197, 160, 89, 0.15);
     }
+    .btn-cart-toggle.pulse {
+      transform: scale(1.06);
+      background: rgba(197, 160, 89, 0.25);
+    }
     .cart-badge {
       background: var(--accent-gold);
       color: #070809;
@@ -121,7 +125,7 @@
     .hero-compact p {
       color: var(--text-muted);
       font-size: 0.9rem;
-      max-width: 680px;
+      max-width: 720px;
       margin: 0 auto;
     }
 
@@ -230,6 +234,9 @@
       border-color: #3a434f;
       background: #12161a;
     }
+    .dish-card.in-cart {
+      border-color: rgba(197, 160, 89, 0.45);
+    }
 
     .dish-top {
       display: flex;
@@ -239,7 +246,6 @@
       margin-bottom: 0.5rem;
     }
 
-    /* NUEVA TIPOGRAFÍA LORA PARA ALTA LEGIBILIDAD */
     .dish-title {
       font-family: var(--font-editorial);
       font-size: 1.15rem;
@@ -284,20 +290,22 @@
       margin-top: auto;
     }
 
+    /* PRECIO DISCRETO (SIN BOLD NI SÍMBOLO DE MONEDA) */
     .dish-price {
-      font-size: 1.15rem;
-      font-weight: 600;
-      color: var(--text-primary);
+      font-size: 1.02rem;
+      font-weight: 400;
+      color: #b4bcc4;
+      letter-spacing: 0.02em;
     }
 
     .btn-add {
       background: var(--accent-gold);
       color: #070809;
       border: none;
-      padding: 0.48rem 1rem;
+      padding: 0.48rem 1.05rem;
       border-radius: 4px;
       cursor: pointer;
-      font-weight: 700;
+      font-weight: 600;
       font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -305,6 +313,41 @@
     }
     .btn-add:hover { background: var(--accent-gold-hover); }
     .btn-add:active { transform: scale(0.97); }
+
+    /* SELECTOR DE CANTIDAD EN LÍNEA DENTRO DE LA TARJETA */
+    .card-qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      background: #171c22;
+      border: 1px solid var(--accent-gold);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .card-qty-btn {
+      background: transparent;
+      border: none;
+      color: var(--accent-gold);
+      width: 30px;
+      height: 30px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s;
+    }
+    .card-qty-btn:hover {
+      background: rgba(197, 160, 89, 0.18);
+    }
+    .card-qty-value {
+      padding: 0 0.65rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      min-width: 28px;
+      text-align: center;
+    }
 
     /* CARRITO LATERAL (DRAWER) */
     .cart-drawer {
@@ -369,8 +412,9 @@
       margin-bottom: 0.2rem;
     }
     .cart-item-info p {
-      font-size: 0.8rem;
-      color: var(--accent-gold);
+      font-size: 0.82rem;
+      font-weight: 400;
+      color: #b4bcc4;
     }
 
     .cart-item-controls {
@@ -392,7 +436,7 @@
     }
     .cart-item-qty {
       font-size: 0.85rem;
-      font-weight: 600;
+      font-weight: 500;
       min-width: 18px;
       text-align: center;
     }
@@ -412,7 +456,7 @@
       margin-bottom: 0.4rem;
     }
     .cart-subtotal span:first-child { color: var(--text-muted); font-size: 0.9rem; }
-    .cart-subtotal span:last-child { font-size: 1.3rem; font-weight: 600; color: var(--text-primary); }
+    .cart-subtotal span:last-child { font-size: 1.15rem; font-weight: 400; color: var(--text-primary); }
 
     .btn-checkout {
       width: 100%;
@@ -430,7 +474,6 @@
     }
     .btn-checkout:hover { background: var(--accent-gold-hover); }
 
-    /* BOTÓN SECUNDARIO SEGUIR COMPRANDO (UX MÓVIL) */
     .btn-continue-shopping {
       width: 100%;
       background: transparent;
@@ -483,7 +526,7 @@
     </a>
     <div class="header-actions">
       <a href="index.html" style="color: var(--text-muted); text-decoration: none; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em;">Inicio</a>
-      <button class="btn-cart-toggle" onclick="toggleCart()">
+      <button class="btn-cart-toggle" id="headerCartBtn" onclick="toggleCart()">
         <span>Mi Pedido</span>
         <span class="cart-badge" id="cartCount">0</span>
       </button>
@@ -494,7 +537,7 @@
   <section class="hero-compact">
     <span>Nutrición & Precisión</span>
     <h1>Selección Semanal Meal Prep</h1>
-    <p>Platillos empacados al vacío y calibrados al gramo. Entregas en el GAM los Domingos y Miércoles.</p>
+    <p>Platillos preparados al momento y calibrados al gramo. Entregas en el GAM los Domingos y Miércoles. Todos los precios están expresados en colones.</p>
   </section>
 
   <!-- BARRA DE CATEGORÍAS SIEMPRE VISIBLE (STICKY) -->
@@ -524,7 +567,7 @@
     <div class="cart-footer">
       <div class="cart-subtotal">
         <span>Subtotal</span>
-        <span id="cartSubtotal">₡0</span>
+        <span id="cartSubtotal">0</span>
       </div>
       <button class="btn-checkout" onclick="proceedToCheckout()">Completar Orden &rarr;</button>
       <button class="btn-continue-shopping" onclick="closeCart()">&larr; Seguir Comprando</button>
@@ -595,10 +638,27 @@
       }
     }
 
+    function getCartQty(dishId) {
+      const found = cart.find(item => String(item.id) === String(dishId));
+      return found ? found.qty : 0;
+    }
+
     function renderDishCard(dish) {
       const hasAllergens = dish.alergenos && dish.alergenos.trim() !== '' && dish.alergenos.trim().toLowerCase() !== 'ninguno';
+      const qtyInCart = getCartQty(dish.id);
+
+      const actionControlHTML = qtyInCart > 0
+        ? `
+          <div class="card-qty-stepper">
+            <button class="card-qty-btn" onclick="changeQty('${dish.id}', -1)" aria-label="Quitar uno">-</button>
+            <span class="card-qty-value">${qtyInCart}</span>
+            <button class="card-qty-btn" onclick="changeQty('${dish.id}', 1)" aria-label="Agregar uno">+</button>
+          </div>
+        `
+        : `<button class="btn-add" onclick="addToCart('${dish.id}')">+ Agregar</button>`;
+
       return `
-        <article class="dish-card">
+        <article class="dish-card ${qtyInCart > 0 ? 'in-cart' : ''}" id="card-${dish.id}">
           <div>
             <div class="dish-top">
               <h3 class="dish-title">${dish.nombre}</h3>
@@ -608,11 +668,34 @@
             ${hasAllergens ? `<div class="dish-allergens"><span>⚠️ Alérgenos:</span> <span>${dish.alergenos}</span></div>` : ''}
           </div>
           <div class="dish-footer">
-            <div class="dish-price">₡${Number(dish.precio).toLocaleString('es-CR')}</div>
-            <button class="btn-add" onclick="addToCart('${dish.id}')">+ Agregar</button>
+            <div class="dish-price">${Number(dish.precio).toLocaleString('es-CR')}</div>
+            <div id="action-${dish.id}">
+              ${actionControlHTML}
+            </div>
           </div>
         </article>
       `;
+    }
+
+    function updateSingleCardControl(dishId) {
+      const cardEl = document.getElementById(`card-${dishId}`);
+      const actionEl = document.getElementById(`action-${dishId}`);
+      if (!cardEl || !actionEl) return;
+
+      const qtyInCart = getCartQty(dishId);
+      cardEl.classList.toggle('in-cart', qtyInCart > 0);
+
+      if (qtyInCart > 0) {
+        actionEl.innerHTML = `
+          <div class="card-qty-stepper">
+            <button class="card-qty-btn" onclick="changeQty('${dishId}', -1)" aria-label="Quitar uno">-</button>
+            <span class="card-qty-value">${qtyInCart}</span>
+            <button class="card-qty-btn" onclick="changeQty('${dishId}', 1)" aria-label="Agregar uno">+</button>
+          </div>
+        `;
+      } else {
+        actionEl.innerHTML = `<button class="btn-add" onclick="addToCart('${dishId}')">+ Agregar</button>`;
+      }
     }
 
     function renderMenu(filter) {
@@ -657,6 +740,13 @@
       `;
     }
 
+    function pulseHeaderCart() {
+      const btn = document.getElementById('headerCartBtn');
+      if (!btn) return;
+      btn.classList.add('pulse');
+      setTimeout(() => btn.classList.remove('pulse'), 250);
+    }
+
     function addToCart(dishId) {
       const product = catalog.find(p => String(p.id) === String(dishId));
       if (!product) return;
@@ -674,8 +764,10 @@
       }
 
       saveCart();
+      updateSingleCardControl(dishId);
       updateCartUI();
-      openCart();
+      pulseHeaderCart();
+      // Intencionalmente NO abrimos el carrito lateral para no interrumpir la navegación
     }
 
     function changeQty(dishId, delta) {
@@ -688,7 +780,9 @@
       }
 
       saveCart();
+      updateSingleCardControl(dishId);
       updateCartUI();
+      pulseHeaderCart();
     }
 
     function saveCart() {
@@ -704,7 +798,7 @@
       const subtotal = cart.reduce((acc, item) => acc + (item.precio * item.qty), 0);
 
       countBadge.textContent = totalItems;
-      subtotalEl.textContent = `₡${subtotal.toLocaleString('es-CR')}`;
+      subtotalEl.textContent = subtotal.toLocaleString('es-CR');
 
       if (cart.length === 0) {
         container.innerHTML = `<p style="text-align: center; color: var(--text-muted); margin-top: 3rem;">El carrito está vacío.</p>`;
@@ -715,7 +809,7 @@
         <div class="cart-item">
           <div class="cart-item-info">
             <h4>${item.nombre}</h4>
-            <p>₡${(item.precio * item.qty).toLocaleString('es-CR')}</p>
+            <p>${(item.precio * item.qty).toLocaleString('es-CR')}</p>
           </div>
           <div class="cart-item-controls">
             <button class="btn-qty" onclick="changeQty('${item.id}', -1)">-</button>
