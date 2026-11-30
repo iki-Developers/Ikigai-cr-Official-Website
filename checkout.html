@@ -473,35 +473,39 @@
     <div class="checkout-layout">
       <!-- COLUMNA IZQUIERDA: FORMULARIO -->
       <div>
-        <!-- BLOQUE DE ACCESO OPCIONAL CON OTP -->
+        <!-- BLOQUE DE ACCESO / CREAR CUENTA CON OTP -->
         <div class="login-banner" id="authBanner">
           <div class="login-banner-top" id="guestPromptRow">
-            <p>¿Ya ordenaste antes? Inicia sesión con tu correo para autocompletar tus datos.</p>
-            <button type="button" class="btn-outline-gold" onclick="toggleOtpBox()">Iniciar Sesión</button>
+            <p>Guarda tu dirección para futuros pedidos o autocompleta tus datos si ya tienes cuenta.</p>
+            <button type="button" class="btn-outline-gold" onclick="toggleOtpBox()">Crear cuenta / Iniciar sesión</button>
           </div>
 
           <div class="otp-inline-box" id="otpInlineBox">
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.65rem;">
+              Ingresa tu correo. Si es tu primera vez, crearemos tu perfil automáticamente al verificar el código.
+            </p>
             <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
               <input type="email" id="otpEmailInput" placeholder="tu@correo.com" style="flex: 1; min-width: 200px;">
               <button type="button" class="btn-outline-gold" id="btnSendOtp" onclick="requestOtpCode()">Enviar Código</button>
             </div>
             <div id="otpVerifyRow" style="display: none; margin-top: 0.7rem; gap: 0.6rem; flex-wrap: wrap;">
               <input type="text" id="otpCodeInput" placeholder="Código de 6 dígitos" maxlength="6" style="flex: 1; min-width: 160px;">
-              <button type="button" class="btn-outline-gold" onclick="verifyOtpCode()">Verificar</button>
+              <button type="button" class="btn-outline-gold" onclick="verifyOtpCode()">Verificar y continuar</button>
             </div>
-            <p id="otpMessage" style="font-size: 0.78rem; color: var(--accent-gold); margin-top: 0.5rem;"></p>
+            <p id="otpMessage" style="font-size: 0.8rem; color: var(--accent-gold); margin-top: 0.6rem;"></p>
           </div>
 
-          <!-- VISTA CUANDO YA INICIÓ SESIÓN -->
+          <!-- VISTA CUANDO YA INICIÓ SESIÓN / CREÓ CUENTA -->
           <div id="loggedUserRow" style="display: none;">
-            <p style="color: var(--success); font-size: 0.86rem;">Sesión iniciada como <strong id="loggedUserEmail"></strong></p>
+            <p style="color: var(--success); font-size: 0.86rem;">Cuenta activa: <strong id="loggedUserEmail"></strong></p>
             <div class="logged-actions-bar">
-              <a href="perfil.html?from=checkout" class="btn-subtle">Editar datos de mi perfil</a>
+              <a href="perfil.html?from=checkout" class="btn-subtle">Completar / Editar datos de mi perfil</a>
               <button type="button" class="btn-subtle" onclick="enableOneTimeOverride()">Usar dirección alternativa (solo esta orden)</button>
               <button type="button" class="btn-subtle" onclick="logoutSession()" style="color: var(--text-muted);">Cerrar sesión</button>
             </div>
           </div>
         </div>
+
 
         <!-- DATOS DE CONTACTO -->
         <section class="card-box">
@@ -963,19 +967,49 @@
       document.getElementById('otpInlineBox').classList.toggle('open');
     }
 
+    // Coloca aquí el número de WhatsApp de Ikigai con código de país (ej. 50688888888)
+    const WHATSAPP_NUMBER = "50688888888";
+
     async function requestOtpCode() {
       const email = document.getElementById('otpEmailInput').value.trim();
       const msgEl = document.getElementById('otpMessage');
-      if (!email) return;
+      const btnSend = document.getElementById('btnSendOtp');
+      if (!email) {
+        msgEl.style.color = 'var(--danger)';
+        msgEl.textContent = 'Por favor ingresa tu correo electrónico.';
+        return;
+      }
 
+      btnSend.disabled = true;
+      msgEl.style.color = 'var(--text-muted)';
       msgEl.textContent = 'Enviando código de seguridad...';
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        body: JSON.stringify({ action: 'requestOTP', email })
-      });
-      const data = await res.json();
-      msgEl.textContent = data.message || 'Código enviado.';
-      document.getElementById('otpVerifyRow').style.display = 'flex';
+
+      const waText = encodeURIComponent(`Hola Ikigai, tuve un inconveniente al solicitar mi código de acceso con el correo ${email}.`);
+      const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`;
+      const errorHtml = `<span style="color: var(--danger);">Error al enviar el código - <a href="${waLink}" target="_blank" rel="noopener" style="color: var(--accent-gold); text-decoration: underline;">Contacta a Ikigai al WhatsApp</a></span>`;
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          body: JSON.stringify({ action: 'requestOTP', email })
+        });
+        const data = await res.json();
+
+        if (data.status === 'success') {
+          msgEl.style.color = 'var(--accent-gold)';
+          msgEl.textContent = data.message || 'Te enviamos un código de 6 dígitos a tu correo.';
+          document.getElementById('otpVerifyRow').style.display = 'flex';
+        } else if (data.status === 'email_error') {
+          msgEl.innerHTML = errorHtml;
+        } else {
+          msgEl.style.color = 'var(--danger)';
+          msgEl.textContent = data.message || 'No se pudo procesar la solicitud.';
+        }
+      } catch (err) {
+        msgEl.innerHTML = errorHtml;
+      } finally {
+        btnSend.disabled = false;
+      }
     }
 
     async function verifyOtpCode() {
