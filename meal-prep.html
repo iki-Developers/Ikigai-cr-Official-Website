@@ -176,10 +176,50 @@
       box-shadow: 0 2px 10px rgba(197, 160, 89, 0.3);
     }
 
+    /* ENLACE SUTIL PARA VACIAR CARRITO (TEXTO SUBRAYADO + BASURERO) */
+    .clear-cart-bar {
+      max-width: 1200px;
+      margin: 1.1rem auto -0.6rem;
+      padding: 0 1.5rem;
+      text-align: center;
+      display: none; /* Se muestra solo cuando hay platillos en el carrito */
+    }
+    .clear-cart-bar.visible {
+      display: block;
+    }
+    .link-clear-cart {
+      background: none;
+      border: none;
+      color: #7c848d;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 400;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.4rem;
+      transition: color 0.2s;
+    }
+    .link-clear-cart span {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .link-clear-cart:hover {
+      color: #c2c8cf;
+    }
+    .link-clear-cart svg {
+      width: 13px;
+      height: 13px;
+      stroke: currentColor;
+      flex-shrink: 0;
+    }
+
     /* CONTENEDOR PRINCIPAL DEL MENÚ */
     .container {
       max-width: 1200px;
-      margin: 2.2rem auto 0;
+      margin: 2rem auto 0;
       padding: 0 1.5rem;
     }
 
@@ -442,7 +482,7 @@
     }
 
     .cart-footer {
-      padding: 1.4rem 1.8rem 1.8rem;
+      padding: 1.4rem 1.8rem 1.5rem;
       border-top: 1px solid var(--border-subtle);
       background: #0a0d10;
       display: flex;
@@ -492,6 +532,15 @@
       border-color: var(--accent-gold);
       color: var(--accent-gold);
       background: rgba(197, 160, 89, 0.06);
+    }
+
+    .drawer-clear-wrapper {
+      text-align: center;
+      margin-top: 0.25rem;
+      display: none;
+    }
+    .drawer-clear-wrapper.visible {
+      display: block;
     }
 
     .cart-overlay {
@@ -547,6 +596,20 @@
     </div>
   </nav>
 
+  <!-- ENLACE SUTIL DE VACIAR CARRITO (DEBAJO DE CATEGORÍAS) -->
+  <div class="clear-cart-bar" id="topClearCartBar">
+    <button type="button" class="link-clear-cart" onclick="clearCart()">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="3 6 5 6 21 6"></polyline>
+        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+        <path d="M10 11v6"></path>
+        <path d="M14 11v6"></path>
+        <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+      </svg>
+      <span>Vaciar carrito</span>
+    </button>
+  </div>
+
   <!-- CONTENEDOR DE SECCIONES Y PLATILLOS -->
   <main class="container" id="menuContainer">
     <div style="text-align: center; color: var(--text-muted); padding: 3rem;">
@@ -571,6 +634,20 @@
       </div>
       <button class="btn-checkout" onclick="proceedToCheckout()">Completar Orden &rarr;</button>
       <button class="btn-continue-shopping" onclick="closeCart()">&larr; Seguir Comprando</button>
+      
+      <!-- ENLACE SUTIL DE VACIAR CARRITO (PIE DEL CARRITO) -->
+      <div class="drawer-clear-wrapper" id="drawerClearCartBar">
+        <button type="button" class="link-clear-cart" onclick="clearCart()">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+            <path d="M10 11v6"></path>
+            <path d="M14 11v6"></path>
+            <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+          </svg>
+          <span>Vaciar carrito</span>
+        </button>
+      </div>
     </div>
   </aside>
 
@@ -767,7 +844,6 @@
       updateSingleCardControl(dishId);
       updateCartUI();
       pulseHeaderCart();
-      // Intencionalmente NO abrimos el carrito lateral para no interrumpir la navegación
     }
 
     function changeQty(dishId, delta) {
@@ -785,6 +861,16 @@
       pulseHeaderCart();
     }
 
+    function clearCart() {
+      if (cart.length === 0) return;
+      if (!confirm("¿Deseas vaciar todos los platillos de tu carrito?")) return;
+
+      cart = [];
+      saveCart();
+      renderMenu(currentFilter);
+      updateCartUI();
+    }
+
     function saveCart() {
       localStorage.setItem('ikigai_cart', JSON.stringify(cart));
     }
@@ -793,6 +879,8 @@
       const countBadge = document.getElementById('cartCount');
       const container = document.getElementById('cartItemsContainer');
       const subtotalEl = document.getElementById('cartSubtotal');
+      const topClearBar = document.getElementById('topClearCartBar');
+      const drawerClearBar = document.getElementById('drawerClearCartBar');
 
       const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
       const subtotal = cart.reduce((acc, item) => acc + (item.precio * item.qty), 0);
@@ -800,7 +888,12 @@
       countBadge.textContent = totalItems;
       subtotalEl.textContent = subtotal.toLocaleString('es-CR');
 
-      if (cart.length === 0) {
+      // Mostrar u ocultar los enlaces sutiles de "Vaciar carrito" según si hay ítems
+      const hasItems = cart.length > 0;
+      if (topClearBar) topClearBar.classList.toggle('visible', hasItems);
+      if (drawerClearBar) drawerClearBar.classList.toggle('visible', hasItems);
+
+      if (!hasItems) {
         container.innerHTML = `<p style="text-align: center; color: var(--text-muted); margin-top: 3rem;">El carrito está vacío.</p>`;
         return;
       }
