@@ -269,7 +269,7 @@
     }
     .checkbox-row span { font-size: 0.86rem; color: var(--text-primary); }
 
-    /* BUSCADOR INTELIGENTE PHOTON + MAPA LIMPIO */
+    /* BUSCADOR HÍBRIDO (PHOTON + NOMINATIM) + MAPA LIMPIO */
     .map-search-wrapper {
       position: relative;
       margin-bottom: 0.55rem;
@@ -288,7 +288,7 @@
       border-top: none;
       border-radius: 0 0 6px 6px;
       z-index: 60;
-      max-height: 230px;
+      max-height: 240px;
       overflow-y: auto;
       display: none;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.78);
@@ -326,7 +326,6 @@
       z-index: 10;
       background: #dcd8d0;
     }
-    /* Tono cálido suave tipo papel pergamino moderno (sin blanco encandilante, súper legible) */
     .map-tiles-soft {
       filter: brightness(87%) contrast(95%) sepia(14%) saturate(85%);
     }
@@ -603,7 +602,7 @@
               <textarea id="inpSenas" rows="2" placeholder="Color de portón, puntos de referencia, instrucciones para el mensajero..."></textarea>
             </div>
 
-            <!-- BUSCADOR INTELIGENTE PHOTON + MAPA OPENSTREETMAP (SIN API KEY) -->
+            <!-- BUSCADOR HÍBRIDO PHOTON + NOMINATIM + MAPA OPENSTREETMAP -->
             <div class="form-group" style="margin-top: 1rem;">
               <label for="inpMapSearch">Ubicación Exacta en el Mapa (Obligatorio para Delivery) *</label>
               
@@ -832,7 +831,7 @@
     }
 
     // =========================================================================
-    // MAPA OPENSTREETMAP OFICIAL (100% GRATIS SIN API KEY) + BUSCADOR PHOTON
+    // MAPA OPENSTREETMAP OFICIAL + BUSCADOR HÍBRIDO (PHOTON + NOMINATIM)
     // =========================================================================
     function initMap() {
       map = L.map('mapContainer').setView([9.9333, -84.0833], 13);
@@ -864,7 +863,7 @@
       if (targetZoom !== null && targetZoom !== undefined) {
         map.setView([selectedLat, selectedLng], targetZoom);
       } else {
-        map.panTo([selectedLat, selectedLng]); // Mantiene el zoom estático
+        map.panTo([selectedLat, selectedLng]); // Zoom estático
       }
 
       const statusEl = document.getElementById('mapStatusText');
@@ -885,73 +884,86 @@
         document.getElementById('mapSearchResults').classList.remove('open');
         return;
       }
-      searchDebounceTimer = setTimeout(() => executeFuzzyMapSearch(val), 320);
+      searchDebounceTimer = setTimeout(() => executeHybridMapSearch(val), 360);
     }
 
     function triggerImmediateSearch() {
       clearTimeout(searchDebounceTimer);
       const val = document.getElementById('inpMapSearch').value.trim();
-      if (val.length >= 2) executeFuzzyMapSearch(val);
+      if (val.length >= 2) executeHybridMapSearch(val);
     }
 
-    async function executeFuzzyMapSearch(rawQuery) {
+    async function executeHybridMapSearch(rawQuery) {
       const resultsBox = document.getElementById('mapSearchResults');
-      resultsBox.innerHTML = `<div class="map-result-item"><span class="map-result-sub">Buscando ubicaciones cercanas...</span></div>`;
+      resultsBox.innerHTML = `<div class="map-result-item"><span class="map-result-sub">Buscando ubicaciones en Costa Rica...</span></div>`;
       resultsBox.classList.add('open');
 
       const strippedQuery = cleanCostaRicaPrefixes(rawQuery);
-      const cantonHint = document.getElementById('selCanton').value || document.getElementById('selProvincia').value || '';
       const center = map ? map.getCenter() : { lat: 9.9333, lng: -84.0833 };
 
-      try {
-        const searchTerm = cantonHint ? `${strippedQuery} ${cantonHint} Costa Rica` : `${strippedQuery} Costa Rica`;
-        const photonUrl = `https://photon.komoot.io/api/?q=${encodeURIComponent(searchTerm)}&lat=${center.lat}&lon=${center.lng}&limit=8`;
-
-        const res = await fetch(photonUrl);
-        const geojson = await res.json();
-
-        let features = (geojson.features || []).filter(f => {
-          const [lon, lat] = f.geometry.coordinates;
-          return lat >= 8.0 && lat <= 11.3 && lon >= -86.0 && lon <= -82.5;
-        });
-
-        if (features.length === 0 && cantonHint) {
-          const fallbackUrl = `https://photon.komoot.io/api/?q=${encodeURIComponent(strippedQuery + ' Costa Rica')}&lat=${center.lat}&lon=${center.lng}&limit=8`;
-          const res2 = await fetch(fallbackUrl);
-          const geojson2 = await res2.json();
-          features = (geojson2.features || []).filter(f => {
+      // Ejecutamos Photon (difuso) y Nominatim (exhaustivo en condominios privados) en paralelo
+      const photonPromise = fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(strippedQuery + ' Costa Rica')}&lat=${center.lat}&lon=${center.lng}&limit=6`)
+        .then(r => r.json())
+        .then(geo => (geo.features || [])
+          .filter(f => {
             const [lon, lat] = f.geometry.coordinates;
             return lat >= 8.0 && lat <= 11.3 && lon >= -86.0 && lon <= -82.5;
+          })
+          .map(f => {
+            const [lon, lat] = f.geometry.coordinates;
+            const p = f.properties || {};
+            const title = p.name || p.street || strippedQuery;
+            const sub = [p.street, p.district || p.suburb, p.city || p.county, p.state]
+              .filter((v, idx, arr) => v && v !== title && arr.indexOf(v) === idx)
+              .join(', ');
+            return { lat: Number(lat), lon: Number(lon), title, sub: sub || 'Costa Rica' };
+          })
+        );
+
+      const nominatimPromise = fetch(`https://nominatim.openstreetmap.org/search?format=json&countrycodes=cr&limit=6&q=${encodeURIComponent(strippedQuery)}`, {
+        headers: { 'Accept-Language': 'es' }
+      })
+        .then(r => r.json())
+        .then(arr => (arr || []).map(item => {
+          const parts = String(item.display_name || '').split(',');
+          const title = parts[0].trim();
+          const sub = parts.slice(1, 4).map(s => s.trim()).filter(Boolean).join(', ');
+          return { lat: Number(item.lat), lon: Number(item.lon), title, sub: sub || 'Costa Rica' };
+        }));
+
+      const settled = await Promise.allSettled([nominatimPromise, photonPromise]);
+      const combined = [];
+
+      settled.forEach(res => {
+        if (res.status === 'fulfilled' && Array.isArray(res.value)) {
+          res.value.forEach(candidate => {
+            // Evitar duplicados si ambos motores devuelven exactamente el mismo punto (< 80m)
+            const isDup = combined.some(existing =>
+              Math.abs(existing.lat - candidate.lat) < 0.0008 &&
+              Math.abs(existing.lon - candidate.lon) < 0.0008
+            );
+            if (!isDup) combined.push(candidate);
           });
         }
+      });
 
-        if (features.length === 0) {
-          resultsBox.innerHTML = `<div class="map-result-item"><span class="map-result-sub">No se encontró "${rawQuery}". Busca el distrito o calle principal y mueve el pin manualmente.</span></div>`;
-          return;
-        }
-
-        resultsBox.innerHTML = features.map(f => {
-          const [lon, lat] = f.geometry.coordinates;
-          const p = f.properties || {};
-          const title = p.name || p.street || strippedQuery;
-          const subtitle = [p.street, p.district || p.suburb, p.city || p.county, p.state]
-            .filter((v, idx, arr) => v && v !== title && arr.indexOf(v) === idx)
-            .join(', ');
-
-          const safeTitle = title.replace(/'/g, "\\'");
-          return `
-            <div class="map-result-item" onclick="selectFuzzyPlace(${lat}, ${lon}, '${safeTitle}')">
-              <span class="map-result-title">${title}</span>
-              <span class="map-result-sub">${subtitle || 'Costa Rica'}</span>
-            </div>
-          `;
-        }).join('');
-      } catch (err) {
-        resultsBox.innerHTML = `<div class="map-result-item"><span class="map-result-sub" style="color:var(--danger);">Error al buscar. Marca el punto directamente en el mapa.</span></div>`;
+      if (combined.length === 0) {
+        resultsBox.innerHTML = `<div class="map-result-item"><span class="map-result-sub">No se encontró "${rawQuery}". Busca el distrito o calle cercana y mueve el pin manualmente.</span></div>`;
+        return;
       }
+
+      resultsBox.innerHTML = combined.slice(0, 8).map(place => {
+        const safeTitle = place.title.replace(/'/g, "\\'");
+        return `
+          <div class="map-result-item" onclick="selectHybridPlace(${place.lat}, ${place.lon}, '${safeTitle}')">
+            <span class="map-result-title">${place.title}</span>
+            <span class="map-result-sub">${place.sub}</span>
+          </div>
+        `;
+      }).join('');
     }
 
-    function selectFuzzyPlace(lat, lon, title) {
+    function selectHybridPlace(lat, lon, title) {
       document.getElementById('mapSearchResults').classList.remove('open');
       document.getElementById('inpMapSearch').value = title;
       setMapPin(lat, lon, 16);
