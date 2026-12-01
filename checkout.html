@@ -326,7 +326,7 @@
       z-index: 10;
       background: #dcd8d0;
     }
-    /* Tono cálido suave tipo papel pergamino moderno (cero blanco encandilante, súper legible) */
+    /* Tono cálido suave tipo papel pergamino moderno (sin blanco encandilante, súper legible) */
     .map-tiles-soft {
       filter: brightness(87%) contrast(95%) sepia(14%) saturate(85%);
     }
@@ -603,7 +603,7 @@
               <textarea id="inpSenas" rows="2" placeholder="Color de portón, puntos de referencia, instrucciones para el mensajero..."></textarea>
             </div>
 
-            <!-- BUSCADOR INTELIGENTE PHOTON + MAPA INTERACTIVO -->
+            <!-- BUSCADOR INTELIGENTE PHOTON + MAPA OPENSTREETMAP (SIN API KEY) -->
             <div class="form-group" style="margin-top: 1rem;">
               <label for="inpMapSearch">Ubicación Exacta en el Mapa (Obligatorio para Delivery) *</label>
               
@@ -832,13 +832,12 @@
     }
 
     // =========================================================================
-    // MAPA GRATUITO CON ESTÉTICA SUAVE + BUSCADOR DIFUSO PHOTON (ABREVIACIONES CR)
+    // MAPA OPENSTREETMAP OFICIAL (100% GRATIS SIN API KEY) + BUSCADOR PHOTON
     // =========================================================================
     function initMap() {
       map = L.map('mapContainer').setView([9.9333, -84.0833], 13);
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-        attribution: '&copy; OpenStreetMap &copy; CARTO',
-        subdomains: 'abcd',
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors',
         maxZoom: 19,
         className: 'map-tiles-soft'
       }).addTo(map);
@@ -873,7 +872,6 @@
       statusEl.classList.add('pinned');
     }
 
-    // Normaliza prefijos comunes en CR para evitar fallos entre "Condominio" vs "Cond."
     function cleanCostaRicaPrefixes(rawText) {
       return rawText
         .replace(/^(condominio|cond\.|cond|residencial|res\.|res|urbanización|urbanizacion|urb\.|urb|torre|edificio|barrio)\s+/i, '')
@@ -906,20 +904,17 @@
       const center = map ? map.getCenter() : { lat: 9.9333, lng: -84.0833 };
 
       try {
-        // Consultamos Photon (autocompletado difuso gratuito) con la frase limpia + contexto de Costa Rica
         const searchTerm = cantonHint ? `${strippedQuery} ${cantonHint} Costa Rica` : `${strippedQuery} Costa Rica`;
         const photonUrl = `https://photon.komoot.io/api/?q=${encodeURIComponent(searchTerm)}&lat=${center.lat}&lon=${center.lng}&limit=8`;
 
         const res = await fetch(photonUrl);
         const geojson = await res.json();
 
-        // Filtramos resultados dentro de Costa Rica (lat 8.0 a 11.3, lon -86.0 a -82.5)
         let features = (geojson.features || []).filter(f => {
           const [lon, lat] = f.geometry.coordinates;
           return lat >= 8.0 && lat <= 11.3 && lon >= -86.0 && lon <= -82.5;
         });
 
-        // Si Photon no devolvió nada con el cantón pegado, reintentamos solo con el nombre limpio
         if (features.length === 0 && cantonHint) {
           const fallbackUrl = `https://photon.komoot.io/api/?q=${encodeURIComponent(strippedQuery + ' Costa Rica')}&lat=${center.lat}&lon=${center.lng}&limit=8`;
           const res2 = await fetch(fallbackUrl);
