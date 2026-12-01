@@ -159,7 +159,7 @@
       outline: none;
       border-color: var(--accent-gold);
     }
-    input:disabled {
+    input:disabled, select:disabled, textarea:disabled {
       opacity: 0.6;
       cursor: not-allowed;
     }
@@ -343,16 +343,20 @@
         
         <div class="form-grid">
           <div class="form-group">
-            <label for="profTelefono">Teléfono (Identificador de cuenta)</label>
-            <input type="tel" id="profTelefono" disabled>
+            <label for="profNombre">Nombre *</label>
+            <input type="text" id="profNombre" placeholder="Tu nombre">
+          </div>
+          <div class="form-group">
+            <label for="profApellidos">Apellidos *</label>
+            <input type="text" id="profApellidos" placeholder="Tus apellidos">
+          </div>
+          <div class="form-group">
+            <label for="profTelefono">Teléfono / WhatsApp *</label>
+            <input type="tel" id="profTelefono" placeholder="8888-8888">
           </div>
           <div class="form-group">
             <label for="profEmail">Correo Electrónico *</label>
             <input type="email" id="profEmail" placeholder="correo@ejemplo.com">
-          </div>
-          <div class="form-group full">
-            <label for="profNombre">Nombre Completo *</label>
-            <input type="text" id="profNombre" placeholder="Tu nombre completo">
           </div>
 
           <div class="form-group">
@@ -444,7 +448,6 @@
       initMap();
 
       try {
-        // Cargar zonas activas y datos del perfil en paralelo
         const [zonesRes, profRes] = await Promise.all([
           fetch(`${API_URL}?action=getDeliveryZones`).then(r => r.json()),
           fetch(API_URL, {
@@ -537,6 +540,7 @@
       document.getElementById('profTelefono').value = p.telefono || '';
       document.getElementById('profEmail').value = p.email || '';
       document.getElementById('profNombre').value = p.nombre || '';
+      document.getElementById('profApellidos').value = p.apellidos || '';
 
       if (p.provincia) {
         document.getElementById('selProvincia').value = p.provincia;
@@ -603,6 +607,8 @@
 
     async function saveProfile() {
       const nombre = document.getElementById('profNombre').value.trim();
+      const apellidos = document.getElementById('profApellidos').value.trim();
+      const telefono = document.getElementById('profTelefono').value.trim();
       const email = document.getElementById('profEmail').value.trim();
       const provincia = document.getElementById('selProvincia').value;
       const canton = document.getElementById('selCanton').value;
@@ -613,8 +619,8 @@
       const senas = document.getElementById('profSenas').value.trim();
       const mapsUrl = (selectedLat && selectedLng) ? `https://www.google.com/maps?q=${selectedLat},${selectedLng}` : "";
 
-      if (!nombre || !email) {
-        alert("Por favor completa tu nombre y correo electrónico.");
+      if (!nombre || !apellidos || !telefono || !email) {
+        alert("Por favor completa tu nombre, apellidos, teléfono y correo electrónico.");
         return;
       }
       if (esCondominio && !condominioCasa) {
@@ -635,7 +641,7 @@
             action: 'updateProfile',
             token: sessionToken,
             profile: {
-              nombre, email, provincia, canton, distrito,
+              nombre, apellidos, telefono, email, provincia, canton, distrito,
               esCondominio, condominioCasa, senas, mapsUrl
             }
           })
