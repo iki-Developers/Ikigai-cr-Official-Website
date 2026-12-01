@@ -9,7 +9,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=Lora:wght@500;600&display=swap" rel="stylesheet">
   
-  <!-- Leaflet CSS & JS para el mapa interactivo -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 
@@ -189,6 +188,10 @@
       border: 1px solid #2a323d;
       margin-top: 0.4rem;
       z-index: 10;
+      background: #0b0e11;
+    }
+    .map-tiles-dark {
+      filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(92%);
     }
     .map-helper {
       display: flex;
@@ -565,11 +568,13 @@
       }
     }
 
+    // MAPA INTERACTIVO (OpenStreetMap sin API Key + Modo Oscuro CSS)
     function initMap() {
       map = L.map('mapContainer').setView([9.9333, -84.0833], 12);
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-        attribution: '&copy; OpenStreetMap',
-        maxZoom: 19
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors',
+        maxZoom: 19,
+        className: 'map-tiles-dark'
       }).addTo(map);
 
       map.on('click', function(e) {
