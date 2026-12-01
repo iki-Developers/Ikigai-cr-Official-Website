@@ -73,9 +73,7 @@
       padding: 0 1.5rem;
     }
 
-    .page-header {
-      margin-bottom: 2rem;
-    }
+    .page-header { margin-bottom: 2rem; }
     .page-header span {
       font-size: 0.72rem;
       text-transform: uppercase;
@@ -133,10 +131,7 @@
       gap: 1rem;
       flex-wrap: wrap;
     }
-    .login-banner p {
-      font-size: 0.86rem;
-      color: #d0d6dc;
-    }
+    .login-banner p { font-size: 0.86rem; color: #d0d6dc; }
     .btn-outline-gold {
       background: transparent;
       border: 1px solid var(--accent-gold);
@@ -150,9 +145,7 @@
       cursor: pointer;
       transition: all 0.2s;
     }
-    .btn-outline-gold:hover {
-      background: rgba(197, 160, 89, 0.14);
-    }
+    .btn-outline-gold:hover { background: rgba(197, 160, 89, 0.14); }
 
     .otp-inline-box {
       margin-top: 1rem;
@@ -219,12 +212,9 @@
       outline: none;
       border-color: var(--accent-gold);
     }
-    select:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
+    select:disabled { opacity: 0.55; cursor: not-allowed; }
 
-    /* SELECTOR MODALIDAD (DELIVERY VS RETIRO) */
+    /* SELECTOR MODALIDAD */
     .modality-switch {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -250,10 +240,7 @@
       color: var(--text-primary);
       margin-bottom: 0.15rem;
     }
-    .modality-option span {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-    }
+    .modality-option span { font-size: 0.76rem; color: var(--text-muted); }
 
     /* VENTANA DE ENTREGA AUTOMÁTICA */
     .delivery-window-badge {
@@ -263,15 +250,8 @@
       padding: 0.85rem 1rem;
       margin-bottom: 1.2rem;
     }
-    .delivery-window-badge strong {
-      color: var(--accent-gold);
-      font-size: 0.9rem;
-      display: block;
-    }
-    .delivery-window-badge small {
-      color: var(--text-muted);
-      font-size: 0.76rem;
-    }
+    .delivery-window-badge strong { color: var(--accent-gold); font-size: 0.9rem; display: block; }
+    .delivery-window-badge small { color: var(--text-muted); font-size: 0.76rem; }
 
     /* CHECKBOX CONDOMINIO */
     .checkbox-row {
@@ -287,15 +267,12 @@
       accent-color: var(--accent-gold);
       cursor: pointer;
     }
-    .checkbox-row span {
-      font-size: 0.86rem;
-      color: var(--text-primary);
-    }
+    .checkbox-row span { font-size: 0.86rem; color: var(--text-primary); }
 
-    /* BUSCADOR Y MAPA INTERACTIVO CLEAN SLATE */
+    /* BUSCADOR INTELIGENTE PHOTON + MAPA LIMPIO */
     .map-search-wrapper {
       position: relative;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.55rem;
     }
     .map-search-bar {
       display: flex;
@@ -309,18 +286,16 @@
       background: #141920;
       border: 1px solid #2e3744;
       border-top: none;
-      border-radius: 0 0 5px 5px;
-      z-index: 50;
-      max-height: 210px;
+      border-radius: 0 0 6px 6px;
+      z-index: 60;
+      max-height: 230px;
       overflow-y: auto;
       display: none;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.78);
     }
     .map-search-results.open { display: block; }
     .map-result-item {
       padding: 0.65rem 0.9rem;
-      font-size: 0.82rem;
-      color: var(--text-primary);
       border-bottom: 1px solid #1f2630;
       cursor: pointer;
       transition: background 0.15s;
@@ -328,20 +303,32 @@
     .map-result-item:last-child { border-bottom: none; }
     .map-result-item:hover {
       background: rgba(197, 160, 89, 0.14);
-      color: var(--accent-gold);
+    }
+    .map-result-title {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+    .map-result-item:hover .map-result-title { color: var(--accent-gold); }
+    .map-result-sub {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 0.1rem;
     }
 
     #mapContainer {
       width: 100%;
-      height: 290px;
+      height: 300px;
       border-radius: 5px;
       border: 1px solid #2a323d;
       z-index: 10;
-      background: #d8dce0;
+      background: #dcd8d0;
     }
-    /* Tono neutro cálido/pizarra suave (sin blanco encandilante y con máxima legibilidad de calles) */
-    .map-tiles-clean {
-      filter: grayscale(35%) brightness(88%) contrast(96%) sepia(8%);
+    /* Tono cálido suave tipo papel pergamino moderno (cero blanco encandilante, súper legible) */
+    .map-tiles-soft {
+      filter: brightness(87%) contrast(95%) sepia(14%) saturate(85%);
     }
     .map-helper {
       display: flex;
@@ -351,17 +338,11 @@
       gap: 0.5rem;
       flex-wrap: wrap;
     }
-    .map-status {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-    }
+    .map-status { font-size: 0.76rem; color: var(--text-muted); }
     .map-status.pinned { color: var(--success); }
 
     /* RESUMEN DE ORDEN Y CÓDIGOS */
-    .summary-sticky {
-      position: sticky;
-      top: 96px;
-    }
+    .summary-sticky { position: sticky; top: 96px; }
     .summary-item {
       display: flex;
       justify-content: space-between;
@@ -374,7 +355,6 @@
     .summary-item-name { color: var(--text-primary); }
     .summary-item-price { color: #b4bcc4; font-weight: 400; white-space: nowrap; }
 
-    /* MÓDULO ¿TIENES UN CÓDIGO? */
     .promo-box {
       margin: 1.1rem 0;
       padding: 0.9rem;
@@ -391,16 +371,9 @@
       text-decoration: underline;
       text-underline-offset: 3px;
     }
-    .promo-input-row {
-      display: none;
-      margin-top: 0.75rem;
-      gap: 0.5rem;
-    }
+    .promo-input-row { display: none; margin-top: 0.75rem; gap: 0.5rem; }
     .promo-input-row.open { display: flex; }
-    .promo-feedback {
-      font-size: 0.76rem;
-      margin-top: 0.45rem;
-    }
+    .promo-feedback { font-size: 0.76rem; margin-top: 0.45rem; }
 
     .totals-block {
       margin-top: 1rem;
@@ -416,10 +389,7 @@
       font-size: 0.88rem;
       color: var(--text-muted);
     }
-    .total-row span:last-child {
-      color: #b4bcc4;
-      font-weight: 400;
-    }
+    .total-row span:last-child { color: #b4bcc4; font-weight: 400; }
     .total-row.discount span:last-child { color: var(--success); }
     .total-row.grand-total {
       margin-top: 0.4rem;
@@ -428,10 +398,7 @@
       font-size: 1.15rem;
       color: var(--text-primary);
     }
-    .total-row.grand-total span:last-child {
-      color: var(--text-primary);
-      font-weight: 400;
-    }
+    .total-row.grand-total span:last-child { color: var(--text-primary); font-weight: 400; }
 
     .btn-submit-order {
       width: 100%;
@@ -583,13 +550,11 @@
         <section class="card-box">
           <h2 class="section-title">2. Entrega y Ubicación</h2>
 
-          <!-- VENTANA DE ENTREGA AUTOMÁTICA -->
           <div class="delivery-window-badge">
             <strong id="deliveryWindowTitle">Calculando fecha de entrega...</strong>
             <small id="deliveryWindowSub">Pedidos Viernes 6 PM a Lunes 6 PM se entregan Miércoles. Lunes 6 PM a Viernes 6 PM se entregan Domingo.</small>
           </div>
 
-          <!-- SELECTOR DELIVERY VS RETIRO -->
           <div class="modality-switch">
             <button type="button" class="modality-option active" id="modDeliveryBtn" onclick="setModality('DELIVERY')">
               <strong>Envío a Domicilio (GAM)</strong>
@@ -601,7 +566,6 @@
             </button>
           </div>
 
-          <!-- CAMPOS DE DELIVERY -->
           <div id="deliveryFieldsWrapper">
             <div class="form-grid">
               <div class="form-group">
@@ -624,7 +588,6 @@
               </div>
             </div>
 
-            <!-- CHECKBOX CONDOMINIO -->
             <label class="checkbox-row">
               <input type="checkbox" id="chkCondominio" onchange="toggleCondominioRequirement()">
               <span>La entrega es en Condominio o Residencial con acceso controlado</span>
@@ -632,7 +595,7 @@
 
             <div class="form-group" id="condominioCasaGroup" style="display: none;">
               <label for="inpCondominioCasa" id="lblCondominioCasa">Nombre del Condominio y Número de Casa / Filial *</label>
-              <input type="text" id="inpCondominioCasa" placeholder="Ej. Condominio Las Palmas, Casa 14B">
+              <input type="text" id="inpCondominioCasa" placeholder="Ej. Condominio Altos de Palermo, Casa 14B">
             </div>
 
             <div class="form-group">
@@ -640,14 +603,14 @@
               <textarea id="inpSenas" rows="2" placeholder="Color de portón, puntos de referencia, instrucciones para el mensajero..."></textarea>
             </div>
 
-            <!-- BUSCADOR + MAPA INTERACTIVO -->
+            <!-- BUSCADOR INTELIGENTE PHOTON + MAPA INTERACTIVO -->
             <div class="form-group" style="margin-top: 1rem;">
               <label for="inpMapSearch">Ubicación Exacta en el Mapa (Obligatorio para Delivery) *</label>
               
               <div class="map-search-wrapper">
                 <div class="map-search-bar">
-                  <input type="text" id="inpMapSearch" placeholder="Buscar condominio, barrio o lugar (ej. Condominio Monterán, Curridabat)" onkeydown="if(event.key==='Enter'){event.preventDefault(); searchMapPlace();}">
-                  <button type="button" class="btn-outline-gold" onclick="searchMapPlace()">Buscar</button>
+                  <input type="text" id="inpMapSearch" placeholder="Escribe condominio, barrio o referencia (ej. Altos de Palermo)" oninput="onMapSearchInput()" onkeydown="if(event.key==='Enter'){event.preventDefault(); triggerImmediateSearch();}">
+                  <button type="button" class="btn-outline-gold" onclick="triggerImmediateSearch()">Buscar</button>
                 </div>
                 <div class="map-search-results" id="mapSearchResults"></div>
               </div>
@@ -660,7 +623,6 @@
             </div>
           </div>
 
-          <!-- MENSAJE RETIRO EN LABORATORIO -->
           <div id="pickupInfoWrapper" style="display: none; background: #0b0e11; border: 1px solid #222830; padding: 1rem; border-radius: 5px; font-size: 0.86rem; color: var(--text-muted);">
             Tu pedido estará listo para retiro en <strong style="color: var(--text-primary);">IKIGAI Laboratorio Gastronómico</strong> en la ventana indicada arriba (a partir de las 6:00 p.m.). Te enviaremos la ubicación exacta junto con la confirmación de tu orden.
           </div>
@@ -673,7 +635,6 @@
           <h2 class="section-title">Resumen de Orden</h2>
           <div id="orderItemsList"></div>
 
-          <!-- MÓDULO ¿TIENES UN CÓDIGO? -->
           <div class="promo-box">
             <button type="button" class="promo-toggle" onclick="togglePromoInput()">¿Tienes un código de descuento o nota de crédito?</button>
             <div class="promo-input-row" id="promoInputRow">
@@ -683,7 +644,6 @@
             <p class="promo-feedback" id="promoFeedback"></p>
           </div>
 
-          <!-- DESGLOSE DE TOTALES (SIN SÍMBOLO DE MONEDA NI BOLD) -->
           <div class="totals-block">
             <div class="total-row">
               <span>Subtotal platillos</span>
@@ -717,9 +677,7 @@
     <div class="modal-card">
       <h2>Orden Registrada</h2>
       <p style="font-size: 0.9rem; color: var(--text-muted);">Número de orden: <strong id="confOrderId" style="color: var(--text-primary);"></strong></p>
-      
       <div class="sinpe-box" id="sinpeInstructionsBox"></div>
-
       <button type="button" class="btn-submit-order" onclick="finishAndGoHome()">Listo, volver al inicio</button>
     </div>
   </div>
@@ -746,6 +704,7 @@
     let map, marker;
     let selectedLat = null;
     let selectedLng = null;
+    let searchDebounceTimer = null;
 
     async function initCheckout() {
       renderOrderItems();
@@ -873,17 +832,17 @@
     }
 
     // =========================================================================
-    // MAPA INTERACTIVO CLEAN SLATE + BUSCADOR DE LUGARES + ZOOM ESTÁTICO
+    // MAPA GRATUITO CON ESTÉTICA SUAVE + BUSCADOR DIFUSO PHOTON (ABREVIACIONES CR)
     // =========================================================================
     function initMap() {
       map = L.map('mapContainer').setView([9.9333, -84.0833], 13);
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '&copy; OpenStreetMap contributors',
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+        attribution: '&copy; OpenStreetMap &copy; CARTO',
+        subdomains: 'abcd',
         maxZoom: 19,
-        className: 'map-tiles-clean'
+        className: 'map-tiles-soft'
       }).addTo(map);
 
-      // Al hacer clic en el mapa: coloca el pin SIN cambiar el zoom actual
       map.on('click', function(e) {
         setMapPin(e.latlng.lat, e.latlng.lng, null);
       });
@@ -897,63 +856,112 @@
         marker.setLatLng([selectedLat, selectedLng]);
       } else {
         marker = L.marker([selectedLat, selectedLng], { draggable: true }).addTo(map);
-        // Al arrastrar el pin: actualiza coordenadas manteniendo el zoom estático
         marker.on('dragend', function(ev) {
           const pos = ev.target.getLatLng();
           setMapPin(pos.lat, pos.lng, null);
         });
       }
 
-      // Solo cambia el zoom si viene de una búsqueda o GPS (targetZoom != null); si el usuario hizo clic o arrastró, queda estático
       if (targetZoom !== null && targetZoom !== undefined) {
         map.setView([selectedLat, selectedLng], targetZoom);
       } else {
-        map.panTo([selectedLat, selectedLng]);
+        map.panTo([selectedLat, selectedLng]); // Mantiene el zoom estático
       }
 
       const statusEl = document.getElementById('mapStatusText');
-      statusEl.textContent = `Pin fijado (${selectedLat}, ${selectedLng}) — Puedes arrastrarlo para mayor precisión.`;
+      statusEl.textContent = `Pin fijado (${selectedLat}, ${selectedLng}) — Puedes arrastrarlo para ajustar.`;
       statusEl.classList.add('pinned');
     }
 
-    async function searchMapPlace() {
-      const query = document.getElementById('inpMapSearch').value.trim();
-      const resultsBox = document.getElementById('mapSearchResults');
-      if (!query) return;
+    // Normaliza prefijos comunes en CR para evitar fallos entre "Condominio" vs "Cond."
+    function cleanCostaRicaPrefixes(rawText) {
+      return rawText
+        .replace(/^(condominio|cond\.|cond|residencial|res\.|res|urbanización|urbanizacion|urb\.|urb|torre|edificio|barrio)\s+/i, '')
+        .trim();
+    }
 
-      resultsBox.innerHTML = `<div class="map-result-item" style="color: var(--text-muted);">Buscando ubicación en Costa Rica...</div>`;
+    function onMapSearchInput() {
+      clearTimeout(searchDebounceTimer);
+      const val = document.getElementById('inpMapSearch').value.trim();
+      if (val.length < 3) {
+        document.getElementById('mapSearchResults').classList.remove('open');
+        return;
+      }
+      searchDebounceTimer = setTimeout(() => executeFuzzyMapSearch(val), 320);
+    }
+
+    function triggerImmediateSearch() {
+      clearTimeout(searchDebounceTimer);
+      const val = document.getElementById('inpMapSearch').value.trim();
+      if (val.length >= 2) executeFuzzyMapSearch(val);
+    }
+
+    async function executeFuzzyMapSearch(rawQuery) {
+      const resultsBox = document.getElementById('mapSearchResults');
+      resultsBox.innerHTML = `<div class="map-result-item"><span class="map-result-sub">Buscando ubicaciones cercanas...</span></div>`;
       resultsBox.classList.add('open');
 
-      try {
-        // Búsqueda acotada a Costa Rica (countrycodes=cr)
-        const url = `https://nominatim.openstreetmap.org/search?format=json&countrycodes=cr&limit=6&q=${encodeURIComponent(query)}`;
-        const res = await fetch(url, { headers: { 'Accept-Language': 'es' } });
-        const places = await res.json();
+      const strippedQuery = cleanCostaRicaPrefixes(rawQuery);
+      const cantonHint = document.getElementById('selCanton').value || document.getElementById('selProvincia').value || '';
+      const center = map ? map.getCenter() : { lat: 9.9333, lng: -84.0833 };
 
-        if (!places || places.length === 0) {
-          resultsBox.innerHTML = `<div class="map-result-item" style="color: var(--text-muted);">No se encontraron resultados. Intenta con el nombre del distrito o calle principal.</div>`;
+      try {
+        // Consultamos Photon (autocompletado difuso gratuito) con la frase limpia + contexto de Costa Rica
+        const searchTerm = cantonHint ? `${strippedQuery} ${cantonHint} Costa Rica` : `${strippedQuery} Costa Rica`;
+        const photonUrl = `https://photon.komoot.io/api/?q=${encodeURIComponent(searchTerm)}&lat=${center.lat}&lon=${center.lng}&limit=8`;
+
+        const res = await fetch(photonUrl);
+        const geojson = await res.json();
+
+        // Filtramos resultados dentro de Costa Rica (lat 8.0 a 11.3, lon -86.0 a -82.5)
+        let features = (geojson.features || []).filter(f => {
+          const [lon, lat] = f.geometry.coordinates;
+          return lat >= 8.0 && lat <= 11.3 && lon >= -86.0 && lon <= -82.5;
+        });
+
+        // Si Photon no devolvió nada con el cantón pegado, reintentamos solo con el nombre limpio
+        if (features.length === 0 && cantonHint) {
+          const fallbackUrl = `https://photon.komoot.io/api/?q=${encodeURIComponent(strippedQuery + ' Costa Rica')}&lat=${center.lat}&lon=${center.lng}&limit=8`;
+          const res2 = await fetch(fallbackUrl);
+          const geojson2 = await res2.json();
+          features = (geojson2.features || []).filter(f => {
+            const [lon, lat] = f.geometry.coordinates;
+            return lat >= 8.0 && lat <= 11.3 && lon >= -86.0 && lon <= -82.5;
+          });
+        }
+
+        if (features.length === 0) {
+          resultsBox.innerHTML = `<div class="map-result-item"><span class="map-result-sub">No se encontró "${rawQuery}". Busca el distrito o calle principal y mueve el pin manualmente.</span></div>`;
           return;
         }
 
-        resultsBox.innerHTML = places.map((p, idx) => `
-          <div class="map-result-item" onclick="selectSearchedPlace(${p.lat}, ${p.lon}, '${p.display_name.replace(/'/g, "\\'")}')">
-            ${p.display_name}
-          </div>
-        `).join('');
+        resultsBox.innerHTML = features.map(f => {
+          const [lon, lat] = f.geometry.coordinates;
+          const p = f.properties || {};
+          const title = p.name || p.street || strippedQuery;
+          const subtitle = [p.street, p.district || p.suburb, p.city || p.county, p.state]
+            .filter((v, idx, arr) => v && v !== title && arr.indexOf(v) === idx)
+            .join(', ');
+
+          const safeTitle = title.replace(/'/g, "\\'");
+          return `
+            <div class="map-result-item" onclick="selectFuzzyPlace(${lat}, ${lon}, '${safeTitle}')">
+              <span class="map-result-title">${title}</span>
+              <span class="map-result-sub">${subtitle || 'Costa Rica'}</span>
+            </div>
+          `;
+        }).join('');
       } catch (err) {
-        resultsBox.innerHTML = `<div class="map-result-item" style="color: var(--danger);">Error al buscar. Marca el punto directamente en el mapa.</div>`;
+        resultsBox.innerHTML = `<div class="map-result-item"><span class="map-result-sub" style="color:var(--danger);">Error al buscar. Marca el punto directamente en el mapa.</span></div>`;
       }
     }
 
-    function selectSearchedPlace(lat, lon, displayName) {
-      const resultsBox = document.getElementById('mapSearchResults');
-      resultsBox.classList.remove('open');
-      document.getElementById('inpMapSearch').value = displayName.split(',')[0];
-      // Acerca a nivel de calle/condominio (zoom 16)
+    function selectFuzzyPlace(lat, lon, title) {
+      document.getElementById('mapSearchResults').classList.remove('open');
+      document.getElementById('inpMapSearch').value = title;
       setMapPin(lat, lon, 16);
     }
 
-    // Cerrar desplegable de resultados si se hace clic fuera
     document.addEventListener('click', function(e) {
       const wrapper = document.querySelector('.map-search-wrapper');
       if (wrapper && !wrapper.contains(e.target)) {
@@ -968,7 +976,7 @@
       }
       navigator.geolocation.getCurrentPosition(
         pos => setMapPin(pos.coords.latitude, pos.coords.longitude, 16),
-        () => alert("No se pudo obtener tu ubicación. Usa el buscador o marca el punto manualmente en el mapa.")
+        () => alert("No se pudo obtener tu ubicación. Usa el buscador o marca el pin manualmente.")
       );
     }
 
@@ -1194,7 +1202,6 @@
         const coords = p.mapsUrl.split('q=')[1].split(',');
         if (coords.length === 2) setMapPin(coords[0], coords[1], 16);
       }
-      // Todos los campos permanecen habilitados para permitir ajustes de única vez sin modificar CLI_CLIENTES
     }
 
     function logoutSession() {
