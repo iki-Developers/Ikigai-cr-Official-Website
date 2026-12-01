@@ -9,7 +9,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=Lora:wght@500;600&display=swap" rel="stylesheet">
   
-  <!-- Leaflet CSS & JS para el mapa interactivo (sin costo de API Key) -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 
@@ -300,6 +299,10 @@
       border: 1px solid #2a323d;
       margin-top: 0.4rem;
       z-index: 10;
+      background: #0b0e11;
+    }
+    .map-tiles-dark {
+      filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(92%);
     }
     .map-helper {
       display: flex;
@@ -489,13 +492,11 @@
               <button type="button" class="btn-outline-gold" id="btnSendOtp" onclick="requestOtpCode()">Continuar</button>
             </div>
 
-            <!-- Solo aparece si el teléfono es nuevo y aún no tiene correo vinculado -->
             <div id="otpNewEmailRow" style="display: none; margin-top: 0.7rem; gap: 0.6rem; flex-wrap: wrap;">
               <input type="email" id="otpEmailInput" placeholder="Tu correo para recibir el código" style="flex: 1; min-width: 210px;">
               <button type="button" class="btn-outline-gold" id="btnSendOtpNew" onclick="requestOtpCode()">Enviar Código</button>
             </div>
 
-            <!-- Ingreso del código OTP -->
             <div id="otpVerifyRow" style="display: none; margin-top: 0.7rem; gap: 0.6rem; flex-wrap: wrap;">
               <input type="text" id="otpCodeInput" placeholder="Código de 6 dígitos" maxlength="6" style="flex: 1; min-width: 160px;">
               <button type="button" class="btn-outline-gold" onclick="verifyOtpCode()">Verificar y entrar</button>
@@ -678,7 +679,6 @@
       ? IKIGAI_CONFIG.API_URL 
       : "https://script.google.com/macros/s/AKfycbyJjXsJ0MbEi8xYAt29PjOc9GQr9ee5cVSTnpqBXX44AAX7gXpIL3orqjDOFOyPbyu7uQ/exec";
 
-    // Actualiza con el WhatsApp real de Ikigai (código de país + 8 dígitos)
     const WHATSAPP_NUMBER = "50688888888";
 
     let cart = JSON.parse(localStorage.getItem('ikigai_cart') || '[]');
@@ -694,14 +694,10 @@
     let sessionToken = localStorage.getItem('ikigai_token') || '';
     let isProfileLocked = false;
 
-    // Variables del Mapa
     let map, marker;
     let selectedLat = null;
     let selectedLng = null;
 
-    // =========================================================================
-    // INICIALIZACIÓN
-    // =========================================================================
     async function initCheckout() {
       renderOrderItems();
       initMap();
@@ -732,9 +728,6 @@
       }
     }
 
-    // =========================================================================
-    // SELECTORES ENCADENADOS PROVINCIA -> CANTÓN -> DISTRITO
-    // =========================================================================
     function populateProvincias() {
       const selProv = document.getElementById('selProvincia');
       const provincias = [...new Set(deliveryZones.map(z => z.provincia))];
@@ -807,9 +800,6 @@
       recalculateTotals();
     }
 
-    // =========================================================================
-    // MODALIDAD Y CONDOMINIO
-    // =========================================================================
     function setModality(mod) {
       currentModality = mod;
       document.getElementById('modDeliveryBtn').classList.toggle('active', mod === 'DELIVERY');
@@ -833,14 +823,13 @@
       }
     }
 
-    // =========================================================================
-    // MAPA INTERACTIVO (LEAFLET -> LINK DE GOOGLE MAPS)
-    // =========================================================================
+    // MAPA INTERACTIVO (OpenStreetMap sin API Key + Modo Oscuro CSS)
     function initMap() {
       map = L.map('mapContainer').setView([9.9333, -84.0833], 12);
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-        attribution: '&copy; OpenStreetMap',
-        maxZoom: 19
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors',
+        maxZoom: 19,
+        className: 'map-tiles-dark'
       }).addTo(map);
 
       map.on('click', function(e) {
@@ -884,9 +873,6 @@
       return `https://www.google.com/maps?q=${selectedLat},${selectedLng}`;
     }
 
-    // =========================================================================
-    // CÓDIGOS DE DESCUENTO Y NOTAS DE CRÉDITO
-    // =========================================================================
     function togglePromoInput() {
       document.getElementById('promoInputRow').classList.toggle('open');
     }
@@ -927,9 +913,6 @@
       }
     }
 
-    // =========================================================================
-    // CÁLCULO DE TOTALES (SIN SÍMBOLOS NI NEGATIVOS)
-    // =========================================================================
     function renderOrderItems() {
       const list = document.getElementById('orderItemsList');
       list.innerHTML = cart.map(item => `
@@ -972,9 +955,6 @@
       document.getElementById('sumTotal').textContent = finalTotal.toLocaleString('es-CR');
     }
 
-    // =========================================================================
-    // LOGIN POR TELÉFONO + OTP AL CORREO Y PERFIL
-    // =========================================================================
     function toggleOtpBox() {
       document.getElementById('otpInlineBox').classList.toggle('open');
     }
@@ -1129,9 +1109,6 @@
       location.reload();
     }
 
-    // =========================================================================
-    // ENVÍO FINAL DE LA ORDEN
-    // =========================================================================
     async function submitOrder() {
       const nombre = document.getElementById('inpNombre').value.trim();
       const apellidos = document.getElementById('inpApellidos').value.trim();
