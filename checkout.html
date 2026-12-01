@@ -473,31 +473,39 @@
     <div class="checkout-layout">
       <!-- COLUMNA IZQUIERDA: FORMULARIO -->
       <div>
-        <!-- BLOQUE DE ACCESO / CREAR CUENTA CON OTP -->
+        <!-- BLOQUE DE ACCESO / CREAR CUENTA POR TELÉFONO + OTP AL CORREO -->
         <div class="login-banner" id="authBanner">
           <div class="login-banner-top" id="guestPromptRow">
-            <p>Guarda tu dirección para futuros pedidos o autocompleta tus datos si ya tienes cuenta.</p>
+            <p>Usa tu número de teléfono para crear tu cuenta o autocompletar tu dirección guardada.</p>
             <button type="button" class="btn-outline-gold" onclick="toggleOtpBox()">Crear cuenta / Iniciar sesión</button>
           </div>
 
           <div class="otp-inline-box" id="otpInlineBox">
             <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.65rem;">
-              Ingresa tu correo. Si es tu primera vez, crearemos tu perfil automáticamente al verificar el código.
+              Ingresa tu teléfono (8 dígitos). Si ya tienes cuenta, enviaremos el código a tu correo registrado.
             </p>
             <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
-              <input type="email" id="otpEmailInput" placeholder="tu@correo.com" style="flex: 1; min-width: 200px;">
-              <button type="button" class="btn-outline-gold" id="btnSendOtp" onclick="requestOtpCode()">Enviar Código</button>
+              <input type="tel" id="otpPhoneInput" placeholder="Teléfono (ej. 8888-8888)" maxlength="12" style="flex: 1; min-width: 180px;">
+              <button type="button" class="btn-outline-gold" id="btnSendOtp" onclick="requestOtpCode()">Continuar</button>
             </div>
+
+            <!-- Solo aparece si el teléfono es nuevo y aún no tiene correo vinculado -->
+            <div id="otpNewEmailRow" style="display: none; margin-top: 0.7rem; gap: 0.6rem; flex-wrap: wrap;">
+              <input type="email" id="otpEmailInput" placeholder="Tu correo para recibir el código" style="flex: 1; min-width: 210px;">
+              <button type="button" class="btn-outline-gold" id="btnSendOtpNew" onclick="requestOtpCode()">Enviar Código</button>
+            </div>
+
+            <!-- Ingreso del código OTP -->
             <div id="otpVerifyRow" style="display: none; margin-top: 0.7rem; gap: 0.6rem; flex-wrap: wrap;">
               <input type="text" id="otpCodeInput" placeholder="Código de 6 dígitos" maxlength="6" style="flex: 1; min-width: 160px;">
-              <button type="button" class="btn-outline-gold" onclick="verifyOtpCode()">Verificar y continuar</button>
+              <button type="button" class="btn-outline-gold" onclick="verifyOtpCode()">Verificar y entrar</button>
             </div>
             <p id="otpMessage" style="font-size: 0.8rem; color: var(--accent-gold); margin-top: 0.6rem;"></p>
           </div>
 
           <!-- VISTA CUANDO YA INICIÓ SESIÓN / CREÓ CUENTA -->
           <div id="loggedUserRow" style="display: none;">
-            <p style="color: var(--success); font-size: 0.86rem;">Cuenta activa: <strong id="loggedUserEmail"></strong></p>
+            <p style="color: var(--success); font-size: 0.86rem;">Cuenta activa — Teléfono: <strong id="loggedUserPhone"></strong></p>
             <div class="logged-actions-bar">
               <a href="perfil.html?from=checkout" class="btn-subtle">Completar / Editar datos de mi perfil</a>
               <button type="button" class="btn-subtle" onclick="enableOneTimeOverride()">Usar dirección alternativa (solo esta orden)</button>
@@ -506,14 +514,17 @@
           </div>
         </div>
 
-
         <!-- DATOS DE CONTACTO -->
         <section class="card-box">
           <h2 class="section-title">1. Datos de Contacto</h2>
           <div class="form-grid">
-            <div class="form-group full">
-              <label for="inpNombre">Nombre Completo *</label>
-              <input type="text" id="inpNombre" placeholder="Ej. María Fernanda Castro" required>
+            <div class="form-group">
+              <label for="inpNombre">Nombre *</label>
+              <input type="text" id="inpNombre" placeholder="Ej. María Fernanda" required>
+            </div>
+            <div class="form-group">
+              <label for="inpApellidos">Apellidos *</label>
+              <input type="text" id="inpApellidos" placeholder="Ej. Castro Mora" required>
             </div>
             <div class="form-group">
               <label for="inpEmail">Correo Electrónico *</label>
@@ -667,6 +678,9 @@
       ? IKIGAI_CONFIG.API_URL 
       : "https://script.google.com/macros/s/AKfycbyJjXsJ0MbEi8xYAt29PjOc9GQr9ee5cVSTnpqBXX44AAX7gXpIL3orqjDOFOyPbyu7uQ/exec";
 
+    // Actualiza con el WhatsApp real de Ikigai (código de país + 8 dígitos)
+    const WHATSAPP_NUMBER = "50688888888";
+
     let cart = JSON.parse(localStorage.getItem('ikigai_cart') || '[]');
     if (cart.length === 0) {
       window.location.href = "meal-prep.html";
@@ -676,7 +690,7 @@
     let deliveryWindow = null;
     let currentModality = 'DELIVERY';
     let shippingCost = 0;
-    let appliedCodeObj = null; // { codigo, tipo, modoValor, valorInicial, saldoDisponible }
+    let appliedCodeObj = null;
     let sessionToken = localStorage.getItem('ikigai_token') || '';
     let isProfileLocked = false;
 
@@ -775,7 +789,6 @@
         selDist.disabled = false;
         shippingCost = 0;
       } else {
-        // Tarifa definida a nivel de Provincia + Cantón
         distGroup.style.display = 'none';
         selDist.innerHTML = `<option value="">N/A</option>`;
         selDist.disabled = true;
@@ -824,7 +837,6 @@
     // MAPA INTERACTIVO (LEAFLET -> LINK DE GOOGLE MAPS)
     // =========================================================================
     function initMap() {
-      // Centro por defecto en San José, GAM
       map = L.map('mapContainer').setView([9.9333, -84.0833], 12);
       L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
         attribution: '&copy; OpenStreetMap',
@@ -961,44 +973,49 @@
     }
 
     // =========================================================================
-    // LOGIN OTP OPCIONAL Y PERFIL
+    // LOGIN POR TELÉFONO + OTP AL CORREO Y PERFIL
     // =========================================================================
     function toggleOtpBox() {
       document.getElementById('otpInlineBox').classList.toggle('open');
     }
 
-    // Coloca aquí el número de WhatsApp de Ikigai con código de país (ej. 50688888888)
-    const WHATSAPP_NUMBER = "50688888888";
-
     async function requestOtpCode() {
+      const telefono = document.getElementById('otpPhoneInput').value.trim();
       const email = document.getElementById('otpEmailInput').value.trim();
       const msgEl = document.getElementById('otpMessage');
       const btnSend = document.getElementById('btnSendOtp');
-      if (!email) {
+
+      if (!telefono) {
         msgEl.style.color = 'var(--danger)';
-        msgEl.textContent = 'Por favor ingresa tu correo electrónico.';
+        msgEl.textContent = 'Por favor ingresa tu número de teléfono.';
         return;
       }
 
       btnSend.disabled = true;
       msgEl.style.color = 'var(--text-muted)';
-      msgEl.textContent = 'Enviando código de seguridad...';
+      msgEl.textContent = 'Verificando teléfono...';
 
-      const waText = encodeURIComponent(`Hola Ikigai, tuve un inconveniente al solicitar mi código de acceso con el correo ${email}.`);
+      const waText = encodeURIComponent(`Hola Ikigai, tuve un inconveniente al solicitar mi código de acceso para el teléfono ${telefono}.`);
       const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`;
       const errorHtml = `<span style="color: var(--danger);">Error al enviar el código - <a href="${waLink}" target="_blank" rel="noopener" style="color: var(--accent-gold); text-decoration: underline;">Contacta a Ikigai al WhatsApp</a></span>`;
 
       try {
         const res = await fetch(API_URL, {
           method: 'POST',
-          body: JSON.stringify({ action: 'requestOTP', email })
+          body: JSON.stringify({ action: 'requestOTP', telefono, email })
         });
         const data = await res.json();
 
-        if (data.status === 'success') {
+        if (data.status === 'need_email') {
           msgEl.style.color = 'var(--accent-gold)';
-          msgEl.textContent = data.message || 'Te enviamos un código de 6 dígitos a tu correo.';
+          msgEl.textContent = data.message;
+          document.getElementById('otpNewEmailRow').style.display = 'flex';
+          document.getElementById('otpEmailInput').focus();
+        } else if (data.status === 'success') {
+          msgEl.style.color = 'var(--accent-gold)';
+          msgEl.textContent = data.message;
           document.getElementById('otpVerifyRow').style.display = 'flex';
+          document.getElementById('otpCodeInput').focus();
         } else if (data.status === 'email_error') {
           msgEl.innerHTML = errorHtml;
         } else {
@@ -1013,15 +1030,18 @@
     }
 
     async function verifyOtpCode() {
+      const telefono = document.getElementById('otpPhoneInput').value.trim();
       const email = document.getElementById('otpEmailInput').value.trim();
       const otp = document.getElementById('otpCodeInput').value.trim();
       const msgEl = document.getElementById('otpMessage');
-      if (!email || !otp) return;
+      if (!telefono || !otp) return;
 
-      msgEl.textContent = 'Verificando...';
+      msgEl.style.color = 'var(--text-muted)';
+      msgEl.textContent = 'Verificando código...';
+
       const res = await fetch(API_URL, {
         method: 'POST',
-        body: JSON.stringify({ action: 'verifyOTP', email, otp })
+        body: JSON.stringify({ action: 'verifyOTP', telefono, email, otp })
       });
       const data = await res.json();
 
@@ -1030,6 +1050,7 @@
         localStorage.setItem('ikigai_token', sessionToken);
         applyProfileToForm(data.profile);
       } else {
+        msgEl.style.color = 'var(--danger)';
         msgEl.textContent = data.message || 'Código incorrecto.';
       }
     }
@@ -1054,9 +1075,10 @@
       document.getElementById('guestPromptRow').style.display = 'none';
       document.getElementById('otpInlineBox').classList.remove('open');
       document.getElementById('loggedUserRow').style.display = 'block';
-      document.getElementById('loggedUserEmail').textContent = p.email;
+      document.getElementById('loggedUserPhone').textContent = p.telefono || '';
 
       document.getElementById('inpNombre').value = p.nombre || '';
+      document.getElementById('inpApellidos').value = p.apellidos || '';
       document.getElementById('inpEmail').value = p.email || '';
       document.getElementById('inpTelefono').value = p.telefono || '';
 
@@ -1078,13 +1100,11 @@
       document.getElementById('inpCondominioCasa').value = p.condominioCasa || '';
       document.getElementById('inpSenas').value = p.senas || '';
 
-      // Extraer coordenadas si tenía un link de Google Maps guardado
       if (p.mapsUrl && p.mapsUrl.includes('q=')) {
         const coords = p.mapsUrl.split('q=')[1].split(',');
         if (coords.length === 2) setMapPin(coords[0], coords[1]);
       }
 
-      // Si ya tiene dirección completa en su perfil, bloquear campos hasta que elija editar o dirección alternativa
       if (p.nombre && p.provincia && p.canton) {
         setAddressInputsDisabled(true);
       }
@@ -1114,11 +1134,12 @@
     // =========================================================================
     async function submitOrder() {
       const nombre = document.getElementById('inpNombre').value.trim();
+      const apellidos = document.getElementById('inpApellidos').value.trim();
       const email = document.getElementById('inpEmail').value.trim();
       const telefono = document.getElementById('inpTelefono').value.trim();
 
-      if (!nombre || !email || !telefono) {
-        alert("Por favor completa tu nombre, correo y teléfono.");
+      if (!nombre || !apellidos || !email || !telefono) {
+        alert("Por favor completa tu nombre, apellidos, correo y teléfono.");
         return;
       }
 
@@ -1162,6 +1183,7 @@
           action: 'createOrder',
           token: sessionToken,
           nombre,
+          apellidos,
           email,
           telefono,
           modalidad: currentModality,
