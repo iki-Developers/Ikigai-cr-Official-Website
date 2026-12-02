@@ -286,71 +286,89 @@
       background: var(--surface-card);
       border: 1px solid var(--border-subtle);
       border-radius: 4px;
-      padding: 2.5rem;
+      padding: 3.2rem 2.75rem;
+      min-height: 360px;
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
       scroll-margin-top: 110px;
-      transition: transform 0.2s, border-color 0.2s;
+      transition: transform 0.25s, border-color 0.25s, background-color 0.25s;
     }
     .compact-card:hover {
       transform: translateY(-3px);
-      border-color: #262c33;
+      border-color: rgba(197, 160, 89, 0.45);
+      background-color: var(--surface-hover);
     }
 
     .compact-card.mealprep-featured {
       border-top: 2px solid var(--accent-gold);
     }
 
-    .compact-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 1.25rem;
-    }
-
-    .status-badge {
-      font-size: 0.7rem;
+    .compact-kicker {
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
-      padding: 0.25rem 0.6rem;
-      border-radius: 2px;
-    }
-    .status-active {
-      background: rgba(197, 160, 89, 0.12);
-      color: var(--accent-gold);
-      border: 1px solid var(--accent-gold);
-    }
-    .status-booking {
-      background: #14171a;
-      color: var(--text-muted);
-      border: 1px solid var(--border-subtle);
+      display: block;
+      margin-bottom: 0.9rem;
     }
 
     .compact-card h4 {
       font-family: var(--font-serif);
-      font-size: 1.6rem;
+      font-size: 1.85rem;
       font-weight: 500;
-      margin-bottom: 0.75rem;
+      margin-bottom: 1rem;
+      line-height: 1.2;
     }
 
     .compact-card p {
       color: var(--text-muted);
-      font-size: 0.88rem;
-      line-height: 1.6;
-      margin-bottom: 2rem;
-      flex-grow: 1;
+      font-size: 0.92rem;
+      line-height: 1.7;
+      margin-bottom: 2.25rem;
     }
 
-    .action-link {
-      color: var(--accent-gold);
-      text-decoration: none;
-      font-size: 0.82rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      font-weight: 600;
+    .btn-card-gold {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
+      justify-content: center;
+      gap: 0.6rem;
+      width: fit-content;
+      background: var(--accent-gold);
+      color: #070809;
+      padding: 0.85rem 1.8rem;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-card-gold:hover {
+      background: var(--accent-gold-hover);
+    }
+
+    .btn-card-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      width: fit-content;
+      background: transparent;
+      border: 1px solid var(--accent-gold);
+      color: var(--accent-gold);
+      padding: 0.85rem 1.8rem;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      transition: all 0.2s;
+    }
+    .btn-card-outline:hover {
+      background: var(--accent-gold);
+      color: #070809;
     }
 
     /* SECCIÓN CONTACTO & UBICACIÓN */
@@ -438,6 +456,7 @@
       .flagship-card { grid-template-columns: 1fr; }
       .flagship-content { padding: 2rem; }
       .secondary-grid { grid-template-columns: 1fr; }
+      .compact-card { min-height: auto; padding: 2.25rem; }
       .contact-grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -450,7 +469,7 @@
       <img src="assets/images/Logo.White.png" alt="Ikigai Laboratorio Gastronómico" class="brand-logo-img" onerror="this.onerror=null; this.src='Logo.White.png';">
     </a>
     <nav>
-      <a href="#experiencia">Puerta Cerrada</a>
+      <a href="#experiencia">Rest.Puerta Cerrada</a>
       <a href="#catering-section">Catering</a>
       <a href="#contacto">Contacto</a>
       <a href="meal-prep.html" class="btn-nav-accent">Ordenar Meal Prep</a>
@@ -495,28 +514,26 @@
       
       <!-- MEAL PREP -->
       <article class="compact-card mealprep-featured">
-        <div class="compact-header">
-          <span style="font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent-gold);">Bienestar & Precisión</span>
-          <span class="status-badge status-active">E-Commerce Activo</span>
+        <div>
+          <span class="compact-kicker" style="color: var(--accent-gold);">Bienestar & Precisión</span>
+          <h4>Meal Prep de Autor</h4>
+          <p>
+            La técnica del laboratorio aplicada a su bienestar diario. Cocina amigable con su microbiota, porciones calibradas al gramo y entrega programada en el GAM.
+          </p>
         </div>
-        <h4>Meal Prep de Autor</h4>
-        <p>
-          La precisión nutricional y técnica del laboratorio trasladada a su semana. Empacado al vacío, porciones calibradas al gramo y despacho programado en el GAM.
-        </p>
-        <a href="meal-prep.html" class="action-link">Armar mi Selección Semanal &rarr;</a>
+        <a href="meal-prep.html" class="btn-card-gold">Armar mi Selección Semanal &rarr;</a>
       </article>
 
       <!-- CATERING PRIVADO -->
       <article id="catering-section" class="compact-card">
-        <div class="compact-header">
-          <span style="font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted);">Eventos & Atelier</span>
-          <span class="status-badge status-booking">Bajo Cotización</span>
+        <div>
+          <span class="compact-kicker" style="color: var(--text-muted);">Catering Service</span>
+          <h4>Eventos & Catering Corporativo</h4>
+          <p>
+            Propuestas conceptuales a medida para recepciones íntimas y corporativas de alto perfil. Montaje arquitectónico y servicio impecable.
+          </p>
         </div>
-        <h4>Catering & Atelier Privado</h4>
-        <p>
-          Propuestas conceptuales a medida para recepciones íntimas y corporativas de alto perfil. Montaje arquitectónico y servicio impecable.
-        </p>
-        <a href="https://wa.me/50660845444?text=Hola,%20quisiera%20cotizar%20un%20servicio%20de%20Catering" target="_blank" class="action-link">Cotizar Evento &rarr;</a>
+        <a href="https://wa.me/50660845444?text=Hola,%20quisiera%20cotizar%20un%20servicio%20de%20Catering" target="_blank" class="btn-card-outline">Cotizar Evento &rarr;</a>
       </article>
 
     </div>
