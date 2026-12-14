@@ -3,43 +3,40 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>IKIGAI | Meal Prep Gourmet</title>
-  
+  <title>IKIGAI | Selección Semanal Meal Prep</title>
+  <meta name="description" content="Menú semanal de Meal Prep de autor en Costa Rica. Cocina amigable para la microbiota, porciones calibradas y entrega programada en el GAM.">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600;700&family=Lora:wght@500;600&display=swap" rel="stylesheet">
 
-  <!-- Carga de configuración centralizada -->
   <script src="config.js"></script>
 
   <style>
     :root {
-      --bg-main: #070809;
-      --surface-card: #0f1215;
-      --surface-elevated: #161b21;
+      --bg-main: #090a0c;
+      --surface-card: #121519;
+      --surface-elevated: #181c22;
       --accent-gold: #c5a059;
       --accent-gold-hover: #d4b06a;
       --text-primary: #f5f5f7;
       --text-muted: #9aa1a9;
       --border-subtle: #222830;
+      --success: #5fb37b;
       --font-display: 'Cormorant Garamond', Georgia, serif;
       --font-editorial: 'Lora', Georgia, serif;
       --font-sans: 'Inter', -apple-system, sans-serif;
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    
-    html {
-      scroll-behavior: smooth;
-    }
 
     body {
       background-color: var(--bg-main);
       color: var(--text-primary);
       font-family: var(--font-sans);
-      line-height: 1.5;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
-      padding-bottom: 5rem;
+      padding-bottom: 6rem;
     }
 
     /* HEADER FIJO */
@@ -47,456 +44,447 @@
       position: fixed;
       top: 0;
       width: 100%;
-      height: 80px;
+      height: 78px;
       padding: 0 3rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(7, 8, 9, 0.97);
+      background: rgba(9, 10, 12, 0.92);
       backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-subtle);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
       z-index: 120;
     }
 
-    .brand-logo-img {
-      height: 46px;
-      width: auto;
-      object-fit: contain;
-    }
+    .brand-logo-img { height: 46px; width: auto; display: block; }
 
-    .header-actions {
-      display: flex;
-      gap: 1.5rem;
-      align-items: center;
-    }
-
-    .btn-cart-toggle {
-      background: var(--surface-elevated);
-      border: 1px solid var(--accent-gold);
-      color: var(--accent-gold);
-      padding: 0.6rem 1.2rem;
-      border-radius: 4px;
-      cursor: pointer;
-      font-family: var(--font-sans);
-      font-size: 0.85rem;
-      font-weight: 500;
+    .header-nav {
       display: flex;
       align-items: center;
-      gap: 0.6rem;
-      transition: all 0.2s;
-    }
-    .btn-cart-toggle:hover {
-      background: rgba(197, 160, 89, 0.15);
-    }
-    .btn-cart-toggle.pulse {
-      transform: scale(1.06);
-      background: rgba(197, 160, 89, 0.25);
-    }
-    .cart-badge {
-      background: var(--accent-gold);
-      color: #070809;
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 0.15rem 0.5rem;
-      border-radius: 50%;
+      gap: 1.4rem;
     }
 
-    /* ENCABEZADO DE PÁGINA */
-    .hero-compact {
-      max-width: 1200px;
-      margin: 105px auto 1.8rem;
-      padding: 0 1.5rem;
-      text-align: center;
-    }
-    .hero-compact span {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.25em;
-      color: var(--accent-gold);
-      display: block;
-      margin-bottom: 0.3rem;
-    }
-    .hero-compact h1 {
-      font-family: var(--font-display);
-      font-size: clamp(2rem, 3.5vw, 2.9rem);
-      font-weight: 400;
-      margin-bottom: 0.4rem;
-    }
-    .hero-compact p {
+    .nav-link {
       color: var(--text-muted);
-      font-size: 0.9rem;
-      max-width: 720px;
-      margin: 0 auto;
-    }
-
-    /* BARRA DE CATEGORÍAS STICKY (ALTO CONTRASTE) */
-    .sticky-nav-wrapper {
-      position: sticky;
-      top: 80px;
-      z-index: 110;
-      background: rgba(12, 15, 19, 0.98);
-      border-top: 1px solid var(--border-subtle);
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 0.85rem 1.5rem;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
-    }
-
-    .category-filters {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      gap: 0.65rem;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    .filter-btn {
-      background: #181e24;
-      border: 1px solid #2e3640;
-      color: #e2e6ea;
-      padding: 0.5rem 1.15rem;
-      border-radius: 4px;
-      cursor: pointer;
+      text-decoration: none;
       font-size: 0.8rem;
-      font-weight: 500;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      transition: all 0.2s ease;
+      letter-spacing: 0.09em;
+      transition: color 0.2s;
     }
-    .filter-btn:hover {
-      border-color: var(--accent-gold);
-      color: #ffffff;
-      background: #202730;
-    }
-    .filter-btn.active {
-      background: var(--accent-gold);
-      border-color: var(--accent-gold);
-      color: #070809;
-      font-weight: 700;
-      box-shadow: 0 2px 10px rgba(197, 160, 89, 0.3);
-    }
+    .nav-link:hover { color: var(--accent-gold); }
 
-    /* ENLACE SUTIL PARA VACIAR CARRITO (TEXTO SUBRAYADO + BASURERO) */
-    .clear-cart-bar {
-      max-width: 1200px;
-      margin: 1.1rem auto -0.6rem;
-      padding: 0 1.5rem;
-      text-align: center;
-      display: none; /* Se muestra solo cuando hay platillos en el carrito */
-    }
-    .clear-cart-bar.visible {
-      display: block;
-    }
-    .link-clear-cart {
-      background: none;
+    .btn-cart-header {
+      background: var(--accent-gold);
+      color: #070809;
       border: none;
-      color: #7c848d;
-      font-family: var(--font-sans);
+      padding: 0.55rem 1.15rem;
+      border-radius: 3px;
+      font-weight: 700;
       font-size: 0.78rem;
-      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 0.35rem;
-      padding: 0.25rem 0.4rem;
-      transition: color 0.2s;
+      gap: 0.45rem;
+      transition: background 0.2s;
     }
-    .link-clear-cart span {
-      text-decoration: underline;
-      text-underline-offset: 3px;
+    .btn-cart-header:hover { background: var(--accent-gold-hover); }
+
+    /* HERO BANNER CON FOTO DE FONDO DIFUMINADA Y ELEGANTE */
+    .menu-hero {
+      position: relative;
+      margin-top: 78px;
+      padding: 4.5rem 1.5rem 3.8rem;
+      text-align: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-subtle);
     }
-    .link-clear-cart:hover {
-      color: #c2c8cf;
+
+    .menu-hero-bg {
+      position: absolute;
+      inset: -14px;
+      background: url('assets/images/mealprepbackground.png') center 45% / cover no-repeat;
+      filter: blur(4px) brightness(0.42) saturate(1.12);
+      transform: scale(1.04);
+      z-index: 0;
     }
-    .link-clear-cart svg {
-      width: 13px;
-      height: 13px;
-      stroke: currentColor;
+
+    .menu-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(9, 10, 12, 0.35) 0%, rgba(9, 10, 12, 0.94) 95%),
+                  linear-gradient(180deg, rgba(9, 10, 12, 0.55) 0%, rgba(9, 10, 12, 0.98) 100%);
+      z-index: 1;
+    }
+
+    .menu-hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .hero-kicker {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.28em;
+      color: var(--accent-gold);
+      display: inline-block;
+      margin-bottom: 0.7rem;
+    }
+
+    .menu-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 4.8vw, 3.8rem);
+      font-weight: 400;
+      line-height: 1.12;
+      margin-bottom: 0.9rem;
+      color: #ffffff;
+    }
+
+    .menu-hero h1 em {
+      font-style: italic;
+      color: var(--accent-gold);
+    }
+
+    .hero-subtitle {
+      color: #d2d7dd;
+      font-size: 0.98rem;
+      font-weight: 300;
+      max-width: 640px;
+      margin: 0 auto 2rem;
+    }
+
+    /* MÓDULO DE VENTANAS DE ENTREGA + MENSAJERO EN TIEMPO REAL */
+    .delivery-schedule-card {
+      background: rgba(16, 19, 24, 0.86);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(197, 160, 89, 0.35);
+      border-radius: 6px;
+      padding: 1.35rem 1.6rem;
+      max-width: 780px;
+      margin: 0 auto;
+      text-align: left;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.55);
+    }
+
+    .live-messenger-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding-bottom: 0.95rem;
+      margin-bottom: 0.95rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .live-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: var(--accent-gold);
+      box-shadow: 0 0 0 4px rgba(197, 160, 89, 0.2);
       flex-shrink: 0;
     }
 
-    /* CONTENEDOR PRINCIPAL DEL MENÚ */
-    .container {
-      max-width: 1200px;
-      margin: 2rem auto 0;
-      padding: 0 1.5rem;
+    .live-messenger-text {
+      font-size: 0.92rem;
+      color: var(--text-primary);
     }
-
-    /* SECCIONES POR CATEGORÍA (EN VISTA TODOS) */
-    .category-section {
-      margin-bottom: 3rem;
-      scroll-margin-top: 155px;
-    }
-
-    .category-section-header {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      margin-bottom: 1.2rem;
-      padding-bottom: 0.5rem;
-      border-bottom: 1px solid #252c35;
-    }
-    .category-section-header h2 {
-      font-family: var(--font-editorial);
-      font-size: 1.45rem;
-      font-weight: 600;
+    .live-messenger-text strong {
       color: var(--accent-gold);
-      letter-spacing: 0.01em;
-    }
-    .category-count {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      background: #14181d;
-      padding: 0.15rem 0.6rem;
-      border-radius: 12px;
-      border: 1px solid var(--border-subtle);
+      font-weight: 600;
     }
 
-    /* GRID COMPACTO SIN FOTOS */
-    .catalog-grid {
+    .windows-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      grid-template-columns: 1fr 1fr;
       gap: 1rem;
+    }
+
+    .window-pill {
+      background: rgba(9, 10, 12, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 4px;
+      padding: 0.75rem 0.95rem;
+    }
+
+    .window-pill-label {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-gold);
+      margin-bottom: 0.2rem;
+      font-weight: 600;
+    }
+
+    .window-pill-desc {
+      font-size: 0.83rem;
+      color: #c8cfd6;
+    }
+
+    /* CONTENEDOR PRINCIPAL DEL CATÁLOGO */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 2.8rem 1.5rem 2rem;
+    }
+
+    /* FILTROS DE CATEGORÍA EN DOS NIVELES */
+    .categories-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.9rem;
+      margin-bottom: 2.8rem;
+      padding-bottom: 1.8rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .cat-row-all {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .cat-row-list {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      width: 100%;
+    }
+
+    .cat-btn {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 0.55rem 1.25rem;
+      border-radius: 3px;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .cat-btn:hover {
+      border-color: var(--accent-gold);
+      color: var(--text-primary);
+    }
+    .cat-btn.active {
+      background: var(--accent-gold);
+      border-color: var(--accent-gold);
+      color: #070809;
+      font-weight: 600;
+    }
+    .cat-btn.btn-all-main {
+      min-width: 210px;
+      padding: 0.65rem 1.8rem;
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+    }
+
+    /* GRID DE PLATILLOS */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 1.5rem;
     }
 
     .dish-card {
       background: var(--surface-card);
       border: 1px solid var(--border-subtle);
-      border-radius: 6px;
-      padding: 1.2rem 1.35rem;
+      border-radius: 5px;
+      padding: 1.65rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: border-color 0.2s, background-color 0.2s;
+      transition: border-color 0.25s, transform 0.2s, background-color 0.25s;
     }
     .dish-card:hover {
-      border-color: #3a434f;
-      background: #12161a;
-    }
-    .dish-card.in-cart {
       border-color: rgba(197, 160, 89, 0.45);
+      background-color: var(--surface-elevated);
+      transform: translateY(-2px);
     }
 
-    .dish-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 0.8rem;
-      margin-bottom: 0.5rem;
+    .dish-category-tag {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent-gold);
+      margin-bottom: 0.45rem;
+      display: block;
     }
 
     .dish-title {
       font-family: var(--font-editorial);
-      font-size: 1.15rem;
+      font-size: 1.22rem;
       font-weight: 600;
-      line-height: 1.35;
       color: var(--text-primary);
-    }
-
-    .dish-presentation {
-      font-size: 0.72rem;
-      color: var(--accent-gold);
-      background: rgba(197, 160, 89, 0.1);
-      border: 1px solid rgba(197, 160, 89, 0.25);
-      padding: 0.18rem 0.5rem;
-      border-radius: 3px;
-      white-space: nowrap;
-      flex-shrink: 0;
+      margin-bottom: 0.6rem;
+      line-height: 1.3;
     }
 
     .dish-desc {
+      font-size: 0.87rem;
       color: var(--text-muted);
-      font-size: 0.84rem;
-      line-height: 1.48;
-      margin-bottom: 0.75rem;
-    }
-
-    .dish-allergens {
-      font-size: 0.74rem;
-      color: #d4b06a;
-      margin-bottom: 0.85rem;
-      display: flex;
-      align-items: center;
-      gap: 0.35rem;
+      line-height: 1.6;
+      margin-bottom: 1.4rem;
     }
 
     .dish-footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-top: 1px solid #191e24;
-      padding-top: 0.8rem;
-      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px solid #1c2128;
     }
 
-    /* PRECIO DISCRETO (SIN BOLD NI SÍMBOLO DE MONEDA) */
     .dish-price {
-      font-size: 1.02rem;
+      font-size: 1.05rem;
+      color: #c6cdd4;
       font-weight: 400;
-      color: #b4bcc4;
-      letter-spacing: 0.02em;
     }
 
-    .btn-add {
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .btn-add-dish {
+      background: transparent;
+      border: 1px solid var(--accent-gold);
+      color: var(--accent-gold);
+      padding: 0.45rem 1rem;
+      border-radius: 3px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-add-dish:hover {
       background: var(--accent-gold);
       color: #070809;
-      border: none;
-      padding: 0.48rem 1.05rem;
-      border-radius: 4px;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      transition: background 0.2s, transform 0.1s;
     }
-    .btn-add:hover { background: var(--accent-gold-hover); }
-    .btn-add:active { transform: scale(0.97); }
 
-    /* SELECTOR DE CANTIDAD EN LÍNEA DENTRO DE LA TARJETA */
-    .card-qty-stepper {
+    .qty-stepper {
       display: inline-flex;
       align-items: center;
-      background: #171c22;
+      background: #0b0d10;
       border: 1px solid var(--accent-gold);
-      border-radius: 4px;
+      border-radius: 3px;
       overflow: hidden;
     }
-    .card-qty-btn {
-      background: transparent;
+    .qty-stepper button {
+      background: none;
       border: none;
       color: var(--accent-gold);
       width: 30px;
       height: 30px;
       font-size: 1rem;
-      font-weight: 600;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       transition: background 0.15s;
     }
-    .card-qty-btn:hover {
-      background: rgba(197, 160, 89, 0.18);
-    }
-    .card-qty-value {
-      padding: 0 0.65rem;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text-primary);
+    .qty-stepper button:hover { background: rgba(197, 160, 89, 0.16); }
+    .qty-stepper span {
       min-width: 28px;
       text-align: center;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-primary);
     }
 
-    /* CARRITO LATERAL (DRAWER) */
+    /* DRAWER / PANEL LATERAL DEL CARRITO */
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      display: none;
+    }
+    .cart-overlay.open { display: block; }
+
     .cart-drawer {
       position: fixed;
       top: 0;
-      right: -420px;
-      width: 400px;
+      right: -430px;
+      width: 100%;
+      max-width: 420px;
       height: 100vh;
-      background: var(--surface-card);
+      background: #0e1115;
       border-left: 1px solid var(--border-subtle);
-      box-shadow: -10px 0 30px rgba(0, 0, 0, 0.75);
-      z-index: 200;
-      transition: right 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 210;
       display: flex;
       flex-direction: column;
+      transition: right 0.3s ease;
     }
     .cart-drawer.open { right: 0; }
 
     .cart-header {
-      padding: 1.4rem 1.8rem;
+      padding: 1.4rem 1.6rem;
       border-bottom: 1px solid var(--border-subtle);
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
-    .cart-header h3 {
+    .cart-header h2 {
       font-family: var(--font-editorial);
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       font-weight: 600;
     }
     .btn-close-cart {
-      background: transparent;
+      background: none;
       border: none;
       color: var(--text-muted);
-      font-size: 1.6rem;
+      font-size: 1.5rem;
       cursor: pointer;
-      line-height: 1;
     }
-    .btn-close-cart:hover { color: var(--text-primary); }
 
-    .cart-items {
-      padding: 1.4rem 1.6rem;
+    .cart-body {
+      flex: 1;
       overflow-y: auto;
-      flex-grow: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 0.9rem;
+      padding: 1.4rem 1.6rem;
     }
 
     .cart-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: var(--surface-elevated);
-      padding: 0.9rem 1rem;
-      border-radius: 4px;
-      border: 1px solid var(--border-subtle);
+      gap: 0.8rem;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid #191e25;
     }
     .cart-item-info h4 {
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 500;
-      margin-bottom: 0.2rem;
-    }
-    .cart-item-info p {
-      font-size: 0.82rem;
-      font-weight: 400;
-      color: #b4bcc4;
-    }
-
-    .cart-item-controls {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-    }
-    .btn-qty {
-      background: #070809;
-      border: 1px solid var(--border-subtle);
       color: var(--text-primary);
-      width: 28px;
-      height: 28px;
-      border-radius: 3px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
-    .cart-item-qty {
-      font-size: 0.85rem;
-      font-weight: 500;
-      min-width: 18px;
-      text-align: center;
+    .cart-item-info span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
     }
 
     .cart-footer {
-      padding: 1.4rem 1.8rem 1.5rem;
+      padding: 1.4rem 1.6rem;
       border-top: 1px solid var(--border-subtle);
-      background: #0a0d10;
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
+      background: #0b0d10;
     }
-    .cart-subtotal {
+    .cart-subtotal-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 0.4rem;
+      margin-bottom: 1rem;
+      font-size: 1.05rem;
     }
-    .cart-subtotal span:first-child { color: var(--text-muted); font-size: 0.9rem; }
-    .cart-subtotal span:last-child { font-size: 1.15rem; font-weight: 400; color: var(--text-primary); }
+    .cart-subtotal-row span:last-child {
+      color: #c6cdd4;
+      font-weight: 400;
+    }
 
     .btn-checkout {
       width: 100%;
@@ -504,150 +492,112 @@
       color: #070809;
       border: none;
       padding: 0.95rem;
+      border-radius: 3px;
       font-weight: 700;
-      font-size: 0.85rem;
-      letter-spacing: 0.08em;
+      font-size: 0.84rem;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
-      border-radius: 4px;
       cursor: pointer;
       transition: background 0.2s;
     }
     .btn-checkout:hover { background: var(--accent-gold-hover); }
+    .btn-checkout:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    .btn-continue-shopping {
-      width: 100%;
-      background: transparent;
-      color: var(--text-primary);
-      border: 1px solid #2e3640;
-      padding: 0.85rem;
-      font-weight: 500;
-      font-size: 0.82rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      border-radius: 4px;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .btn-continue-shopping:hover {
-      border-color: var(--accent-gold);
-      color: var(--accent-gold);
-      background: rgba(197, 160, 89, 0.06);
-    }
-
-    .drawer-clear-wrapper {
-      text-align: center;
-      margin-top: 0.25rem;
-      display: none;
-    }
-    .drawer-clear-wrapper.visible {
-      display: block;
-    }
-
-    .cart-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      background: rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(4px);
-      z-index: 150;
-      display: none;
-    }
-    .cart-overlay.active { display: block; }
-
-    @media (max-width: 650px) {
-      header { padding: 0 1.2rem; }
-      .sticky-nav-wrapper { padding: 0.7rem 0.8rem; }
-      .category-filters { justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 0.2rem; }
-      .filter-btn { flex-shrink: 0; padding: 0.45rem 0.9rem; font-size: 0.75rem; }
-      .catalog-grid { grid-template-columns: 1fr; }
-      .cart-drawer { width: 100%; right: -100%; }
+    @media (max-width: 768px) {
+      header { padding: 0 1.2rem; height: 70px; }
+      .brand-logo-img { height: 40px; }
+      .menu-hero { margin-top: 70px; padding: 3.2rem 1.2rem 2.8rem; }
+      .windows-grid { grid-template-columns: 1fr; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .cat-btn.btn-all-main { width: 100%; max-width: 300px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- HEADER -->
   <header>
     <a href="index.html">
       <img src="assets/images/Logo.White.png" alt="Ikigai Logo" class="brand-logo-img" onerror="this.onerror=null; this.src='Logo.White.png';">
     </a>
-    <div class="header-actions">
-      <a href="index.html" style="color: var(--text-muted); text-decoration: none; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em;">Inicio</a>
-      <button class="btn-cart-toggle" id="headerCartBtn" onclick="toggleCart()">
-        <span>Mi Pedido</span>
-        <span class="cart-badge" id="cartCount">0</span>
+    <div class="header-nav">
+      <a href="index.html" class="nav-link">Inicio</a>
+      <a href="perfil.html" class="nav-link" id="navProfileLink" style="display: none;">Mi Perfil</a>
+      <button type="button" class="btn-cart-header" onclick="toggleCart(true)">
+        <span>Orden</span>
+        <span id="headerCartCount">(0)</span>
       </button>
     </div>
   </header>
 
-  <!-- TÍTULO COMPACTO -->
-  <section class="hero-compact">
-    <span>Nutrición & Precisión</span>
-    <h1>Selección Semanal Meal Prep</h1>
-    <p>Platillos preparados al momento y calibrados al gramo. Entregas en el GAM los Domingos y Miércoles. Todos los precios están expresados en colones.</p>
+  <!-- HERO BANNER CON FOTO DE FONDO DIFUMINADA + VENTANAS DE ENTREGA -->
+  <section class="menu-hero">
+    <div class="menu-hero-bg"></div>
+    <div class="menu-hero-overlay"></div>
+
+    <div class="menu-hero-content">
+      <span class="hero-kicker">Laboratorio Gastronómico · Menú Semanal</span>
+      <h1>Selección <em>Meal Prep</em> de Autor</h1>
+      <p class="hero-subtitle">
+        Preparaciones frescas diseñadas para nutrir su microbiota, porciones calibradas al gramo y logística con cadena de frío en el GAM.
+      </p>
+
+      <!-- MENSAJERO EN VIVO + REGLAS DE ENTREGA -->
+      <div class="delivery-schedule-card">
+        <div class="live-messenger-bar">
+          <span class="live-dot"></span>
+          <p class="live-messenger-text" id="liveDeliveryAnnouncement">
+            Calculando próxima ventana de entrega...
+          </p>
+        </div>
+
+        <div class="windows-grid">
+          <div class="window-pill">
+            <span class="window-pill-label">Ciclo de Domingo (desde 6:00 p.m.)</span>
+            <span class="window-pill-desc">Órdenes recibidas de <strong>Lunes 6:00 p.m. a Viernes 6:00 p.m.</strong> se entregan el Domingo.</span>
+          </div>
+          <div class="window-pill">
+            <span class="window-pill-label">Ciclo de Miércoles (desde 6:00 p.m.)</span>
+            <span class="window-pill-desc">Órdenes recibidas de <strong>Viernes 6:00 p.m. a Lunes 6:00 p.m.</strong> se entregan el Miércoles.</span>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <!-- BARRA DE CATEGORÍAS SIEMPRE VISIBLE (STICKY) -->
-  <nav class="sticky-nav-wrapper" aria-label="Categorías del menú">
-    <div class="category-filters" id="categoryFilters">
-      <button class="filter-btn active" onclick="filterCategory('ALL')">Todos</button>
+  <!-- CATÁLOGO DE PLATILLOS -->
+  <main class="container">
+    <!-- FILTROS EN DOS LÍNEAS: "TODOS" ARRIBA CENTRADO Y CATEGORÍAS ABAJO -->
+    <div class="categories-wrapper" id="categoriesWrapper">
+      <div class="cat-row-all">
+        <button type="button" class="cat-btn btn-all-main active" onclick="filterCategory('TODOS', this)">Todos los Platillos</button>
+      </div>
+      <div class="cat-row-list" id="categoryButtonsList"></div>
     </div>
-  </nav>
 
-  <!-- ENLACE SUTIL DE VACIAR CARRITO (DEBAJO DE CATEGORÍAS) -->
-  <div class="clear-cart-bar" id="topClearCartBar">
-    <button type="button" class="link-clear-cart" onclick="clearCart()">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <polyline points="3 6 5 6 21 6"></polyline>
-        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
-        <path d="M10 11v6"></path>
-        <path d="M14 11v6"></path>
-        <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
-      </svg>
-      <span>Vaciar carrito</span>
-    </button>
-  </div>
-
-  <!-- CONTENEDOR DE SECCIONES Y PLATILLOS -->
-  <main class="container" id="menuContainer">
-    <div style="text-align: center; color: var(--text-muted); padding: 3rem;">
-      Consultando menú en vivo desde el laboratorio...
+    <div id="catalogLoader" style="text-align: center; color: var(--text-muted); padding: 3rem 0;">
+      Cargando selección de la semana...
     </div>
+
+    <div class="menu-grid" id="menuGrid"></div>
   </main>
 
-  <!-- CARRITO LATERAL (DRAWER) -->
-  <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+  <!-- DRAWER DEL CARRITO -->
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart(false)"></div>
   <aside class="cart-drawer" id="cartDrawer">
     <div class="cart-header">
-      <h3>Mi Pedido</h3>
-      <button class="btn-close-cart" onclick="closeCart()" aria-label="Cerrar carrito">&times;</button>
+      <h2>Tu Selección Semanal</h2>
+      <button type="button" class="btn-close-cart" onclick="toggleCart(false)">&times;</button>
     </div>
-
-    <div class="cart-items" id="cartItemsContainer"></div>
-
+    <div class="cart-body" id="cartItemsContainer"></div>
     <div class="cart-footer">
-      <div class="cart-subtotal">
+      <div class="cart-subtotal-row">
         <span>Subtotal</span>
-        <span id="cartSubtotal">0</span>
+        <span id="cartSubtotalDisplay">0</span>
       </div>
-      <button class="btn-checkout" onclick="proceedToCheckout()">Completar Orden &rarr;</button>
-      <button class="btn-continue-shopping" onclick="closeCart()">&larr; Seguir Comprando</button>
-      
-      <!-- ENLACE SUTIL DE VACIAR CARRITO (PIE DEL CARRITO) -->
-      <div class="drawer-clear-wrapper" id="drawerClearCartBar">
-        <button type="button" class="link-clear-cart" onclick="clearCart()">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="3 6 5 6 21 6"></polyline>
-            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
-            <path d="M10 11v6"></path>
-            <path d="M14 11v6"></path>
-            <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
-          </svg>
-          <span>Vaciar carrito</span>
-        </button>
-      </div>
+      <button type="button" class="btn-checkout" id="btnProceedCheckout" onclick="goToCheckout()">Continuar al Checkout</button>
+      <p style="font-size: 0.72rem; color: var(--text-muted); text-align: center; margin-top: 0.55rem;">
+        Precios expresados en colones. El envío se calcula en el siguiente paso.
+      </p>
     </div>
   </aside>
 
@@ -656,245 +606,176 @@
       ? IKIGAI_CONFIG.API_URL 
       : "https://script.google.com/macros/s/AKfycbyJjXsJ0MbEi8xYAt29PjOc9GQr9ee5cVSTnpqBXX44AAX7gXpIL3orqjDOFOyPbyu7uQ/exec";
 
-    let catalog = [];
-    let currentFilter = 'ALL';
+    let allDishes = [];
+    let selectedCategory = 'TODOS';
     let cart = JSON.parse(localStorage.getItem('ikigai_cart') || '[]');
 
-    async function loadCatalog() {
-      try {
-        const response = await fetch(API_URL + (API_URL.includes('?') ? '&' : '?') + 'action=getCatalog');
-        const result = await response.json();
-        
-        if (result.status === 'success' && result.data && result.data.length > 0) {
-          catalog = result.data;
-        } else {
-          showEmptyState("No hay platillos marcados como ACTIVO en este momento.");
-          return;
-        }
-      } catch (err) {
-        console.error("Error al conectar con la API:", err);
-        showEmptyState("No se pudo sincronizar el menú en vivo. Verifica la URL en config.js.");
-        return;
+    if (localStorage.getItem('ikigai_token')) {
+      document.getElementById('navProfileLink').style.display = 'inline-block';
+    }
+
+    // =========================================================================
+    // CÁLCULO EN VIVO DE LA FECHA EXACTA DE ENTREGA (HORA COSTA RICA UTC-6)
+    // =========================================================================
+    function updateLiveDeliveryMessenger() {
+      const now = new Date();
+      // Convertimos la hora actual al huso horario de Costa Rica (America/Costa_Rica)
+      const crString = now.toLocaleString("en-US", { timeZone: "America/Costa_Rica" });
+      const crDate = new Date(crString);
+
+      const day = crDate.getDay(); // 0=Dom, 1=Lun, 2=Mar, 3=Mié, 4=Jue, 5=Vie, 6=Sáb
+      const hour = crDate.getHours();
+
+      // Regla:
+      // Lunes >= 18:00 hasta Viernes < 18:00 -> Entrega Domingo (day 0)
+      // Viernes >= 18:00 hasta Lunes < 18:00 -> Entrega Miércoles (day 3)
+      let targetDayOfWeek;
+      if ((day === 1 && hour >= 18) || day === 2 || day === 3 || day === 4 || (day === 5 && hour < 18)) {
+        targetDayOfWeek = 0; // Domingo
+      } else {
+        targetDayOfWeek = 3; // Miércoles
       }
 
-      buildFilters();
-      renderMenu('ALL');
-      updateCartUI();
+      let daysToAdd = (targetDayOfWeek - day + 7) % 7;
+      if (daysToAdd === 0) {
+        daysToAdd = 7;
+      }
+
+      const deliveryDate = new Date(crDate);
+      deliveryDate.setDate(crDate.getDate() + daysToAdd);
+
+      const diasSemana = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+      const meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+
+      const nombreDia = diasSemana[deliveryDate.getDay()];
+      const numeroDia = deliveryDate.getDate();
+      const nombreMes = meses[deliveryDate.getMonth()];
+      const anio = deliveryDate.getFullYear();
+
+      const msgEl = document.getElementById('liveDeliveryAnnouncement');
+      msgEl.innerHTML = `Si ordenas en este momento, tu entrega está programada para el <strong>${nombreDia} ${numeroDia} de ${nombreMes} de ${anio}</strong> a partir de las 6:00 p.m.`;
     }
 
-    function showEmptyState(message) {
-      document.getElementById('menuContainer').innerHTML = `
-        <div style="text-align: center; color: var(--text-muted); padding: 3rem;">
-          <p>${message}</p>
-        </div>
-      `;
+    // =========================================================================
+    // CARGA DEL CATÁLOGO Y RENDERIZADO DE CATEGORÍAS EN DOS FILAS
+    // =========================================================================
+    async function loadCatalog() {
+      updateLiveDeliveryMessenger();
+      renderCart();
+
+      try {
+        const res = await fetch(`${API_URL}?action=getCatalog`);
+        const data = await res.json();
+
+        if (data.status === 'success') {
+          allDishes = (data.items || []).filter(item => item.activo !== false);
+          renderCategoryButtons();
+          renderDishes();
+        } else {
+          document.getElementById('catalogLoader').textContent = "No se pudo cargar el menú en este momento.";
+        }
+      } catch (err) {
+        document.getElementById('catalogLoader').textContent = "Error de conexión al cargar el catálogo.";
+      }
     }
 
-    function buildFilters() {
-      const filterContainer = document.getElementById('categoryFilters');
-      const categories = ['ALL', ...new Set(catalog.map(item => item.categoria).filter(Boolean))];
-      
-      filterContainer.innerHTML = categories.map(cat => `
-        <button class="filter-btn ${cat === 'ALL' ? 'active' : ''}" onclick="filterCategory('${cat}')">
-          ${cat === 'ALL' ? 'Todos' : cat}
-        </button>
+    function renderCategoryButtons() {
+      const catContainer = document.getElementById('categoryButtonsList');
+      const uniqueCats = [...new Set(allDishes.map(d => (d.categoria || '').trim()).filter(Boolean))];
+
+      catContainer.innerHTML = uniqueCats.map(cat => `
+        <button type="button" class="cat-btn" onclick="filterCategory('${cat.replace(/'/g, "\\'")}', this)">${cat}</button>
       `).join('');
     }
 
-    function filterCategory(selectedCategory) {
-      currentFilter = selectedCategory;
-      document.querySelectorAll('.filter-btn').forEach(btn => {
-        const label = btn.textContent.trim();
-        btn.classList.toggle('active', label === (selectedCategory === 'ALL' ? 'Todos' : selectedCategory));
-      });
-      renderMenu(selectedCategory);
-      
-      const navTop = document.querySelector('.sticky-nav-wrapper').offsetTop - 80;
-      if (window.scrollY > navTop) {
-        window.scrollTo({ top: navTop, behavior: 'smooth' });
-      }
+    function filterCategory(category, btnEl) {
+      selectedCategory = category;
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      renderDishes();
     }
 
-    function getCartQty(dishId) {
-      const found = cart.find(item => String(item.id) === String(dishId));
-      return found ? found.qty : 0;
-    }
+    function renderDishes() {
+      const loader = document.getElementById('catalogLoader');
+      const grid = document.getElementById('menuGrid');
+      loader.style.display = 'none';
 
-    function renderDishCard(dish) {
-      const hasAllergens = dish.alergenos && dish.alergenos.trim() !== '' && dish.alergenos.trim().toLowerCase() !== 'ninguno';
-      const qtyInCart = getCartQty(dish.id);
+      const filtered = selectedCategory === 'TODOS'
+        ? allDishes
+        : allDishes.filter(d => (d.categoria || '').trim() === selectedCategory);
 
-      const actionControlHTML = qtyInCart > 0
-        ? `
-          <div class="card-qty-stepper">
-            <button class="card-qty-btn" onclick="changeQty('${dish.id}', -1)" aria-label="Quitar uno">-</button>
-            <span class="card-qty-value">${qtyInCart}</span>
-            <button class="card-qty-btn" onclick="changeQty('${dish.id}', 1)" aria-label="Agregar uno">+</button>
-          </div>
-        `
-        : `<button class="btn-add" onclick="addToCart('${dish.id}')">+ Agregar</button>`;
-
-      return `
-        <article class="dish-card ${qtyInCart > 0 ? 'in-cart' : ''}" id="card-${dish.id}">
-          <div>
-            <div class="dish-top">
-              <h3 class="dish-title">${dish.nombre}</h3>
-              ${dish.presentacion ? `<span class="dish-presentation">${dish.presentacion}</span>` : ''}
-            </div>
-            <p class="dish-desc">${dish.descripcion || ''}</p>
-            ${hasAllergens ? `<div class="dish-allergens"><span>⚠️ Alérgenos:</span> <span>${dish.alergenos}</span></div>` : ''}
-          </div>
-          <div class="dish-footer">
-            <div class="dish-price">${Number(dish.precio).toLocaleString('es-CR')}</div>
-            <div id="action-${dish.id}">
-              ${actionControlHTML}
-            </div>
-          </div>
-        </article>
-      `;
-    }
-
-    function updateSingleCardControl(dishId) {
-      const cardEl = document.getElementById(`card-${dishId}`);
-      const actionEl = document.getElementById(`action-${dishId}`);
-      if (!cardEl || !actionEl) return;
-
-      const qtyInCart = getCartQty(dishId);
-      cardEl.classList.toggle('in-cart', qtyInCart > 0);
-
-      if (qtyInCart > 0) {
-        actionEl.innerHTML = `
-          <div class="card-qty-stepper">
-            <button class="card-qty-btn" onclick="changeQty('${dishId}', -1)" aria-label="Quitar uno">-</button>
-            <span class="card-qty-value">${qtyInCart}</span>
-            <button class="card-qty-btn" onclick="changeQty('${dishId}', 1)" aria-label="Agregar uno">+</button>
-          </div>
-        `;
-      } else {
-        actionEl.innerHTML = `<button class="btn-add" onclick="addToCart('${dishId}')">+ Agregar</button>`;
-      }
-    }
-
-    function renderMenu(filter) {
-      const container = document.getElementById('menuContainer');
-
-      if (filter === 'ALL') {
-        const categories = [...new Set(catalog.map(item => item.categoria || 'Especialidades'))];
-        
-        container.innerHTML = categories.map(cat => {
-          const dishesInCat = catalog.filter(p => (p.categoria || 'Especialidades') === cat);
-          return `
-            <section class="category-section">
-              <div class="category-section-header">
-                <h2>${cat}</h2>
-                <span class="category-count">${dishesInCat.length} ${dishesInCat.length === 1 ? 'opción' : 'opciones'}</span>
-              </div>
-              <div class="catalog-grid">
-                ${dishesInCat.map(renderDishCard).join('')}
-              </div>
-            </section>
-          `;
-        }).join('');
-        return;
-      }
-
-      const filtered = catalog.filter(p => p.categoria === filter);
       if (filtered.length === 0) {
-        container.innerHTML = `<div style="text-align: center; color: var(--text-muted); padding: 3rem;">No hay platillos disponibles en esta categoría.</div>`;
+        grid.innerHTML = `<p style="color: var(--text-muted); grid-column: 1/-1; text-align: center;">No hay platillos disponibles en esta categoría.</p>`;
         return;
       }
 
-      container.innerHTML = `
-        <section class="category-section">
-          <div class="category-section-header">
-            <h2>${filter}</h2>
-            <span class="category-count">${filtered.length} ${filtered.length === 1 ? 'opción' : 'opciones'}</span>
-          </div>
-          <div class="catalog-grid">
-            ${filtered.map(renderDishCard).join('')}
-          </div>
-        </section>
-      `;
+      grid.innerHTML = filtered.map(dish => {
+        const inCart = cart.find(c => c.id === dish.id);
+        const qty = inCart ? inCart.qty : 0;
+
+        return `
+          <article class="dish-card">
+            <div>
+              <span class="dish-category-tag">${dish.categoria || 'Selección'}</span>
+              <h3 class="dish-title">${dish.nombre}</h3>
+              <p class="dish-desc">${dish.descripcion || ''}</p>
+            </div>
+            <div class="dish-footer">
+              <span class="dish-price">${Number(dish.precio).toLocaleString('es-CR')}</span>
+              <div class="qty-controls">
+                ${qty === 0
+                  ? `<button type="button" class="btn-add-dish" onclick="updateCartQty('${dish.id}', 1)">+ Agregar</button>`
+                  : `<div class="qty-stepper">
+                      <button type="button" onclick="updateCartQty('${dish.id}', -1)">&minus;</button>
+                      <span>${qty}</span>
+                      <button type="button" onclick="updateCartQty('${dish.id}', 1)">+</button>
+                    </div>`
+                }
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
     }
 
-    function pulseHeaderCart() {
-      const btn = document.getElementById('headerCartBtn');
-      if (!btn) return;
-      btn.classList.add('pulse');
-      setTimeout(() => btn.classList.remove('pulse'), 250);
-    }
+    // =========================================================================
+    // GESTIÓN DEL CARRITO
+    // =========================================================================
+    function updateCartQty(dishId, delta) {
+      const dish = allDishes.find(d => d.id === dishId);
+      if (!dish) return;
 
-    function addToCart(dishId) {
-      const product = catalog.find(p => String(p.id) === String(dishId));
-      if (!product) return;
-
-      const existing = cart.find(item => String(item.id) === String(dishId));
-      if (existing) {
-        existing.qty += 1;
-      } else {
+      const existingIdx = cart.findIndex(c => c.id === dishId);
+      if (existingIdx > -1) {
+        cart[existingIdx].qty += delta;
+        if (cart[existingIdx].qty <= 0) {
+          cart.splice(existingIdx, 1);
+        }
+      } else if (delta > 0) {
         cart.push({
-          id: product.id,
-          nombre: product.nombre,
-          precio: Number(product.precio),
-          qty: 1
+          id: dish.id,
+          nombre: dish.nombre,
+          precio: Number(dish.precio),
+          qty: delta
         });
       }
 
-      saveCart();
-      updateSingleCardControl(dishId);
-      updateCartUI();
-      pulseHeaderCart();
-    }
-
-    function changeQty(dishId, delta) {
-      const index = cart.findIndex(item => String(item.id) === String(dishId));
-      if (index === -1) return;
-
-      cart[index].qty += delta;
-      if (cart[index].qty <= 0) {
-        cart.splice(index, 1);
-      }
-
-      saveCart();
-      updateSingleCardControl(dishId);
-      updateCartUI();
-      pulseHeaderCart();
-    }
-
-    function clearCart() {
-      if (cart.length === 0) return;
-      if (!confirm("¿Deseas vaciar todos los platillos de tu carrito?")) return;
-
-      cart = [];
-      saveCart();
-      renderMenu(currentFilter);
-      updateCartUI();
-    }
-
-    function saveCart() {
       localStorage.setItem('ikigai_cart', JSON.stringify(cart));
+      renderDishes();
+      renderCart();
     }
 
-    function updateCartUI() {
-      const countBadge = document.getElementById('cartCount');
+    function renderCart() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = cart.reduce((sum, item) => sum + (item.precio * item.qty), 0);
+
+      document.getElementById('headerCartCount').textContent = `(${totalItems})`;
+      document.getElementById('cartSubtotalDisplay').textContent = subtotal.toLocaleString('es-CR');
+      document.getElementById('btnProceedCheckout').disabled = totalItems === 0;
+
       const container = document.getElementById('cartItemsContainer');
-      const subtotalEl = document.getElementById('cartSubtotal');
-      const topClearBar = document.getElementById('topClearCartBar');
-      const drawerClearBar = document.getElementById('drawerClearCartBar');
-
-      const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
-      const subtotal = cart.reduce((acc, item) => acc + (item.precio * item.qty), 0);
-
-      countBadge.textContent = totalItems;
-      subtotalEl.textContent = subtotal.toLocaleString('es-CR');
-
-      // Mostrar u ocultar los enlaces sutiles de "Vaciar carrito" según si hay ítems
-      const hasItems = cart.length > 0;
-      if (topClearBar) topClearBar.classList.toggle('visible', hasItems);
-      if (drawerClearBar) drawerClearBar.classList.toggle('visible', hasItems);
-
-      if (!hasItems) {
-        container.innerHTML = `<p style="text-align: center; color: var(--text-muted); margin-top: 3rem;">El carrito está vacío.</p>`;
+      if (cart.length === 0) {
+        container.innerHTML = `<p style="color: var(--text-muted); font-size: 0.9rem; text-align: center; margin-top: 2rem;">Tu orden aún está vacía. Selecciona tus platillos del menú.</p>`;
         return;
       }
 
@@ -902,42 +783,24 @@
         <div class="cart-item">
           <div class="cart-item-info">
             <h4>${item.nombre}</h4>
-            <p>${(item.precio * item.qty).toLocaleString('es-CR')}</p>
+            <span>${item.precio.toLocaleString('es-CR')} c/u</span>
           </div>
-          <div class="cart-item-controls">
-            <button class="btn-qty" onclick="changeQty('${item.id}', -1)">-</button>
-            <span class="cart-item-qty">${item.qty}</span>
-            <button class="btn-qty" onclick="changeQty('${item.id}', 1)">+</button>
+          <div class="qty-stepper">
+            <button type="button" onclick="updateCartQty('${item.id}', -1)">&minus;</button>
+            <span>${item.qty}</span>
+            <button type="button" onclick="updateCartQty('${item.id}', 1)">+</button>
           </div>
         </div>
       `).join('');
     }
 
-    function toggleCart() {
-      const drawer = document.getElementById('cartDrawer');
-      const isOpen = drawer.classList.contains('open');
-      if (isOpen) {
-        closeCart();
-      } else {
-        openCart();
-      }
+    function toggleCart(open) {
+      document.getElementById('cartOverlay').classList.toggle('open', open);
+      document.getElementById('cartDrawer').classList.toggle('open', open);
     }
 
-    function openCart() {
-      document.getElementById('cartDrawer').classList.add('open');
-      document.getElementById('cartOverlay').classList.add('active');
-    }
-
-    function closeCart() {
-      document.getElementById('cartDrawer').classList.remove('open');
-      document.getElementById('cartOverlay').classList.remove('active');
-    }
-
-    function proceedToCheckout() {
-      if (cart.length === 0) {
-        alert("Agrega al menos un platillo a tu pedido antes de continuar.");
-        return;
-      }
+    function goToCheckout() {
+      if (cart.length === 0) return;
       window.location.href = "checkout.html";
     }
 
