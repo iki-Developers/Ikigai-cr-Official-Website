@@ -619,16 +619,12 @@
     // =========================================================================
     function updateLiveDeliveryMessenger() {
       const now = new Date();
-      // Convertimos la hora actual al huso horario de Costa Rica (America/Costa_Rica)
       const crString = now.toLocaleString("en-US", { timeZone: "America/Costa_Rica" });
       const crDate = new Date(crString);
 
       const day = crDate.getDay(); // 0=Dom, 1=Lun, 2=Mar, 3=Mié, 4=Jue, 5=Vie, 6=Sáb
       const hour = crDate.getHours();
 
-      // Regla:
-      // Lunes >= 18:00 hasta Viernes < 18:00 -> Entrega Domingo (day 0)
-      // Viernes >= 18:00 hasta Lunes < 18:00 -> Entrega Miércoles (day 3)
       let targetDayOfWeek;
       if ((day === 1 && hour >= 18) || day === 2 || day === 3 || day === 4 || (day === 5 && hour < 18)) {
         targetDayOfWeek = 0; // Domingo
@@ -656,6 +652,18 @@
       msgEl.innerHTML = `Si ordenas en este momento, tu entrega está programada para el <strong>${nombreDia} ${numeroDia} de ${nombreMes} de ${anio}</strong> a partir de las 6:00 p.m.`;
     }
 
+    // Normaliza cualquier estructura de objeto devuelta por Google Apps Script
+    function normalizeDish(raw, index) {
+      return {
+        id: String(raw.id || raw.ID || raw.CAT_ID || `ITEM-${index}`),
+        nombre: String(raw.nombre || raw.NOMBRE || raw.CAT_NOMBRE || raw.platillo || '').trim(),
+        categoria: String(raw.categoria || raw.CATEGORIA || raw.CAT_CATEGORIA || 'Menú Semanal').trim(),
+        descripcion: String(raw.descripcion || raw.DESCRIPCION || raw.CAT_DESCRIPCION || '').trim(),
+        precio: Number(raw.precio || raw.PRECIO || raw.CAT_PRECIO || 0),
+        activo: raw.activo !== undefined ? raw.activo : (raw.ACTIVO !== undefined ? raw.ACTIVO : (raw.CAT_ACTIVO !== undefined ? raw.CAT_ACTIVO : true))
+      };
+    }
+
     // =========================================================================
     // CARGA DEL CATÁLOGO Y RENDERIZADO DE CATEGORÍAS EN DOS FILAS
     // =========================================================================
@@ -667,21 +675,30 @@
         const res = await fetch(`${API_URL}?action=getCatalog`);
         const data = await res.json();
 
-        if (data.status === 'success') {
-          allDishes = (data.items || []).filter(item => item.activo !== false);
+        // Soporta data.platillos, data.items, data.menu, data.data o un arreglo directo
+        const rawList = Array.isArray(data)
+          ? data
+          : (data.platillos || data.items || data.menu || data.data || []);
+
+        if (rawList.length > 0) {
+          allDishes = rawList
+            .map((item, idx) => normalizeDish(item, idx))
+            .filter(d => d.nombre !== '' && d.activo !== false && String(d.activo).toUpperCase() !== 'NO' && String(d.activo).toUpperCase() !== 'INACTIVO');
+
           renderCategoryButtons();
           renderDishes();
         } else {
-          document.getElementById('catalogLoader').textContent = "No se pudo cargar el menú en este momento.";
+          document.getElementById('catalogLoader').textContent = "No se encontraron platillos activos en el catálogo.";
         }
       } catch (err) {
+        console.error("Error cargando catálogo:", err);
         document.getElementById('catalogLoader').textContent = "Error de conexión al cargar el catálogo.";
       }
     }
 
     function renderCategoryButtons() {
       const catContainer = document.getElementById('categoryButtonsList');
-      const uniqueCats = [...new Set(allDishes.map(d => (d.categoria || '').trim()).filter(Boolean))];
+      const uniqueCats = [...new Set(allDishes.map(d => d.categoria).filter(Boolean))];
 
       catContainer.innerHTML = uniqueCats.map(cat => `
         <button type="button" class="cat-btn" onclick="filterCategory('${cat.replace(/'/g, "\\'")}', this)">${cat}</button>
@@ -702,7 +719,7 @@
 
       const filtered = selectedCategory === 'TODOS'
         ? allDishes
-        : allDishes.filter(d => (d.categoria || '').trim() === selectedCategory);
+        : allDishes.filter(d => d.categoria === selectedCategory);
 
       if (filtered.length === 0) {
         grid.innerHTML = `<p style="color: var(--text-muted); grid-column: 1/-1; text-align: center;">No hay platillos disponibles en esta categoría.</p>`;
@@ -716,9 +733,9 @@
         return `
           <article class="dish-card">
             <div>
-              <span class="dish-category-tag">${dish.categoria || 'Selección'}</span>
+              <span class="dish-category-tag">${dish.categoria}</span>
               <h3 class="dish-title">${dish.nombre}</h3>
-              <p class="dish-desc">${dish.descripcion || ''}</p>
+              <p class="dish-desc">${dish.descripcion}</p>
             </div>
             <div class="dish-footer">
               <span class="dish-price">${Number(dish.precio).toLocaleString('es-CR')}</span>
