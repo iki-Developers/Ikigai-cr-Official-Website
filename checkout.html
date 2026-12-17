@@ -146,6 +146,25 @@
       margin-bottom: 1.3rem;
     }
 
+    /* DIVISOR INVITADO */
+    .guest-divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      margin: 1.1rem 0 0.2rem;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+    .guest-divider::before,
+    .guest-divider::after {
+      content: '';
+      flex: 1;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .guest-divider span {
+      padding: 0 0.85rem;
+    }
+
     /* FORMULARIOS */
     .form-grid {
       display: grid;
@@ -262,7 +281,6 @@
       border: 1px solid rgba(95, 179, 123, 0.35);
       padding: 1rem 1.2rem;
       border-radius: 5px;
-      margin-bottom: 1.2rem;
     }
     .logged-banner-text strong { color: var(--success); font-size: 0.88rem; display: block; }
     .logged-banner-text span { color: var(--text-muted); font-size: 0.8rem; }
@@ -533,10 +551,12 @@
     <!-- FLUJO DE CHECKOUT -->
     <div class="checkout-grid" id="checkoutMainView">
       <div>
-        <!-- 1. IDENTIDAD / INICIO DE SESIÓN OTP -->
+        <!-- 1. INICIO DE SESIÓN / REGISTRO O INVITADO -->
         <section class="card">
-          <h2 class="card-title">1. Tus Datos de Contacto</h2>
-          <p class="card-subtitle">Ingresa con tu número de teléfono para cargar tus datos guardados o continuar como invitado.</p>
+          <h2 class="card-title">1. Inicia sesión o regístrate</h2>
+          <p class="card-subtitle">
+            Ingresa tu número de WhatsApp para cargar tus datos guardados y agilizar tu pedido. Si es tu primera vez, te guiaremos para crear tu perfil.
+          </p>
 
           <!-- BANNER SESIÓN INICIADA -->
           <div class="logged-banner" id="loggedBanner" style="display: none;">
@@ -554,11 +574,11 @@
           <div id="otpAuthBox">
             <div class="form-grid">
               <div class="form-group">
-                <label for="otpPhone">Teléfono (8 dígitos)</label>
+                <label for="otpPhone">WhatsApp / Teléfono (8 dígitos)</label>
                 <input type="tel" id="otpPhone" placeholder="Ej: 88887777" maxlength="12">
               </div>
               <div class="form-group" style="display: flex; align-items: flex-end;">
-                <button type="button" class="btn-gold" style="width: 100%;" id="btnRequestOtp" onclick="requestOTP()">Recibir Código de Acceso</button>
+                <button type="button" class="btn-gold" style="width: 100%;" id="btnRequestOtp" onclick="requestOTP()">Iniciar sesión / Registrarme</button>
               </div>
             </div>
 
@@ -592,11 +612,18 @@
             </div>
 
             <div class="status-msg" id="otpStatusMsg"></div>
+
+            <div class="guest-divider">
+              <span>o continúa completando tus datos como invitado</span>
+            </div>
           </div>
+        </section>
 
-          <hr style="border: 0; border-top: 1px solid var(--border-subtle); margin: 1.4rem 0;">
+        <!-- 2. TUS DATOS DE CONTACTO -->
+        <section class="card">
+          <h2 class="card-title">2. Tus datos de contacto</h2>
+          <p class="card-subtitle">Utilizaremos esta información para confirmar tu orden y coordinar la entrega.</p>
 
-          <!-- CAMPOS DE CONTACTO -->
           <div class="form-grid">
             <div class="form-group">
               <label for="chkNombre">Nombre *</label>
@@ -617,9 +644,9 @@
           </div>
         </section>
 
-        <!-- 2. ENTREGA Y MAPA -->
+        <!-- 3. MODALIDAD Y DIRECCIÓN DE ENTREGA -->
         <section class="card">
-          <h2 class="card-title">2. Modalidad y Dirección de Entrega</h2>
+          <h2 class="card-title">3. Modalidad y dirección de entrega</h2>
           <p class="card-subtitle" id="deliveryWindowHint">Cargando próxima ventana de entrega...</p>
 
           <div class="modality-tabs">
@@ -1051,7 +1078,6 @@
           const p = data.profile || {};
           const isNewOrIncomplete = !p.nombre || !p.apellidos || !p.provincia;
           if (isNewOrIncomplete) {
-            // Redirección obligatoria a completar perfil
             window.location.href = 'perfil.html?onboarding=1&from=checkout';
             return;
           }
