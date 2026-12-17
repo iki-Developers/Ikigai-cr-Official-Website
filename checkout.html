@@ -725,11 +725,15 @@
             </div>
           </div>
 
-          <div id="pickupInfoBlock" style="display: none; background: #0b0e11; border: 1px solid var(--border-subtle); padding: 1.1rem; border-radius: 4px;">
-            <strong style="color: var(--accent-gold); display: block; margin-bottom: 0.3rem;">Retiro en El Atelier (Sin costo)</strong>
-            <p style="font-size: 0.86rem; color: var(--text-muted);">
-              Te compartiremos la ubicación exacta de nuestro laboratorio en San José una vez confirmado tu pedido para coordinar tu retiro.
+          <div id="pickupInfoBlock" style="display: none; background: #0b0e11; border: 1px solid var(--border-subtle); padding: 1.2rem; border-radius: 4px;">
+            <strong style="color: var(--accent-gold); display: block; margin-bottom: 0.35rem;">Retiro en El Atelier (Sin costo)</strong>
+            <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 0.85rem;">
+              El retiro se realiza a partir de las <strong style="color: var(--text-primary);">6:00 p.m.</strong> o coordinando previamente por WhatsApp.
             </p>
+            <div style="display: flex; gap: 0.7rem; flex-wrap: wrap;">
+              <a href="https://maps.app.goo.gl/84sepSL4VEz1Dsb2A" target="_blank" class="btn-outline" style="font-size: 0.76rem; padding: 0.5rem 1rem;">📍 Abrir en Google Maps</a>
+              <a href="https://ul.waze.com/ul?place=ChIJkdQGftXjoI8RbyqHK30zeag&ll=9.92943520%2C-84.06449560&navigate=yes&utm_campaign=live_map&utm_source=waze_website&utm_medium=lm_share_location" target="_blank" class="btn-outline" style="font-size: 0.76rem; padding: 0.5rem 1rem;">🚗 Abrir en Waze</a>
+            </div>
           </div>
         </section>
       </div>
@@ -1143,6 +1147,13 @@
         document.getElementById('chkMapsUrl').value = p.mapsUrl;
         const m = p.mapsUrl.match(/q=(-?\d+\.\d+),(-?\d+\.\d+)/);
         if (m) setMapPosition(parseFloat(m[1]), parseFloat(m[2]), 16);
+      }
+
+      // Aplicar preferencia de modalidad guardada sin borrar la dirección
+      if (p.modalidadDefault === 'RETIRO_LABORATORIO') {
+        setModality('RETIRO_LABORATORIO');
+      } else {
+        setModality('DELIVERY');
       }
     }
 
