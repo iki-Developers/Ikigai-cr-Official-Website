@@ -538,7 +538,7 @@
     </a>
     <div class="header-nav">
       <a href="meal-prep.html" class="nav-link">&larr; Volver al Menú</a>
-      <a href="perfil.html" class="nav-link" id="headerProfileLink" style="display: none;">Mi Perfil</a>
+      <a href="perfil.html?from=checkout" class="nav-link" id="headerProfileLink" style="display: none;">Mi Perfil</a>
     </div>
   </header>
 
@@ -565,7 +565,7 @@
               <span id="loggedUserEmail"></span>
             </div>
             <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
-              <a href="perfil.html" class="btn-edit-profile">✎ Editar Datos Permanentes</a>
+              <a href="perfil.html?from=checkout" class="btn-edit-profile">✎ Editar Datos Permanentes</a>
               <button type="button" class="btn-outline" onclick="logoutSession()">Salir</button>
             </div>
           </div>
@@ -651,7 +651,7 @@
 
           <div class="modality-tabs">
             <button type="button" class="modality-tab active" id="tabDelivery" onclick="setModality('DELIVERY')">Envío a Domicilio (GAM)</button>
-            <button type="button" class="modality-tab" id="tabPickup" onclick="setModality('RETIRO_LABORATORIO')">Retiro en el Ikigai (Sin Costo)</button>
+            <button type="button" class="modality-tab" id="tabPickup" onclick="setModality('RETIRO_LABORATORIO')">Retiro en Ikigai (Sin Costo)</button>
           </div>
 
           <div id="deliveryFieldsBlock">
@@ -1285,8 +1285,6 @@
           document.getElementById('confDeliveryDay').textContent = data.diaEntrega;
           document.getElementById('confTotalAmount').textContent = `${Number(data.total).toLocaleString('es-CR')} colones`;
 
-          const waText = encodeURIComponent(`Hola, adjunto mi comprobante de pago para la orden ${data.orderId} por un total de ${Number(data.total).toLocaleString('es-CR')} colones.`);
-          document.getElementById('btnSendReceiptWa').href = `https://wa.me/50660845444?text=${waText}`;
           window.scrollTo({ top: 0, behavior: 'smooth' });
         } else {
           showMsg('orderStatusMsg', 'error', data.message || 'No se pudo procesar tu pedido.');
