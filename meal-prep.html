@@ -22,6 +22,7 @@
       --text-primary: #f5f5f7;
       --text-muted: #9aa1a9;
       --border-subtle: #222830;
+      --success: #5fb37b;
       --font-display: 'Cormorant Garamond', Georgia, serif;
       --font-editorial: 'Lora', Georgia, serif;
       --font-sans: 'Inter', -apple-system, sans-serif;
@@ -66,8 +67,58 @@
 
     .header-actions {
       display: flex;
-      gap: 1.5rem;
+      gap: 1.25rem;
       align-items: center;
+    }
+
+    .nav-link-header {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      transition: color 0.2s;
+    }
+    .nav-link-header:hover {
+      color: var(--accent-gold);
+    }
+
+    /* BOTÓN DE PERFIL SIEMPRE VISIBLE */
+    .btn-profile-header {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 0.52rem 0.95rem;
+      border-radius: 4px;
+      text-decoration: none;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.2s;
+    }
+    .btn-profile-header:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+      background: rgba(197, 160, 89, 0.08);
+    }
+    .btn-profile-header.has-session {
+      border-color: rgba(197, 160, 89, 0.45);
+    }
+    .session-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--success);
+      display: none;
+      flex-shrink: 0;
+    }
+    .btn-profile-header.has-session .session-dot {
+      display: inline-block;
     }
 
     .btn-cart-toggle {
@@ -679,7 +730,12 @@
     .cart-overlay.active { display: block; }
 
     @media (max-width: 700px) {
-      header { padding: 0 1.2rem; }
+      header { padding: 0 1rem; }
+      .brand-logo-img { height: 38px; }
+      .header-actions { gap: 0.6rem; }
+      .nav-link-header { display: none; }
+      .btn-profile-header { padding: 0.48rem 0.7rem; font-size: 0.72rem; }
+      .btn-cart-toggle { padding: 0.48rem 0.85rem; font-size: 0.76rem; }
       .windows-grid { grid-template-columns: 1fr; }
       .sticky-nav-wrapper { padding: 0.7rem 0.8rem; }
       .category-filters { justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 0.2rem; }
@@ -697,7 +753,11 @@
       <img src="assets/images/Logo.White.png" alt="Ikigai Logo" class="brand-logo-img" onerror="this.onerror=null; this.src='Logo.White.png';">
     </a>
     <div class="header-actions">
-      <a href="index.html" style="color: var(--text-muted); text-decoration: none; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em;">Inicio</a>
+      <a href="index.html" class="nav-link-header">Inicio</a>
+      <a href="perfil.html" class="btn-profile-header" id="headerProfileBtn">
+        <span class="session-dot" aria-hidden="true"></span>
+        <span>Mi Perfil</span>
+      </a>
       <button class="btn-cart-toggle" id="headerCartBtn" onclick="toggleCart()">
         <span>Mi Pedido</span>
         <span class="cart-badge" id="cartCount">0</span>
@@ -813,6 +873,12 @@
     let catalog = [];
     let currentFilter = 'ALL';
     let cart = JSON.parse(localStorage.getItem('ikigai_cart') || '[]');
+
+    // Marcar visualmente si el usuario ya tiene sesión iniciada
+    if (localStorage.getItem('ikigai_token')) {
+      const profileBtn = document.getElementById('headerProfileBtn');
+      if (profileBtn) profileBtn.classList.add('has-session');
+    }
 
     // =========================================================================
     // MENSAJERO EN VIVO DE ENTREGA (HORA COSTA RICA)
