@@ -324,15 +324,15 @@
           <label for="profModalidadDefault">Preferencia de entrega por defecto</label>
           <select id="profModalidadDefault">
             <option value="DELIVERY">Envío a Domicilio (GAM)</option>
-            <option value="RETIRO_LABORATORIO">Recoger en IKIGAI (El Atelier — a partir de las 6:00 p.m.)</option>
+            <option value="RETIRO_LABORATORIO">Retiro en Ikigai (a partir de las 6:00 p.m.)</option>
           </select>
           <div class="pickup-info-box">
             <p>
-              Puedes cambiar esta preferencia en cualquier pedido puntual. Si eliges <strong style="color: var(--text-primary);">Recoger en IKIGAI</strong>, el retiro está disponible <strong style="color: var(--accent-gold);">a partir de las 6:00 p.m.</strong> o coordinando previamente por WhatsApp.
+              Puedes cambiar esta preferencia en cualquier pedido puntual. Si eliges <strong style="color: var(--text-primary);">Retiro en Ikigai</strong>, el retiro está disponible <strong style="color: var(--accent-gold);">a partir de las 6:00 p.m.</strong> o coordinando previamente por WhatsApp.
             </p>
             <div style="display: flex; gap: 0.7rem; flex-wrap: wrap;">
-              <a href="https://maps.app.goo.gl/84sepSL4VEz1Dsb2A" target="_blank" class="btn-outline" style="font-size: 0.75rem; padding: 0.45rem 0.9rem;">📍 Google Maps (El Atelier)</a>
-              <a href="https://ul.waze.com/ul?place=ChIJkdQGftXjoI8RbyqHK30zeag&ll=9.92943520%2C-84.06449560&navigate=yes&utm_campaign=live_map&utm_source=waze_website&utm_medium=lm_share_location" target="_blank" class="btn-outline" style="font-size: 0.75rem; padding: 0.45rem 0.9rem;">🚗 Waze (El Atelier)</a>
+              <a href="https://maps.app.goo.gl/84sepSL4VEz1Dsb2A" target="_blank" class="btn-outline" style="font-size: 0.75rem; padding: 0.45rem 0.9rem;">📍 Google Maps (Ikigai)</a>
+              <a href="https://ul.waze.com/ul?place=ChIJkdQGftXjoI8RbyqHK30zeag&ll=9.92943520%2C-84.06449560&navigate=yes&utm_campaign=live_map&utm_source=waze_website&utm_medium=lm_share_location" target="_blank" class="btn-outline" style="font-size: 0.75rem; padding: 0.45rem 0.9rem;">🚗 Waze (Ikigai)</a>
             </div>
           </div>
         </div>
@@ -406,7 +406,7 @@
 
       <div style="display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 1.2rem;">
         <button type="button" class="btn-gold" onclick="saveProfile()">Guardar Datos Permanentes</button>
-        <a href="checkout.html" class="btn-outline" id="btnBackToCheckout">Ir a Finalizar Pedido &rarr;</a>
+        <a href="meal-prep.html" class="btn-outline" id="btnBackToCheckout">&larr; Volver al Menú</a>
       </div>
 
       <div class="status-msg" id="profStatusMsg"></div>
@@ -425,9 +425,23 @@
 
     const urlParams = new URLSearchParams(window.location.search);
     const isOnboarding = urlParams.get('onboarding') === '1';
+    const fromParam = urlParams.get('from');
+    const savedCart = JSON.parse(localStorage.getItem('ikigai_cart') || '[]');
     const token = localStorage.getItem('ikigai_token');
     let zones = [];
     let map, marker;
+
+    // Configurar botón de regreso inteligente según el origen y el carrito
+    const backBtn = document.getElementById('btnBackToCheckout');
+    if (backBtn) {
+      if (fromParam === 'checkout' || (isOnboarding && savedCart.length > 0)) {
+        backBtn.href = 'checkout.html';
+        backBtn.innerHTML = '&larr; Volver a Finalizar Pedido';
+      } else {
+        backBtn.href = 'meal-prep.html';
+        backBtn.innerHTML = '&larr; Volver al Menú';
+      }
+    }
 
     function showLoading(msg = "Cargando tu perfil...") {
       document.getElementById('loadingText').textContent = msg;
@@ -646,7 +660,7 @@
         hideLoading();
         if (data.status === 'success') {
           showMsg('success', '¡Datos permanentes guardados correctamente!');
-          if (isOnboarding) {
+          if (isOnboarding || (fromParam === 'checkout' && savedCart.length > 0)) {
             setTimeout(() => { window.location.href = 'checkout.html'; }, 900);
           }
         } else {
