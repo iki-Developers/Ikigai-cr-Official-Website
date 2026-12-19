@@ -93,11 +93,31 @@
     }
     .nav-link:hover { color: var(--accent-gold); }
 
-    /* LAYOUT CON BARRA LATERAL */
+    /* CONTENEDOR */
     .container {
       max-width: 1120px;
       margin: 108px auto 0;
       padding: 0 1.5rem;
+    }
+
+    /* VISTA DE LOGIN INTEGRADA EN PERFIL */
+    .auth-card {
+      max-width: 500px;
+      margin: 2.5rem auto 0;
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 2.4rem 2.2rem;
+    }
+    .new-user-notice {
+      background: rgba(197, 160, 89, 0.12);
+      border: 1px solid rgba(197, 160, 89, 0.45);
+      color: #f3dfb6;
+      padding: 0.75rem 0.95rem;
+      border-radius: 4px;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      margin-bottom: 0.9rem;
     }
 
     .onboarding-banner {
@@ -189,12 +209,8 @@
     }
 
     /* PANELES DE CONTENIDO */
-    .tab-panel {
-      display: none;
-    }
-    .tab-panel.active {
-      display: block;
-    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
 
     .card {
       background: var(--surface-card);
@@ -380,6 +396,7 @@
     }
     .status-msg.error { display: block; background: rgba(224, 108, 117, 0.12); color: var(--danger); border: 1px solid rgba(224, 108, 117, 0.35); }
     .status-msg.success { display: block; background: rgba(95, 179, 123, 0.12); color: var(--success); border: 1px solid rgba(95, 179, 123, 0.35); }
+    .status-msg.info { display: block; background: rgba(197, 160, 89, 0.12); color: #e8cfa0; border: 1px solid rgba(197, 160, 89, 0.35); }
 
     /* MIS ÓRDENES */
     .reconciliation-note {
@@ -414,18 +431,9 @@
       transition: background 0.18s;
       gap: 0.5rem;
     }
-    .order-row-card:hover {
-      background: rgba(197, 160, 89, 0.06);
-    }
-    .order-id-cell strong {
-      color: var(--accent-gold);
-      font-size: 0.9rem;
-      display: block;
-    }
-    .order-id-cell span {
-      font-size: 0.74rem;
-      color: var(--text-muted);
-    }
+    .order-row-card:hover { background: rgba(197, 160, 89, 0.06); }
+    .order-id-cell strong { color: var(--accent-gold); font-size: 0.9rem; display: block; }
+    .order-id-cell span { font-size: 0.74rem; color: var(--text-muted); }
     .order-date-cell { font-size: 0.86rem; color: var(--text-primary); }
     .order-total-cell { font-size: 0.92rem; font-weight: 500; color: var(--text-primary); }
     .order-status-cell { text-align: right; }
@@ -509,9 +517,7 @@
       color: var(--text-muted);
       margin-bottom: 0.15rem;
     }
-    .modal-items-list {
-      margin-bottom: 1.2rem;
-    }
+    .modal-items-list { margin-bottom: 1.2rem; }
     .modal-items-list h4 {
       font-size: 0.74rem;
       text-transform: uppercase;
@@ -568,201 +574,246 @@
       <img src="assets/images/Logo.White.png" alt="Ikigai Logo" class="brand-logo-img" onerror="this.onerror=null; this.src='Logo.White.png';">
     </a>
     <div class="header-nav">
-      <a href="meal-prep.html" class="nav-link">Menú</a>
-      <a href="checkout.html" class="nav-link">Checkout</a>
+      <a href="meal-prep.html" class="nav-link">&larr; Menú</a>
+      <a href="checkout.html" class="nav-link" id="headerCheckoutLink" style="display: none;">Checkout</a>
     </div>
   </header>
 
   <main class="container">
-    <div class="onboarding-banner" id="onboardingBanner">
-      <strong>¡Ya casi terminas!</strong> Completa y guarda tus datos personales y dirección para agilizar tu pedido y futuras entregas.
-    </div>
+    <!-- VISTA DE INICIO DE SESIÓN INTEGRADA (CUANDO NO HAY SESIÓN ACTIVA) -->
+    <section class="auth-card" id="profileAuthView" style="display: none;">
+      <span class="page-kicker">Mi Cuenta IKIGAI</span>
+      <h1 class="card-title" style="font-size: 1.8rem;">Inicia sesión o regístrate</h1>
+      <p class="card-subtitle" style="margin-bottom: 1.4rem;">
+        Ingresa tu número de WhatsApp para consultar tus órdenes, estatus de pago y gestionar tus datos de entrega.
+      </p>
 
-    <div class="profile-layout">
-      <!-- BARRA LATERAL IZQUIERDA -->
-      <aside class="sidebar">
-        <div class="sidebar-user">
-          <span>Mi Cuenta</span>
-          <strong id="sidebarUserName">Cliente IKIGAI</strong>
+      <div class="form-group">
+        <label for="profOtpPhone">WhatsApp / Teléfono (8 dígitos)</label>
+        <input type="tel" id="profOtpPhone" placeholder="Ej: 88887777" maxlength="12">
+      </div>
+      <button type="button" class="btn-gold" style="width: 100%;" onclick="requestProfileOTP()">Iniciar sesión / Registrarme</button>
+
+      <!-- CAMPO DE CORREO PARA USUARIO NUEVO -->
+      <div id="profNewUserEmailSection" style="display: none; margin-top: 1.1rem;">
+        <div class="new-user-notice">
+          ¡Bienvenido! Parece que eres un usuario nuevo. Regístrate ingresando tu correo electrónico de preferencia para enviarte tu código de acceso.
         </div>
-
-        <nav class="sidebar-nav" aria-label="Secciones del perfil">
-          <button type="button" class="sidebar-btn active" data-tab="personal" onclick="switchTab('personal')">
-            <span>Mis Datos Personales</span>
-          </button>
-          <button type="button" class="sidebar-btn" data-tab="direccion" onclick="switchTab('direccion')">
-            <span>Dirección y Entrega</span>
-          </button>
-          <button type="button" class="sidebar-btn" data-tab="ordenes" onclick="switchTab('ordenes')">
-            <span>Mis Órdenes</span>
-          </button>
-        </nav>
-
-        <div class="sidebar-footer">
-          <a href="meal-prep.html" class="btn-outline" id="btnBackToCheckout" style="width: 100%; font-size: 0.76rem;">&larr; Volver al Menú</a>
-          <button type="button" class="btn-outline" style="width: 100%; font-size: 0.74rem; color: var(--text-muted);" onclick="logoutProfile()">Cerrar Sesión</button>
+        <div class="form-group">
+          <label for="profOtpEmail">Correo Electrónico</label>
+          <input type="email" id="profOtpEmail" placeholder="tu@correo.com">
         </div>
-      </aside>
+        <button type="button" class="btn-gold" style="width: 100%;" onclick="requestProfileOTP()">Registrar y Enviar Código</button>
+      </div>
 
-      <!-- CONTENIDO DERECHO -->
-      <div>
-        <!-- PESTAÑA 1: MIS DATOS PERSONALES -->
-        <section class="tab-panel active" id="panel-personal">
-          <div class="card">
-            <span class="page-kicker">Sección 01</span>
-            <h1 class="card-title">Mis Datos Personales</h1>
-            <p class="card-subtitle">Esta información se utiliza para confirmar tus pedidos y contactarte por WhatsApp si es necesario.</p>
+      <!-- CAMPO CÓDIGO OTP -->
+      <div id="profOtpVerifySection" style="display: none; margin-top: 1.1rem;">
+        <div class="form-group">
+          <label for="profOtpCode">Código de Verificación (6 dígitos)</label>
+          <input type="text" id="profOtpCode" placeholder="000000" maxlength="6" style="letter-spacing: 0.25em; font-weight: 700;">
+        </div>
+        <button type="button" class="btn-gold" style="width: 100%;" onclick="verifyProfileOTP()">Verificar Código</button>
+      </div>
 
-            <div class="form-grid">
-              <div class="form-group">
-                <label for="profNombre">Nombre *</label>
-                <input type="text" id="profNombre" placeholder="Tu nombre">
-              </div>
-              <div class="form-group">
-                <label for="profApellidos">Apellidos *</label>
-                <input type="text" id="profApellidos" placeholder="Tus apellidos">
-              </div>
-              <div class="form-group">
-                <label for="profTelefono">Teléfono WhatsApp *</label>
-                <input type="tel" id="profTelefono" placeholder="88887777">
-              </div>
-              <div class="form-group">
-                <label for="profEmail">Correo Electrónico *</label>
-                <input type="email" id="profEmail" placeholder="tu@correo.com">
-              </div>
-            </div>
+      <div class="status-msg" id="profOtpStatusMsg"></div>
 
-            <div style="margin-top: 1.2rem;">
-              <button type="button" class="btn-gold" onclick="saveProfile()">Guardar Cambios</button>
-            </div>
-            <div class="status-msg" id="profStatusMsgPersonal"></div>
+      <div style="margin-top: 1.5rem; text-align: center;">
+        <a href="meal-prep.html" class="nav-link">&larr; Volver al Menú</a>
+      </div>
+    </section>
+
+    <!-- CONTENEDOR DEL PERFIL (SOLO CON SESIÓN ACTIVA) -->
+    <div id="profileMainContent" style="display: none;">
+      <div class="onboarding-banner" id="onboardingBanner">
+        <strong>¡Ya casi terminas!</strong> Completa y guarda tus datos personales y dirección para agilizar tu pedido y futuras entregas.
+      </div>
+
+      <div class="profile-layout">
+        <!-- BARRA LATERAL IZQUIERDA -->
+        <aside class="sidebar">
+          <div class="sidebar-user">
+            <span>Mi Cuenta</span>
+            <strong id="sidebarUserName">Cliente IKIGAI</strong>
           </div>
-        </section>
 
-        <!-- PESTAÑA 2: DIRECCIÓN Y ENTREGA -->
-        <section class="tab-panel" id="panel-direccion">
-          <div class="card">
-            <span class="page-kicker">Sección 02</span>
-            <h1 class="card-title">Dirección y Preferencia de Entrega</h1>
-            <p class="card-subtitle">Elige tu modalidad predeterminada y mantén actualizada tu dirección para entregas rápidas y exactas.</p>
+          <nav class="sidebar-nav" aria-label="Secciones del perfil">
+            <button type="button" class="sidebar-btn active" data-tab="personal" onclick="switchTab('personal')">
+              <span>Mis Datos Personales</span>
+            </button>
+            <button type="button" class="sidebar-btn" data-tab="direccion" onclick="switchTab('direccion')">
+              <span>Dirección y Entrega</span>
+            </button>
+            <button type="button" class="sidebar-btn" data-tab="ordenes" onclick="switchTab('ordenes')">
+              <span>Mis Órdenes</span>
+            </button>
+          </nav>
 
-            <div class="form-group" style="margin-bottom: 1.6rem;">
-              <label for="profModalidadDefault">Modalidad predeterminada</label>
-              <select id="profModalidadDefault">
-                <option value="DELIVERY">Envío a Domicilio (GAM)</option>
-                <option value="RETIRO_LABORATORIO">Retiro en Ikigai (a partir de las 6:00 p.m.)</option>
-              </select>
-              <div class="pickup-info-box">
-                <p>
-                  Puedes cambiar esta preferencia en cualquier pedido puntual. Si eliges <strong style="color: var(--text-primary);">Retiro en Ikigai</strong>, está disponible <strong style="color: var(--accent-gold);">a partir de las 6:00 p.m.</strong> o coordinando por WhatsApp.
-                </p>
-                <div style="display: flex; gap: 0.7rem; flex-wrap: wrap;">
-                  <a href="https://maps.app.goo.gl/84sepSL4VEz1Dsb2A" target="_blank" class="btn-outline" style="font-size: 0.75rem; padding: 0.45rem 0.9rem;">📍 Google Maps (Ikigai)</a>
-                  <a href="https://ul.waze.com/ul?place=ChIJkdQGftXjoI8RbyqHK30zeag&ll=9.92943520%2C-84.06449560&navigate=yes&utm_campaign=live_map&utm_source=waze_website&utm_medium=lm_share_location" target="_blank" class="btn-outline" style="font-size: 0.75rem; padding: 0.45rem 0.9rem;">🚗 Waze (Ikigai)</a>
+          <div class="sidebar-footer">
+            <a href="meal-prep.html" class="btn-outline" id="btnBackToCheckout" style="width: 100%; font-size: 0.76rem;">&larr; Volver al Menú</a>
+            <button type="button" class="btn-outline" style="width: 100%; font-size: 0.74rem; color: var(--text-muted);" onclick="logoutProfile()">Cerrar Sesión</button>
+          </div>
+        </aside>
+
+        <!-- CONTENIDO DERECHO -->
+        <div>
+          <!-- PESTAÑA 1: MIS DATOS PERSONALES -->
+          <section class="tab-panel active" id="panel-personal">
+            <div class="card">
+              <span class="page-kicker">Sección 01</span>
+              <h1 class="card-title">Mis Datos Personales</h1>
+              <p class="card-subtitle">Esta información se utiliza para confirmar tus pedidos y contactarte por WhatsApp si es necesario.</p>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="profNombre">Nombre *</label>
+                  <input type="text" id="profNombre" placeholder="Tu nombre">
+                </div>
+                <div class="form-group">
+                  <label for="profApellidos">Apellidos *</label>
+                  <input type="text" id="profApellidos" placeholder="Tus apellidos">
+                </div>
+                <div class="form-group">
+                  <label for="profTelefono">Teléfono WhatsApp *</label>
+                  <input type="tel" id="profTelefono" placeholder="88887777">
+                </div>
+                <div class="form-group">
+                  <label for="profEmail">Correo Electrónico *</label>
+                  <input type="email" id="profEmail" placeholder="tu@correo.com">
                 </div>
               </div>
-            </div>
 
-            <div class="form-grid">
-              <div class="form-group">
-                <label for="profProvincia">Provincia *</label>
-                <select id="profProvincia" onchange="onProvinciaChange();">
-                  <option value="">Selecciona provincia...</option>
+              <div style="margin-top: 1.2rem;">
+                <button type="button" class="btn-gold" onclick="saveProfile()">Guardar Cambios</button>
+              </div>
+              <div class="status-msg" id="profStatusMsgPersonal"></div>
+            </div>
+          </section>
+
+          <!-- PESTAÑA 2: DIRECCIÓN Y ENTREGA -->
+          <section class="tab-panel" id="panel-direccion">
+            <div class="card">
+              <span class="page-kicker">Sección 02</span>
+              <h1 class="card-title">Dirección y Preferencia de Entrega</h1>
+              <p class="card-subtitle">Elige tu modalidad predeterminada y mantén actualizada tu dirección para entregas rápidas y exactas.</p>
+
+              <div class="form-group" style="margin-bottom: 1.6rem;">
+                <label for="profModalidadDefault">Modalidad predeterminada</label>
+                <select id="profModalidadDefault">
+                  <option value="DELIVERY">Envío a Domicilio (GAM)</option>
+                  <option value="RETIRO_LABORATORIO">Retiro en Ikigai (a partir de las 6:00 p.m.)</option>
                 </select>
-              </div>
-              <div class="form-group">
-                <label for="profCanton">Cantón *</label>
-                <select id="profCanton" onchange="onCantonChange();">
-                  <option value="">Selecciona cantón...</option>
-                </select>
-              </div>
-              <div class="form-group full">
-                <label for="profDistrito">Distrito *</label>
-                <select id="profDistrito">
-                  <option value="">Selecciona distrito...</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="form-group" style="margin-top: 0.6rem;">
-              <label class="checkbox-row">
-                <input type="checkbox" id="profEsCondominio" onchange="toggleCondominio();">
-                <span>La entrega es en un condominio o residencial con seguridad</span>
-              </label>
-            </div>
-
-            <div class="form-group" id="profCondominioGroup" style="display: none;">
-              <label for="profCondominioCasa">Nombre del Condominio y # de Casa / Apartamento *</label>
-              <input type="text" id="profCondominioCasa" placeholder="Ej: Condominio Las Palmas, Casa 14B">
-            </div>
-
-            <div class="form-group">
-              <label for="profSenas">Señas Exactas de Entrega *</label>
-              <textarea id="profSenas" placeholder="Color de portón, puntos de referencia, instrucciones..."></textarea>
-            </div>
-
-            <div class="form-group" style="margin-top: 1.2rem;">
-              <label>Ubicación Exacta en el Mapa *</label>
-              <div class="map-search-bar">
-                <input type="text" id="profMapSearch" placeholder="Buscar condominio, barrio o calle...">
-                <button type="button" class="btn-outline" onclick="searchProfileMap()">Buscar</button>
-              </div>
-
-              <div class="map-wrapper">
-                <div class="map-choice-overlay" id="profMapOverlay">
-                  <div class="map-choice-box">
-                    <h4 id="overlayTitle">¿Cómo prefieres indicar tu ubicación?</h4>
-                    <p id="overlayDesc">Actualmente no hay un punto fijado en el mapa. Elige si deseas usar tu GPS o buscarlo manualmente.</p>
-                    <div class="overlay-address-preview" id="overlayAddressPreview"></div>
-                    <div class="map-choice-actions">
-                      <button type="button" class="btn-gold" id="btnKeepLocation" style="display: none;" onclick="dismissProfMapOverlay(false)">✓ Conservar ubicación actual</button>
-                      <button type="button" class="btn-gold" id="btnUseGps" onclick="useGpsOnProfile()">📍 Usar mi ubicación GPS</button>
-                      <button type="button" class="btn-outline" id="btnManualSearch" onclick="dismissProfMapOverlay(true)">Buscar manualmente en el mapa</button>
-                    </div>
+                <div class="pickup-info-box">
+                  <p>
+                    Puedes cambiar esta preferencia en cualquier pedido puntual. Si eliges <strong style="color: var(--text-primary);">Retiro en Ikigai</strong>, está disponible <strong style="color: var(--accent-gold);">a partir de las 6:00 p.m.</strong> o coordinando por WhatsApp.
+                  </p>
+                  <div style="display: flex; gap: 0.7rem; flex-wrap: wrap;">
+                    <a href="https://maps.app.goo.gl/84sepSL4VEz1Dsb2A" target="_blank" class="btn-outline" style="font-size: 0.75rem; padding: 0.45rem 0.9rem;">📍 Google Maps (Ikigai)</a>
+                    <a href="https://ul.waze.com/ul?place=ChIJkdQGftXjoI8RbyqHK30zeag&ll=9.92943520%2C-84.06449560&navigate=yes&utm_campaign=live_map&utm_source=waze_website&utm_medium=lm_share_location" target="_blank" class="btn-outline" style="font-size: 0.75rem; padding: 0.45rem 0.9rem;">🚗 Waze (Ikigai)</a>
                   </div>
                 </div>
-                <div id="profileMap"></div>
               </div>
 
-              <input type="hidden" id="profMapsUrl">
-              <div class="saved-location-summary">
-                <div class="saved-location-text" id="profCoordLabel">Sin punto fijado en el mapa.</div>
-                <button type="button" class="btn-outline" style="padding: 0.45rem 0.85rem; font-size: 0.74rem;" onclick="openMapChoiceOverlay()">Actualizar punto</button>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="profProvincia">Provincia *</label>
+                  <select id="profProvincia" onchange="onProvinciaChange();">
+                    <option value="">Selecciona provincia...</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="profCanton">Cantón *</label>
+                  <select id="profCanton" onchange="onCantonChange();">
+                    <option value="">Selecciona cantón...</option>
+                  </select>
+                </div>
+                <div class="form-group full">
+                  <label for="profDistrito">Distrito *</label>
+                  <select id="profDistrito">
+                    <option value="">Selecciona distrito...</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-top: 0.6rem;">
+                <label class="checkbox-row">
+                  <input type="checkbox" id="profEsCondominio" onchange="toggleCondominio();">
+                  <span>La entrega es en un condominio o residencial con seguridad</span>
+                </label>
+              </div>
+
+              <div class="form-group" id="profCondominioGroup" style="display: none;">
+                <label for="profCondominioCasa">Nombre del Condominio y # de Casa / Apartamento *</label>
+                <input type="text" id="profCondominioCasa" placeholder="Ej: Condominio Las Palmas, Casa 14B">
+              </div>
+
+              <div class="form-group">
+                <label for="profSenas">Señas Exactas de Entrega *</label>
+                <textarea id="profSenas" placeholder="Color de portón, puntos de referencia, instrucciones..."></textarea>
+              </div>
+
+              <div class="form-group" style="margin-top: 1.2rem;">
+                <label>Ubicación Exacta en el Mapa (Opcional)</label>
+                <div class="map-search-bar">
+                  <input type="text" id="profMapSearch" placeholder="Buscar condominio, barrio o calle...">
+                  <button type="button" class="btn-outline" onclick="searchProfileMap()">Buscar</button>
+                </div>
+
+                <div class="map-wrapper">
+                  <div class="map-choice-overlay" id="profMapOverlay">
+                    <div class="map-choice-box">
+                      <h4 id="overlayTitle">¿Cómo prefieres indicar tu ubicación?</h4>
+                      <p id="overlayDesc">Este paso es opcional. Puedes usar tu GPS, buscar manualmente o continuar sin marcar el mapa.</p>
+                      <div class="overlay-address-preview" id="overlayAddressPreview"></div>
+                      <div class="map-choice-actions">
+                        <button type="button" class="btn-gold" id="btnKeepLocation" style="display: none;" onclick="dismissProfMapOverlay(false)">✓ Conservar ubicación actual</button>
+                        <button type="button" class="btn-gold" id="btnUseGps" onclick="useGpsOnProfile()">📍 Usar mi ubicación GPS</button>
+                        <button type="button" class="btn-outline" id="btnManualSearch" onclick="dismissProfMapOverlay(true)">Buscar manualmente en el mapa</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div id="profileMap"></div>
+                </div>
+
+                <input type="hidden" id="profMapsUrl">
+                <div class="saved-location-summary">
+                  <div class="saved-location-text" id="profCoordLabel">Sin punto fijado en el mapa (opcional).</div>
+                  <button type="button" class="btn-outline" style="padding: 0.45rem 0.85rem; font-size: 0.74rem;" onclick="openMapChoiceOverlay()">Actualizar punto</button>
+                </div>
+              </div>
+
+              <div style="margin-top: 1.4rem;">
+                <button type="button" class="btn-gold" onclick="saveProfile()">Guardar Dirección y Preferencia</button>
+              </div>
+              <div class="status-msg" id="profStatusMsgDireccion"></div>
+            </div>
+          </section>
+
+          <!-- PESTAÑA 3: MIS ÓRDENES -->
+          <section class="tab-panel" id="panel-ordenes">
+            <div class="card">
+              <span class="page-kicker">Sección 03</span>
+              <h1 class="card-title">Mis Órdenes</h1>
+              <p class="card-subtitle">Haz clic en cualquier pedido para ver el desglose completo de platillos, envío y monto final.</p>
+
+              <div class="reconciliation-note">
+                <span>El proceso de conciliación de pagos puede tardar hasta <strong>24 horas hábiles</strong>.</span>
+              </div>
+
+              <div class="orders-table-header">
+                <span>Orden</span>
+                <span>Fecha</span>
+                <span>Monto</span>
+                <span style="text-align: right;">Estatus</span>
+              </div>
+
+              <div id="ordersListContainer">
+                <p style="color: var(--text-muted); font-size: 0.88rem; padding: 1.5rem 0; text-align: center;">
+                  Aún no tienes órdenes registradas.
+                </p>
               </div>
             </div>
-
-            <div style="margin-top: 1.4rem;">
-              <button type="button" class="btn-gold" onclick="saveProfile()">Guardar Dirección y Preferencia</button>
-            </div>
-            <div class="status-msg" id="profStatusMsgDireccion"></div>
-          </div>
-        </section>
-
-        <!-- PESTAÑA 3: MIS ÓRDENES -->
-        <section class="tab-panel" id="panel-ordenes">
-          <div class="card">
-            <span class="page-kicker">Sección 03</span>
-            <h1 class="card-title">Mis Órdenes</h1>
-            <p class="card-subtitle">Haz clic en cualquier pedido para ver el desglose completo de platillos, envío y monto final.</p>
-
-            <div class="reconciliation-note">
-              <span>El proceso de conciliación de pagos puede tardar hasta <strong>24 horas hábiles</strong>.</span>
-            </div>
-
-            <div class="orders-table-header">
-              <span>Orden</span>
-              <span>Fecha</span>
-              <span>Monto</span>
-              <span style="text-align: right;">Estatus</span>
-            </div>
-
-            <div id="ordersListContainer">
-              <p style="color: var(--text-muted); font-size: 0.88rem; padding: 1.5rem 0; text-align: center;">
-                Aún no tienes órdenes registradas.
-              </p>
-            </div>
-          </div>
-        </section>
+          </section>
+        </div>
       </div>
     </div>
   </main>
@@ -823,7 +874,7 @@
     const isOnboarding = urlParams.get('onboarding') === '1';
     const fromParam = urlParams.get('from');
     const savedCart = JSON.parse(localStorage.getItem('ikigai_cart') || '[]');
-    const token = localStorage.getItem('ikigai_token');
+    let token = localStorage.getItem('ikigai_token') || '';
 
     let zones = [];
     let ordersCache = [];
@@ -831,6 +882,11 @@
     let mapInitialized = false;
     let currentLat = null, currentLng = null;
     let lastMapAddress = '';
+
+    // Mostrar enlace Checkout en el header solo si hay productos en el carrito o vino de checkout
+    if (savedCart.length > 0 || fromParam === 'checkout') {
+      document.getElementById('headerCheckoutLink').style.display = 'inline-block';
+    }
 
     // Botón de regreso inteligente
     const backBtn = document.getElementById('btnBackToCheckout');
@@ -879,32 +935,101 @@
         }
       });
     }
+    function showAuthMsg(type, text) {
+      const el = document.getElementById('profOtpStatusMsg');
+      el.className = `status-msg ${type}`;
+      el.textContent = text;
+    }
 
-    // Limpiar fechas tipo "2026-12-18T01:19:00.000Z" a "18 dic 2026"
     function formatFechaCR(raw) {
       if (!raw) return 'Sin fecha';
       const str = String(raw).trim();
       const d = new Date(str.includes('T') ? str : str.replace(' ', 'T'));
-      if (isNaN(d.getTime())) {
-        return str.split('T')[0];
-      }
+      if (isNaN(d.getTime())) return str.split('T')[0];
       const meses = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
       return `${d.getDate()} ${meses[d.getMonth()]} ${d.getFullYear()}`;
     }
 
     function formatOrderStatus(rawStatus) {
       const s = String(rawStatus || '').trim().toUpperCase();
-      if (s.includes('PAGAD')) {
-        return { label: 'Pagada', cls: 'paid' };
-      }
+      if (s.includes('PAGAD')) return { label: 'Pagada', cls: 'paid' };
       return { label: 'Pendiente de pago', cls: 'pending' };
+    }
+
+    // =========================================================================
+    // LOGIN OTP DIRECTO EN PERFIL (SIN REDIRIGIR A CHECKOUT)
+    // =========================================================================
+    async function requestProfileOTP() {
+      const telefono = document.getElementById('profOtpPhone').value.trim();
+      const email = document.getElementById('profOtpEmail').value.trim();
+      if (!telefono) {
+        showAuthMsg('error', 'Por favor ingresa tu número de teléfono.');
+        return;
+      }
+
+      showAuthMsg('info', 'Enviando solicitud...');
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          body: JSON.stringify({ action: 'requestOTP', telefono, email })
+        });
+        const data = await res.json();
+
+        if (data.status === 'need_email') {
+          document.getElementById('profNewUserEmailSection').style.display = 'block';
+          showAuthMsg('info', 'Ingresa tu correo electrónico en el campo superior para enviarte el código.');
+        } else if (data.status === 'success') {
+          document.getElementById('profOtpVerifySection').style.display = 'block';
+          showAuthMsg('success', data.message);
+        } else {
+          showAuthMsg('error', data.message || 'No se pudo enviar el código.');
+        }
+      } catch (e) {
+        showAuthMsg('error', 'Error de conexión. Intenta nuevamente.');
+      }
+    }
+
+    async function verifyProfileOTP() {
+      const telefono = document.getElementById('profOtpPhone').value.trim();
+      const otp = document.getElementById('profOtpCode').value.trim();
+      const email = document.getElementById('profOtpEmail').value.trim();
+      if (!otp) {
+        showAuthMsg('error', 'Ingresa el código de 6 dígitos.');
+        return;
+      }
+
+      showLoading("Verificando tu código...");
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          body: JSON.stringify({ action: 'verifyOTP', telefono, otp, email })
+        });
+        const data = await res.json();
+        hideLoading();
+
+        if (data.status === 'success') {
+          token = data.token;
+          localStorage.setItem('ikigai_token', data.token);
+          await initProfile();
+        } else {
+          showAuthMsg('error', data.message || 'Código inválido.');
+        }
+      } catch (e) {
+        hideLoading();
+        showAuthMsg('error', 'Error al verificar el código.');
+      }
     }
 
     async function initProfile() {
       if (!token) {
-        window.location.href = 'checkout.html';
+        document.getElementById('profileAuthView').style.display = 'block';
+        document.getElementById('profileMainContent').style.display = 'none';
         return;
       }
+
+      document.getElementById('profileAuthView').style.display = 'none';
+      document.getElementById('profileMainContent').style.display = 'block';
+
       if (isOnboarding) {
         document.getElementById('onboardingBanner').style.display = 'block';
       }
@@ -931,7 +1056,9 @@
           renderOrders(ordersCache);
         } else {
           localStorage.removeItem('ikigai_token');
-          window.location.href = 'checkout.html';
+          token = '';
+          document.getElementById('profileAuthView').style.display = 'block';
+          document.getElementById('profileMainContent').style.display = 'none';
         }
       } catch (e) {
         showMsg('error', 'Error al cargar tu información.');
@@ -952,7 +1079,6 @@
       mapInitialized = true;
     }
 
-    // Geocodificación inversa real desde el mapa (Nominatim)
     async function reverseGeocode(lat, lng) {
       const labelEl = document.getElementById('profCoordLabel');
       const previewEl = document.getElementById('overlayAddressPreview');
@@ -970,7 +1096,6 @@
             a.city_district || a.town || a.village || a.city || a.county || '',
             a.state || ''
           ].filter(Boolean);
-
           lastMapAddress = parts.length > 0 ? parts.join(', ') : (data.display_name || '');
         } else {
           lastMapAddress = 'Dirección no disponible para este punto';
@@ -995,7 +1120,7 @@
           `<strong>✓ Ubicación fijada en el mapa:</strong> ${currentLat.toFixed(5)}, ${currentLng.toFixed(5)}` +
           (lastMapAddress ? `<br><span style="color:#cfd5dc;">${lastMapAddress}</span>` : '');
       } else {
-        labelEl.innerHTML = `<strong>Sin punto en el mapa.</strong> Usa GPS o busca manualmente para mayor precisión.`;
+        labelEl.innerHTML = `<strong>Sin punto en el mapa (opcional).</strong> Si lo prefieres, te asistimos por WhatsApp.`;
       }
     }
 
@@ -1020,7 +1145,7 @@
         gpsBtn.textContent = '📍 Actualizar con mi GPS';
       } else {
         titleEl.textContent = '¿Cómo prefieres indicar tu ubicación?';
-        descEl.textContent = 'Actualmente no hay un punto fijado en el mapa. Elige si deseas usar tu GPS o buscarlo manualmente.';
+        descEl.textContent = 'Este paso es opcional. Puedes usar tu GPS, buscar manualmente o continuar sin marcar el mapa.';
         previewEl.style.display = 'none';
         keepBtn.style.display = 'none';
         gpsBtn.className = 'btn-gold';
