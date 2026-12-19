@@ -683,7 +683,7 @@
               </div>
 
               <div style="margin-top: 1.2rem;">
-                <button type="button" class="btn-gold" onclick="saveProfile()">Guardar Cambios</button>
+                <button type="button" class="btn-gold" onclick="saveProfile('personal')">Guardar Cambios</button>
               </div>
               <div class="status-msg" id="profStatusMsgPersonal"></div>
             </div>
@@ -782,7 +782,7 @@
               </div>
 
               <div style="margin-top: 1.4rem;">
-                <button type="button" class="btn-gold" onclick="saveProfile()">Guardar Dirección y Preferencia</button>
+                <button type="button" class="btn-gold" onclick="saveProfile('direccion')">Guardar Dirección y Preferencia</button>
               </div>
               <div class="status-msg" id="profStatusMsgDireccion"></div>
             </div>
@@ -926,14 +926,13 @@
     function hideLoading() {
       document.getElementById('loadingOverlay').classList.remove('active');
     }
-    function showMsg(type, text) {
-      ['profStatusMsgPersonal', 'profStatusMsgDireccion'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) {
-          el.className = `status-msg ${type}`;
-          el.textContent = text;
-        }
-      });
+    function showMsg(type, text, section = 'personal') {
+      const targetId = section === 'direccion' ? 'profStatusMsgDireccion' : 'profStatusMsgPersonal';
+      const el = document.getElementById(targetId);
+      if (el) {
+        el.className = `status-msg ${type}`;
+        el.textContent = text;
+      }
     }
     function showAuthMsg(type, text) {
       const el = document.getElementById('profOtpStatusMsg');
@@ -1061,7 +1060,7 @@
           document.getElementById('profileMainContent').style.display = 'none';
         }
       } catch (e) {
-        showMsg('error', 'Error al cargar tu información.');
+        showMsg('error', 'Error al cargar tu información.', 'personal');
       }
       hideLoading();
     }
@@ -1319,7 +1318,7 @@
       document.getElementById('orderModal').classList.remove('open');
     }
 
-    async function saveProfile() {
+    async function saveProfile(section = 'personal') {
       const profile = {
         nombre: document.getElementById('profNombre').value.trim(),
         apellidos: document.getElementById('profApellidos').value.trim(),
@@ -1335,9 +1334,21 @@
         mapsUrl: document.getElementById('profMapsUrl').value.trim()
       };
 
-      if (!profile.nombre || !profile.apellidos || !profile.provincia || !profile.canton || !profile.senas) {
-        showMsg('error', 'Por favor completa todos los campos obligatorios (*) en Datos Personales y Dirección.');
-        return;
+      // Validar únicamente los campos de la sección actual
+      if (section === 'personal') {
+        if (!profile.nombre || !profile.apellidos || !profile.telefono || !profile.email) {
+          showMsg('error', 'Por favor completa tu nombre, apellidos, teléfono y correo electrónico.', 'personal');
+          return;
+        }
+      } else if (section === 'direccion') {
+        if (profile.modalidadDefault === 'DELIVERY' && (!profile.provincia || !profile.canton || !profile.senas)) {
+          showMsg('error', 'Por favor completa provincia, cantón y señas exactas para envío a domicilio.', 'direccion');
+          return;
+        }
+        if (profile.esCondominio && !profile.condominioCasa) {
+          showMsg('error', 'Indica el nombre del condominio y número de casa o apartamento.', 'direccion');
+          return;
+        }
       }
 
       showLoading("Guardando tus datos...");
@@ -1349,17 +1360,22 @@
         const data = await res.json();
         hideLoading();
         if (data.status === 'success') {
-          document.getElementById('sidebarUserName').textContent = `${profile.nombre} ${profile.apellidos}`.trim();
-          showMsg('success', '¡Tus cambios fueron guardados correctamente!');
-          if (isOnboarding || (fromParam === 'checkout' && savedCart.length > 0)) {
+          if (profile.nombre || profile.apellidos) {
+            document.getElementById('sidebarUserName').textContent = `${profile.nombre} ${profile.apellidos}`.trim();
+          }
+          showMsg('success', '¡Tus cambios fueron guardados correctamente!', section);
+
+          // Solo redirigir al checkout si ya completó dirección y está en onboarding o vino de checkout
+          const direccionLista = profile.modalidadDefault === 'RETIRO_LABORATORIO' || (profile.provincia && profile.canton && profile.senas);
+          if (section === 'direccion' && direccionLista && (isOnboarding || (fromParam === 'checkout' && savedCart.length > 0))) {
             setTimeout(() => { window.location.href = 'checkout.html'; }, 900);
           }
         } else {
-          showMsg('error', data.message || 'No se pudieron guardar los datos.');
+          showMsg('error', data.message || 'No se pudieron guardar los datos.', section);
         }
       } catch (e) {
         hideLoading();
-        showMsg('error', 'Error de conexión al guardar.');
+        showMsg('error', 'Error de conexión al guardar.', section);
       }
     }
 
