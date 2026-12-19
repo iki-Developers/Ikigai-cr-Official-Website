@@ -312,7 +312,7 @@
       color: var(--accent-gold);
     }
 
-    /* MAPA CON POP-UP INTERACTIVO */
+    /* MAPA CON POP-UP INTELIGENTE */
     .map-wrapper {
       position: relative;
       border-radius: 6px;
@@ -329,8 +329,8 @@
     .map-choice-overlay {
       position: absolute;
       inset: 0;
-      background: rgba(7, 8, 9, 0.78);
-      backdrop-filter: blur(4px);
+      background: rgba(7, 8, 9, 0.82);
+      backdrop-filter: blur(5px);
       z-index: 500;
       display: flex;
       align-items: center;
@@ -343,30 +343,69 @@
       border: 1px solid var(--accent-gold);
       border-radius: 6px;
       padding: 1.4rem 1.5rem;
-      max-width: 390px;
+      max-width: 430px;
+      width: 100%;
       text-align: center;
       box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65);
     }
     .map-choice-box h4 {
       font-family: var(--font-editorial);
-      font-size: 1.1rem;
+      font-size: 1.12rem;
       margin-bottom: 0.45rem;
       color: var(--text-primary);
     }
     .map-choice-box p {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
-      margin-bottom: 1.1rem;
+      margin-bottom: 0.9rem;
+    }
+    .overlay-address-preview {
+      background: #0b0e11;
+      border: 1px solid rgba(197, 160, 89, 0.35);
+      border-radius: 4px;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.8rem;
+      text-align: left;
+      margin-bottom: 1rem;
+      display: none;
+    }
+    .overlay-address-preview strong {
+      color: var(--accent-gold);
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      margin-bottom: 0.2rem;
     }
     .map-choice-actions {
       display: flex;
       flex-direction: column;
-      gap: 0.6rem;
+      gap: 0.55rem;
     }
     .map-search-bar {
       display: flex;
       gap: 0.5rem;
       margin-bottom: 0.55rem;
+    }
+    .saved-location-summary {
+      background: #0b0e11;
+      border: 1px solid var(--border-subtle);
+      border-left: 2px solid var(--accent-gold);
+      border-radius: 0 4px 4px 0;
+      padding: 0.75rem 0.95rem;
+      margin-top: 0.65rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+    .saved-location-text {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+    .saved-location-text strong {
+      color: var(--accent-gold);
     }
     .map-help-note {
       font-size: 0.78rem;
@@ -693,7 +732,7 @@
               <textarea id="chkSenas" placeholder="Color de portón, puntos de referencia, instrucciones para el mensajero..."></textarea>
             </div>
 
-            <!-- BUSCADOR Y MAPA CON POP-UP -->
+            <!-- BUSCADOR Y MAPA CON POP-UP INTELIGENTE -->
             <div class="form-group">
               <label>Ubicación Exacta en el Mapa *</label>
               <div class="map-search-bar">
@@ -705,11 +744,13 @@
                 <!-- POP-UP OVERLAY -->
                 <div class="map-choice-overlay" id="mapChoiceOverlay">
                   <div class="map-choice-box">
-                    <h4>¿Cómo prefieres indicar tu ubicación?</h4>
-                    <p>Elige la opción más sencilla para marcar el punto de entrega exacto.</p>
+                    <h4 id="overlayTitle">¿Cómo prefieres indicar tu ubicación?</h4>
+                    <p id="overlayDesc">Elige la opción más sencilla para marcar el punto de entrega exacto.</p>
+                    <div class="overlay-address-preview" id="overlayAddressPreview"></div>
                     <div class="map-choice-actions">
-                      <button type="button" class="btn-gold" onclick="useGpsOnCheckout()">📍 Usar mi ubicación GPS</button>
-                      <button type="button" class="btn-outline" onclick="dismissMapOverlay()">Buscar manualmente en el mapa</button>
+                      <button type="button" class="btn-gold" id="btnKeepLocation" style="display: none;" onclick="dismissMapOverlay(false)">✓ Conservar ubicación actual</button>
+                      <button type="button" class="btn-gold" id="btnUseGps" onclick="useGpsOnCheckout()">📍 Usar mi ubicación GPS</button>
+                      <button type="button" class="btn-outline" id="btnManualSearch" onclick="dismissMapOverlay(true)">Buscar manualmente en el mapa</button>
                     </div>
                   </div>
                 </div>
@@ -717,7 +758,10 @@
               </div>
 
               <input type="hidden" id="chkMapsUrl">
-              <p id="mapCoordLabel" style="font-size: 0.76rem; color: var(--accent-gold); margin-top: 0.45rem;"></p>
+              <div class="saved-location-summary">
+                <div class="saved-location-text" id="mapCoordLabel">Sin punto fijado en el mapa.</div>
+                <button type="button" class="btn-outline" style="padding: 0.45rem 0.85rem; font-size: 0.74rem;" onclick="openMapChoiceOverlay()">Actualizar punto</button>
+              </div>
 
               <p class="map-help-note">
                 ¿Tienes problemas encontrando tu ubicación? No te preocupes: una vez confirmado el pedido, un representante de IKIGAI te contactará por WhatsApp para brindarte asistencia.
@@ -841,6 +885,8 @@
     let appliedCode = null;
     let currentToken = localStorage.getItem('ikigai_token') || '';
     let map, marker;
+    let currentLat = null, currentLng = null;
+    let lastMapAddress = '';
 
     function showLoading(msg = "Cargando tu información...") {
       document.getElementById('loadingText').textContent = msg;
@@ -885,10 +931,11 @@
       }
 
       hideLoading();
+      openMapChoiceOverlay();
     }
 
     // =========================================================================
-    // MAPA HÍBRIDO (PHOTON + NOMINATIM) CON POP-UP
+    // MAPA HÍBRIDO (PHOTON + NOMINATIM) CON REVERSE GEOCODING
     // =========================================================================
     function initMap() {
       const defaultLat = 9.9281;
@@ -901,38 +948,116 @@
       marker = L.marker([defaultLat, defaultLng], { draggable: true }).addTo(map);
       marker.on('dragend', () => {
         const pos = marker.getLatLng();
-        setMapPosition(pos.lat, pos.lng);
+        setMapPosition(pos.lat, pos.lng, 16, true);
       });
       map.on('click', (e) => {
-        setMapPosition(e.latlng.lat, e.latlng.lng);
+        setMapPosition(e.latlng.lat, e.latlng.lng, 16, true);
       });
     }
 
-    function setMapPosition(lat, lng, zoom = 16) {
+    async function reverseGeocode(lat, lng) {
+      const labelEl = document.getElementById('mapCoordLabel');
+      const previewEl = document.getElementById('overlayAddressPreview');
+
+      labelEl.innerHTML = `<strong>✓ Ubicación fijada en el mapa:</strong> ${lat.toFixed(5)}, ${lng.toFixed(5)}<br><span style="color: var(--text-muted);">Obteniendo dirección del mapa...</span>`;
+
+      try {
+        const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&accept-language=es`);
+        const data = await res.json();
+
+        if (data && data.address) {
+          const a = data.address;
+          const parts = [
+            a.road || a.neighbourhood || a.suburb || '',
+            a.city_district || a.town || a.village || a.city || a.county || '',
+            a.state || ''
+          ].filter(Boolean);
+
+          lastMapAddress = parts.length > 0 ? parts.join(', ') : (data.display_name || '');
+        } else {
+          lastMapAddress = 'Dirección no disponible para este punto';
+        }
+      } catch (e) {
+        lastMapAddress = 'No se pudo consultar la dirección del mapa';
+      }
+
+      updateLocationSummary();
+      if (previewEl && !document.getElementById('mapChoiceOverlay').classList.contains('hidden')) {
+        previewEl.innerHTML =
+          `<strong>Punto actual en el mapa</strong>` +
+          `${lastMapAddress}<br>` +
+          `<span style="color:var(--text-muted); font-size:0.75rem;">Coords: ${lat.toFixed(5)}, ${lng.toFixed(5)}</span>`;
+      }
+    }
+
+    function updateLocationSummary() {
+      const labelEl = document.getElementById('mapCoordLabel');
+      if (currentLat !== null && currentLng !== null) {
+        labelEl.innerHTML =
+          `<strong>✓ Ubicación fijada en el mapa:</strong> ${currentLat.toFixed(5)}, ${currentLng.toFixed(5)}` +
+          (lastMapAddress ? `<br><span style="color:#cfd5dc;">${lastMapAddress}</span>` : '');
+      } else {
+        labelEl.innerHTML = `<strong>Sin punto en el mapa.</strong> Usa GPS o busca manualmente para mayor precisión.`;
+      }
+    }
+
+    function openMapChoiceOverlay() {
+      const overlay = document.getElementById('mapChoiceOverlay');
+      const titleEl = document.getElementById('overlayTitle');
+      const descEl = document.getElementById('overlayDesc');
+      const previewEl = document.getElementById('overlayAddressPreview');
+      const keepBtn = document.getElementById('btnKeepLocation');
+      const gpsBtn = document.getElementById('btnUseGps');
+
+      if (currentLat !== null && currentLng !== null) {
+        titleEl.textContent = 'Tu ubicación guardada';
+        descEl.textContent = 'Confirma si este punto sigue siendo correcto o elige cómo actualizarlo:';
+        previewEl.style.display = 'block';
+        previewEl.innerHTML =
+          `<strong>Punto actual en el mapa</strong>` +
+          `${lastMapAddress || 'Consultando dirección del mapa...'}<br>` +
+          `<span style="color:var(--text-muted); font-size:0.75rem;">Coords: ${currentLat.toFixed(5)}, ${currentLng.toFixed(5)}</span>`;
+        keepBtn.style.display = 'inline-flex';
+        gpsBtn.className = 'btn-outline';
+        gpsBtn.textContent = '📍 Actualizar con mi GPS';
+      } else {
+        titleEl.textContent = '¿Cómo prefieres indicar tu ubicación?';
+        descEl.textContent = 'Actualmente no hay un punto fijado en el mapa. Elige si deseas usar tu GPS o buscarlo manualmente.';
+        previewEl.style.display = 'none';
+        keepBtn.style.display = 'none';
+        gpsBtn.className = 'btn-gold';
+        gpsBtn.textContent = '📍 Usar mi ubicación GPS';
+      }
+      overlay.classList.remove('hidden');
+    }
+
+    function setMapPosition(lat, lng, zoom = 16, closeOverlay = false) {
+      currentLat = lat;
+      currentLng = lng;
       marker.setLatLng([lat, lng]);
       map.setView([lat, lng], zoom);
       const url = `https://www.google.com/maps?q=${lat.toFixed(6)},${lng.toFixed(6)}`;
       document.getElementById('chkMapsUrl').value = url;
-      document.getElementById('mapCoordLabel').textContent = `✓ Ubicación fijada: ${lat.toFixed(5)}, ${lng.toFixed(5)}`;
-      document.getElementById('mapChoiceOverlay').classList.add('hidden');
+      if (closeOverlay) document.getElementById('mapChoiceOverlay').classList.add('hidden');
+      reverseGeocode(lat, lng);
     }
 
-    function dismissMapOverlay() {
+    function dismissMapOverlay(focusSearch = false) {
       document.getElementById('mapChoiceOverlay').classList.add('hidden');
-      setTimeout(() => document.getElementById('mapSearchInput').focus(), 100);
+      if (focusSearch) setTimeout(() => document.getElementById('mapSearchInput').focus(), 100);
     }
 
     function useGpsOnCheckout() {
       if (!navigator.geolocation) {
         alert("Tu navegador no soporta geolocalización. Usa la búsqueda manual.");
-        dismissMapOverlay();
+        dismissMapOverlay(true);
         return;
       }
       navigator.geolocation.getCurrentPosition(
-        (pos) => setMapPosition(pos.coords.latitude, pos.coords.longitude, 17),
+        (pos) => setMapPosition(pos.coords.latitude, pos.coords.longitude, 17, true),
         () => {
           alert("No pudimos obtener tu ubicación GPS. Puedes buscar manualmente en el mapa.");
-          dismissMapOverlay();
+          dismissMapOverlay(true);
         },
         { enableHighAccuracy: true, timeout: 10000 }
       );
@@ -948,7 +1073,7 @@
         const photonData = await photonRes.json();
         if (photonData.features && photonData.features.length > 0) {
           const [lng, lat] = photonData.features[0].geometry.coordinates;
-          setMapPosition(lat, lng, 16);
+          setMapPosition(lat, lng, 16, true);
           return;
         }
       } catch (e) {}
@@ -957,7 +1082,7 @@
         const nomRes = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(q + ', Costa Rica')}&limit=1`);
         const nomData = await nomRes.json();
         if (nomData && nomData.length > 0) {
-          setMapPosition(parseFloat(nomData[0].lat), parseFloat(nomData[0].lon), 16);
+          setMapPosition(parseFloat(nomData[0].lat), parseFloat(nomData[0].lon), 16, true);
           return;
         }
       } catch (e) {}
@@ -1141,7 +1266,9 @@
       if (p.mapsUrl) {
         document.getElementById('chkMapsUrl').value = p.mapsUrl;
         const m = p.mapsUrl.match(/q=(-?\d+\.\d+),(-?\d+\.\d+)/);
-        if (m) setMapPosition(parseFloat(m[1]), parseFloat(m[2]), 16);
+        if (m) setMapPosition(parseFloat(m[1]), parseFloat(m[2]), 16, false);
+      } else {
+        updateLocationSummary();
       }
 
       // Aplicar preferencia de modalidad guardada sin borrar la dirección
