@@ -170,14 +170,14 @@
     .sidebar-nav {
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
+      gap: 0.45rem;
     }
     .sidebar-btn {
       width: 100%;
       background: transparent;
       border: 1px solid transparent;
       color: var(--text-muted);
-      padding: 0.75rem 0.9rem;
+      padding: 0.8rem 0.95rem;
       border-radius: 4px;
       font-family: var(--font-sans);
       font-size: 0.86rem;
@@ -238,6 +238,35 @@
       margin-bottom: 1.6rem;
     }
 
+    /* SUBSECCIÓN DENTRO DE LA VISTA CONSOLIDADA */
+    .form-section-divider {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding-bottom: 0.65rem;
+      margin: 1.8rem 0 1.2rem;
+      border-bottom: 1px solid #20262e;
+    }
+    .form-section-divider:first-of-type {
+      margin-top: 0;
+    }
+    .section-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      letter-spacing: 0.12em;
+      background: rgba(197, 160, 89, 0.12);
+      border: 1px solid rgba(197, 160, 89, 0.3);
+      padding: 0.14rem 0.48rem;
+      border-radius: 3px;
+    }
+    .form-section-divider h2 {
+      font-family: var(--font-editorial);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
     /* FORMULARIOS */
     .form-grid {
       display: grid;
@@ -271,10 +300,10 @@
       background: var(--accent-gold);
       color: #070809;
       border: none;
-      padding: 0.8rem 1.4rem;
+      padding: 0.85rem 1.5rem;
       border-radius: 4px;
       font-weight: 700;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       cursor: pointer;
@@ -547,8 +576,19 @@
       .brand-logo-img { height: 38px; }
       .profile-layout { grid-template-columns: 1fr; gap: 1.2rem; }
       .sidebar { position: static; }
-      .sidebar-nav { flex-direction: row; overflow-x: auto; padding-bottom: 0.25rem; }
-      .sidebar-btn { white-space: nowrap; flex-shrink: 0; }
+      /* Opciones siempre en vertical en celular, sin scroll horizontal */
+      .sidebar-nav {
+        flex-direction: column;
+        overflow-x: visible;
+        gap: 0.45rem;
+      }
+      .sidebar-btn {
+        width: 100%;
+        justify-content: flex-start;
+        border: 1px solid var(--border-subtle);
+        background: #0b0e11;
+      }
+      .card { padding: 1.35rem; }
       .form-grid { grid-template-columns: 1fr; }
       .orders-table-header { display: none; }
       .order-row-card {
@@ -625,11 +665,11 @@
     <!-- CONTENEDOR DEL PERFIL (SOLO CON SESIÓN ACTIVA) -->
     <div id="profileMainContent" style="display: none;">
       <div class="onboarding-banner" id="onboardingBanner">
-        <strong>¡Ya casi terminas!</strong> Completa y guarda tus datos personales y dirección para agilizar tu pedido y futuras entregas.
+        <strong>¡Ya casi terminas!</strong> Completa y guarda tu información y dirección para agilizar tu pedido y futuras entregas.
       </div>
 
       <div class="profile-layout">
-        <!-- BARRA LATERAL IZQUIERDA -->
+        <!-- BARRA LATERAL IZQUIERDA (VERTICAL SIEMPRE VISIBLE EN MÓVIL) -->
         <aside class="sidebar">
           <div class="sidebar-user">
             <span>Mi Cuenta</span>
@@ -637,11 +677,8 @@
           </div>
 
           <nav class="sidebar-nav" aria-label="Secciones del perfil">
-            <button type="button" class="sidebar-btn active" data-tab="personal" onclick="switchTab('personal')">
-              <span>Mis Datos Personales</span>
-            </button>
-            <button type="button" class="sidebar-btn" data-tab="direccion" onclick="switchTab('direccion')">
-              <span>Dirección y Entrega</span>
+            <button type="button" class="sidebar-btn active" data-tab="info" onclick="switchTab('info')">
+              <span>Mi Información y Entrega</span>
             </button>
             <button type="button" class="sidebar-btn" data-tab="ordenes" onclick="switchTab('ordenes')">
               <span>Mis Órdenes</span>
@@ -656,12 +693,18 @@
 
         <!-- CONTENIDO DERECHO -->
         <div>
-          <!-- PESTAÑA 1: MIS DATOS PERSONALES -->
-          <section class="tab-panel active" id="panel-personal">
+          <!-- VISTA 1 CONSOLIDADA: INFORMACIÓN PERSONAL + DIRECCIÓN Y ENTREGA -->
+          <section class="tab-panel active" id="panel-info">
             <div class="card">
-              <span class="page-kicker">Sección 01</span>
-              <h1 class="card-title">Mis Datos Personales</h1>
-              <p class="card-subtitle">Esta información se utiliza para confirmar tus pedidos y contactarte por WhatsApp si es necesario.</p>
+              <span class="page-kicker">Perfil IKIGAI</span>
+              <h1 class="card-title">Mis Datos Permanentes</h1>
+              <p class="card-subtitle">Toda tu información de contacto y entrega en un solo lugar, lista para cada pedido.</p>
+
+              <!-- SUBSECCIÓN 01: INFORMACIÓN PERSONAL -->
+              <div class="form-section-divider">
+                <span class="section-tag">01</span>
+                <h2>Información Personal</h2>
+              </div>
 
               <div class="form-grid">
                 <div class="form-group">
@@ -682,21 +725,13 @@
                 </div>
               </div>
 
-              <div style="margin-top: 1.2rem;">
-                <button type="button" class="btn-gold" onclick="saveProfile('personal')">Guardar Cambios</button>
+              <!-- SUBSECCIÓN 02: DIRECCIÓN Y PREFERENCIA DE ENTREGA -->
+              <div class="form-section-divider">
+                <span class="section-tag">02</span>
+                <h2>Dirección y Preferencia de Entrega</h2>
               </div>
-              <div class="status-msg" id="profStatusMsgPersonal"></div>
-            </div>
-          </section>
 
-          <!-- PESTAÑA 2: DIRECCIÓN Y ENTREGA -->
-          <section class="tab-panel" id="panel-direccion">
-            <div class="card">
-              <span class="page-kicker">Sección 02</span>
-              <h1 class="card-title">Dirección y Preferencia de Entrega</h1>
-              <p class="card-subtitle">Elige tu modalidad predeterminada y mantén actualizada tu dirección para entregas rápidas y exactas.</p>
-
-              <div class="form-group" style="margin-bottom: 1.6rem;">
+              <div class="form-group" style="margin-bottom: 1.4rem;">
                 <label for="profModalidadDefault">Modalidad predeterminada</label>
                 <select id="profModalidadDefault">
                   <option value="DELIVERY">Envío a Domicilio (GAM)</option>
@@ -734,7 +769,7 @@
                 </div>
               </div>
 
-              <div class="form-group" style="margin-top: 0.6rem;">
+              <div class="form-group" style="margin-top: 0.4rem;">
                 <label class="checkbox-row">
                   <input type="checkbox" id="profEsCondominio" onchange="toggleCondominio();">
                   <span>La entrega es en un condominio o residencial con seguridad</span>
@@ -781,17 +816,17 @@
                 </div>
               </div>
 
-              <div style="margin-top: 1.4rem;">
-                <button type="button" class="btn-gold" onclick="saveProfile('direccion')">Guardar Dirección y Preferencia</button>
+              <div style="margin-top: 1.5rem;">
+                <button type="button" class="btn-gold" style="width: 100%;" onclick="saveProfile()">Guardar Datos Permanentes</button>
               </div>
-              <div class="status-msg" id="profStatusMsgDireccion"></div>
+              <div class="status-msg" id="profStatusMsg"></div>
             </div>
           </section>
 
-          <!-- PESTAÑA 3: MIS ÓRDENES -->
+          <!-- VISTA 2: MIS ÓRDENES -->
           <section class="tab-panel" id="panel-ordenes">
             <div class="card">
-              <span class="page-kicker">Sección 03</span>
+              <span class="page-kicker">Historial</span>
               <h1 class="card-title">Mis Órdenes</h1>
               <p class="card-subtitle">Haz clic en cualquier pedido para ver el desglose completo de platillos, envío y monto final.</p>
 
@@ -908,13 +943,12 @@
         panel.classList.toggle('active', panel.id === `panel-${tabName}`);
       });
 
-      if (tabName === 'direccion' && map) {
+      if (tabName === 'info' && map) {
         setTimeout(() => {
           map.invalidateSize();
           if (currentLat !== null && currentLng !== null) {
             map.setView([currentLat, currentLng], 16);
           }
-          openMapChoiceOverlay();
         }, 120);
       }
     }
@@ -926,9 +960,8 @@
     function hideLoading() {
       document.getElementById('loadingOverlay').classList.remove('active');
     }
-    function showMsg(type, text, section = 'personal') {
-      const targetId = section === 'direccion' ? 'profStatusMsgDireccion' : 'profStatusMsgPersonal';
-      const el = document.getElementById(targetId);
+    function showMsg(type, text) {
+      const el = document.getElementById('profStatusMsg');
       if (el) {
         el.className = `status-msg ${type}`;
         el.textContent = text;
@@ -1060,9 +1093,13 @@
           document.getElementById('profileMainContent').style.display = 'none';
         }
       } catch (e) {
-        showMsg('error', 'Error al cargar tu información.', 'personal');
+        showMsg('error', 'Error al cargar tu información.');
       }
       hideLoading();
+      setTimeout(() => {
+        if (map) map.invalidateSize();
+        openMapChoiceOverlay();
+      }, 150);
     }
 
     function initMap() {
@@ -1318,7 +1355,7 @@
       document.getElementById('orderModal').classList.remove('open');
     }
 
-    async function saveProfile(section = 'personal') {
+    async function saveProfile() {
       const profile = {
         nombre: document.getElementById('profNombre').value.trim(),
         apellidos: document.getElementById('profApellidos').value.trim(),
@@ -1334,21 +1371,19 @@
         mapsUrl: document.getElementById('profMapsUrl').value.trim()
       };
 
-      // Validar únicamente los campos de la sección actual
-      if (section === 'personal') {
-        if (!profile.nombre || !profile.apellidos || !profile.telefono || !profile.email) {
-          showMsg('error', 'Por favor completa tu nombre, apellidos, teléfono y correo electrónico.', 'personal');
-          return;
-        }
-      } else if (section === 'direccion') {
-        if (profile.modalidadDefault === 'DELIVERY' && (!profile.provincia || !profile.canton || !profile.senas)) {
-          showMsg('error', 'Por favor completa provincia, cantón y señas exactas para envío a domicilio.', 'direccion');
-          return;
-        }
-        if (profile.esCondominio && !profile.condominioCasa) {
-          showMsg('error', 'Indica el nombre del condominio y número de casa o apartamento.', 'direccion');
-          return;
-        }
+      if (!profile.nombre || !profile.apellidos || !profile.telefono || !profile.email) {
+        showMsg('error', 'Por favor completa tu nombre, apellidos, teléfono y correo electrónico.');
+        return;
+      }
+
+      if (profile.modalidadDefault === 'DELIVERY' && (!profile.provincia || !profile.canton || !profile.senas)) {
+        showMsg('error', 'Por favor completa provincia, cantón y señas exactas para envío a domicilio.');
+        return;
+      }
+
+      if (profile.esCondominio && !profile.condominioCasa) {
+        showMsg('error', 'Indica el nombre del condominio y número de casa o apartamento.');
+        return;
       }
 
       showLoading("Guardando tus datos...");
@@ -1360,22 +1395,17 @@
         const data = await res.json();
         hideLoading();
         if (data.status === 'success') {
-          if (profile.nombre || profile.apellidos) {
-            document.getElementById('sidebarUserName').textContent = `${profile.nombre} ${profile.apellidos}`.trim();
-          }
-          showMsg('success', '¡Tus cambios fueron guardados correctamente!', section);
-
-          // Solo redirigir al checkout si ya completó dirección y está en onboarding o vino de checkout
-          const direccionLista = profile.modalidadDefault === 'RETIRO_LABORATORIO' || (profile.provincia && profile.canton && profile.senas);
-          if (section === 'direccion' && direccionLista && (isOnboarding || (fromParam === 'checkout' && savedCart.length > 0))) {
+          document.getElementById('sidebarUserName').textContent = `${profile.nombre} ${profile.apellidos}`.trim();
+          showMsg('success', '¡Tus cambios fueron guardados correctamente!');
+          if (isOnboarding || (fromParam === 'checkout' && savedCart.length > 0)) {
             setTimeout(() => { window.location.href = 'checkout.html'; }, 900);
           }
         } else {
-          showMsg('error', data.message || 'No se pudieron guardar los datos.', section);
+          showMsg('error', data.message || 'No se pudieron guardar los datos.');
         }
       } catch (e) {
         hideLoading();
-        showMsg('error', 'Error de conexión al guardar.', section);
+        showMsg('error', 'Error de conexión al guardar.');
       }
     }
 
