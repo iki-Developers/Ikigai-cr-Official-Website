@@ -666,19 +666,19 @@
             <div class="form-grid">
               <div class="form-group">
                 <label for="profProvincia">Provincia *</label>
-                <select id="profProvincia" onchange="onProvinciaChange(); updateLocationSummary();">
+                <select id="profProvincia" onchange="onProvinciaChange();">
                   <option value="">Selecciona provincia...</option>
                 </select>
               </div>
               <div class="form-group">
                 <label for="profCanton">Cantón *</label>
-                <select id="profCanton" onchange="onCantonChange(); updateLocationSummary();">
+                <select id="profCanton" onchange="onCantonChange();">
                   <option value="">Selecciona cantón...</option>
                 </select>
               </div>
               <div class="form-group full">
                 <label for="profDistrito">Distrito *</label>
-                <select id="profDistrito" onchange="updateLocationSummary();">
+                <select id="profDistrito">
                   <option value="">Selecciona distrito...</option>
                 </select>
               </div>
@@ -686,19 +686,19 @@
 
             <div class="form-group" style="margin-top: 0.6rem;">
               <label class="checkbox-row">
-                <input type="checkbox" id="profEsCondominio" onchange="toggleCondominio(); updateLocationSummary();">
+                <input type="checkbox" id="profEsCondominio" onchange="toggleCondominio();">
                 <span>La entrega es en un condominio o residencial con seguridad</span>
               </label>
             </div>
 
             <div class="form-group" id="profCondominioGroup" style="display: none;">
               <label for="profCondominioCasa">Nombre del Condominio y # de Casa / Apartamento *</label>
-              <input type="text" id="profCondominioCasa" placeholder="Ej: Condominio Las Palmas, Casa 14B" oninput="updateLocationSummary();">
+              <input type="text" id="profCondominioCasa" placeholder="Ej: Condominio Las Palmas, Casa 14B">
             </div>
 
             <div class="form-group">
               <label for="profSenas">Señas Exactas de Entrega *</label>
-              <textarea id="profSenas" placeholder="Color de portón, puntos de referencia, instrucciones..." oninput="updateLocationSummary();"></textarea>
+              <textarea id="profSenas" placeholder="Color de portón, puntos de referencia, instrucciones..."></textarea>
             </div>
 
             <div class="form-group" style="margin-top: 1.2rem;">
@@ -830,6 +830,7 @@
     let map, marker;
     let mapInitialized = false;
     let currentLat = null, currentLng = null;
+    let lastMapAddress = '';
 
     // Botón de regreso inteligente
     const backBtn = document.getElementById('btnBackToCheckout');
@@ -888,10 +889,7 @@
         return str.split('T')[0];
       }
       const meses = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
-      const dia = d.getDate();
-      const mes = meses[d.getMonth()];
-      const anio = d.getFullYear();
-      return `${dia} ${mes} ${anio}`;
+      return `${d.getDate()} ${meses[d.getMonth()]} ${d.getFullYear()}`;
     }
 
     function formatOrderStatus(rawStatus) {
@@ -954,26 +952,48 @@
       mapInitialized = true;
     }
 
-    function buildReadableAddress() {
-      const prov = document.getElementById('profProvincia').value;
-      const cant = document.getElementById('profCanton').value;
-      const dist = document.getElementById('profDistrito').value;
-      const isCondo = document.getElementById('profEsCondominio').checked;
-      const condo = document.getElementById('profCondominioCasa').value.trim();
-      const senas = document.getElementById('profSenas').value.trim();
-      const zoneLine = [dist, cant, prov].filter(Boolean).join(', ');
-      const detailLine = isCondo && condo ? `${condo}${senas ? ' · ' + senas : ''}` : senas;
-      return { zoneLine, detailLine };
+    // Geocodificación inversa real desde el mapa (Nominatim)
+    async function reverseGeocode(lat, lng) {
+      const labelEl = document.getElementById('profCoordLabel');
+      const previewEl = document.getElementById('overlayAddressPreview');
+
+      labelEl.innerHTML = `<strong>✓ Ubicación fijada en el mapa:</strong> ${lat.toFixed(5)}, ${lng.toFixed(5)}<br><span style="color: var(--text-muted);">Obteniendo dirección del mapa...</span>`;
+
+      try {
+        const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&accept-language=es`);
+        const data = await res.json();
+
+        if (data && data.address) {
+          const a = data.address;
+          const parts = [
+            a.road || a.neighbourhood || a.suburb || '',
+            a.city_district || a.town || a.village || a.city || a.county || '',
+            a.state || ''
+          ].filter(Boolean);
+
+          lastMapAddress = parts.length > 0 ? parts.join(', ') : (data.display_name || '');
+        } else {
+          lastMapAddress = 'Dirección no disponible para este punto';
+        }
+      } catch (e) {
+        lastMapAddress = 'No se pudo consultar la dirección del mapa';
+      }
+
+      updateLocationSummary();
+      if (previewEl && !document.getElementById('profMapOverlay').classList.contains('hidden')) {
+        previewEl.innerHTML =
+          `<strong>Punto actual en el mapa</strong>` +
+          `${lastMapAddress}<br>` +
+          `<span style="color:var(--text-muted); font-size:0.75rem;">Coords: ${lat.toFixed(5)}, ${lng.toFixed(5)}</span>`;
+      }
     }
 
     function updateLocationSummary() {
       const labelEl = document.getElementById('profCoordLabel');
-      const { zoneLine, detailLine } = buildReadableAddress();
       if (currentLat !== null && currentLng !== null) {
-        let html = `<strong>✓ Ubicación fijada:</strong> ${currentLat.toFixed(5)}, ${currentLng.toFixed(5)}`;
-        if (zoneLine) html += `<br>${zoneLine}`;
-        if (detailLine) html += `<br><span style="color:#cfd5dc;">${detailLine}</span>`;
-        labelEl.innerHTML = html;
+        labelEl.innerHTML =
+          `<strong>✓ Ubicación fijada en el mapa:</strong> ${currentLat.toFixed(5)}, ${currentLng.toFixed(5)}` +
+          (lastMapAddress ? `<br><span style="color:#cfd5dc;">${lastMapAddress}</span>` : '');
       } else {
         labelEl.innerHTML = `<strong>Sin punto en el mapa.</strong> Usa GPS o busca manualmente para mayor precisión.`;
       }
@@ -988,13 +1008,12 @@
       const gpsBtn = document.getElementById('btnUseGps');
 
       if (currentLat !== null && currentLng !== null) {
-        const { zoneLine, detailLine } = buildReadableAddress();
         titleEl.textContent = 'Tu ubicación guardada';
         descEl.textContent = 'Confirma si este punto sigue siendo correcto o elige cómo actualizarlo:';
         previewEl.style.display = 'block';
-        previewEl.innerHTML = `<strong>Punto actual en el mapa</strong>` +
-          (zoneLine ? `${zoneLine}<br>` : '') +
-          (detailLine ? `${detailLine}<br>` : '') +
+        previewEl.innerHTML =
+          `<strong>Punto actual en el mapa</strong>` +
+          `${lastMapAddress || 'Consultando dirección del mapa...'}<br>` +
           `<span style="color:var(--text-muted); font-size:0.75rem;">Coords: ${currentLat.toFixed(5)}, ${currentLng.toFixed(5)}</span>`;
         keepBtn.style.display = 'inline-flex';
         gpsBtn.className = 'btn-outline';
@@ -1016,8 +1035,8 @@
       marker.setLatLng([lat, lng]);
       map.setView([lat, lng], zoom);
       document.getElementById('profMapsUrl').value = `https://www.google.com/maps?q=${lat.toFixed(6)},${lng.toFixed(6)}`;
-      updateLocationSummary();
       if (closeOverlay) document.getElementById('profMapOverlay').classList.add('hidden');
+      reverseGeocode(lat, lng);
     }
 
     function dismissProfMapOverlay(focusSearch = false) {
