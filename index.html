@@ -93,7 +93,11 @@
       display: block;
     }
 
-    nav { display: flex; gap: 1.75rem; align-items: center; }
+    nav {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
     nav a {
       color: var(--text-muted);
       text-decoration: none;
@@ -101,19 +105,29 @@
       letter-spacing: 0.1em;
       text-transform: uppercase;
       transition: color 0.2s;
+      white-space: nowrap;
     }
-    nav a:hover { color: var(--text-primary); }
+    nav a:hover { color: var(--accent-gold); }
 
-    .btn-nav-accent {
-      border: 1px solid var(--accent-gold);
-      color: var(--accent-gold) !important;
-      padding: 0.5rem 1.2rem;
+    /* BOTÓN MENÚ MÓVIL (OCULTO EN ESCRITORIO) */
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 0.5rem 1.05rem;
       border-radius: 2px;
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
       transition: all 0.2s;
     }
-    .btn-nav-accent:hover {
-      background: var(--accent-gold);
-      color: #000 !important;
+    .menu-toggle:hover,
+    .menu-toggle[aria-expanded="true"] {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
     }
 
     /* HERO */
@@ -155,7 +169,7 @@
 
     .hero-desc {
       color: #c0c6cc;
-      max-width: 680px;
+      max-width: 650px;
       font-size: 1.05rem;
       font-weight: 300;
       line-height: 1.7;
@@ -227,10 +241,11 @@
     .flagship-card {
       background: var(--surface-card);
       border: 1px solid var(--border-subtle);
+      border-top: 2px solid var(--accent-gold);
       border-radius: 4px;
       overflow: hidden;
       display: grid;
-      grid-template-columns: 1.25fr 1fr;
+      grid-template-columns: 1.15fr 1fr;
       margin-bottom: 3rem;
       scroll-margin-top: 110px;
       transition: border-color 0.3s;
@@ -240,13 +255,14 @@
     .flagship-image {
       width: 100%;
       height: 100%;
-      min-height: 440px;
+      max-height: 380px;
       object-fit: cover;
+      object-position: center;
       display: block;
     }
 
     .flagship-content {
-      padding: 3.5rem;
+      padding: 3rem 3.2rem;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -262,9 +278,9 @@
 
     .flagship-content h3 {
       font-family: var(--font-serif);
-      font-size: 2.2rem;
+      font-size: 2.15rem;
       font-weight: 400;
-      margin-bottom: 1.2rem;
+      margin-bottom: 1.1rem;
       line-height: 1.2;
     }
 
@@ -272,7 +288,7 @@
       color: var(--text-muted);
       font-size: 0.92rem;
       line-height: 1.7;
-      margin-bottom: 2rem;
+      margin-bottom: 1.8rem;
     }
 
     /* GRID SECUNDARIA */
@@ -285,6 +301,7 @@
     .compact-card {
       background: var(--surface-card);
       border: 1px solid var(--border-subtle);
+      border-top: 2px solid var(--accent-gold);
       border-radius: 4px;
       padding: 3.2rem 2.75rem;
       min-height: 360px;
@@ -296,18 +313,15 @@
     }
     .compact-card:hover {
       transform: translateY(-3px);
-      border-color: rgba(197, 160, 89, 0.45);
+      border-color: rgba(197, 160, 89, 0.55);
       background-color: var(--surface-hover);
-    }
-
-    .compact-card.mealprep-featured {
-      border-top: 2px solid var(--accent-gold);
     }
 
     .compact-kicker {
       font-size: 0.75rem;
       letter-spacing: 0.18em;
       text-transform: uppercase;
+      color: var(--accent-gold);
       display: block;
       margin-bottom: 0.9rem;
     }
@@ -325,27 +339,6 @@
       font-size: 0.92rem;
       line-height: 1.7;
       margin-bottom: 2.25rem;
-    }
-
-    .btn-card-gold {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.6rem;
-      width: fit-content;
-      background: var(--accent-gold);
-      color: #070809;
-      padding: 0.85rem 1.8rem;
-      text-decoration: none;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      border-radius: 2px;
-      transition: background 0.2s, transform 0.15s;
-    }
-    .btn-card-gold:hover {
-      background: var(--accent-gold-hover);
     }
 
     .btn-card-outline {
@@ -438,6 +431,16 @@
       margin-bottom: 1rem;
     }
 
+    .map-inline-link {
+      color: var(--accent-gold);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 0.2s;
+    }
+    .map-inline-link:hover {
+      color: var(--text-primary);
+    }
+
     /* FOOTER */
     footer {
       border-top: 1px solid var(--border-subtle);
@@ -451,9 +454,34 @@
     @media (max-width: 900px) {
       header { padding: 0 1.5rem; height: 75px; }
       .brand-logo-img { height: 48px; }
-      nav { gap: 1rem; }
-      nav a { font-size: 0.75rem; }
+      .menu-toggle { display: inline-flex; align-items: center; }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: rgba(7, 8, 9, 0.98);
+        backdrop-filter: blur(16px);
+        border-bottom: 1px solid var(--border-subtle);
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+        padding: 0.5rem 0;
+      }
+      nav.open { display: flex; }
+      nav a {
+        width: 100%;
+        text-align: center;
+        padding: 1rem 1.5rem;
+        font-size: 0.82rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      }
+      nav a:last-child { border-bottom: none; }
+
       .flagship-card { grid-template-columns: 1fr; }
+      .flagship-image { max-height: 240px; }
       .flagship-content { padding: 2rem; }
       .secondary-grid { grid-template-columns: 1fr; }
       .compact-card { min-height: auto; padding: 2.25rem; }
@@ -468,20 +496,23 @@
     <a href="index.html" class="brand-link">
       <img src="assets/images/Logo.White.png" alt="Ikigai Laboratorio Gastronómico" class="brand-logo-img" onerror="this.onerror=null; this.src='Logo.White.png';">
     </a>
-    <nav>
-      <a href="#experiencia">Rest.Puerta Cerrada</a>
-      <a href="#catering-section">Catering</a>
-      <a href="#contacto">Contacto</a>
-      <a href="meal-prep.html" class="btn-nav-accent">Ordenar Meal Prep</a>
+    <button type="button" class="menu-toggle" id="menuToggleBtn" aria-expanded="false" aria-controls="mainNav" onclick="toggleMobileMenu()">
+      Menú
+    </button>
+    <nav id="mainNav">
+      <a href="#experiencia" onclick="closeMobileMenu()">Rest. Puerta Cerrada</a>
+      <a href="#catering-section" onclick="closeMobileMenu()">Catering</a>
+      <a href="meal-prep.html" onclick="closeMobileMenu()">Meal Prep</a>
+      <a href="#contacto" onclick="closeMobileMenu()">Contacto</a>
     </nav>
   </header>
 
   <!-- HERO -->
   <section class="hero">
-    <span class="hero-badge">Laboratorio Gastronómico & Mesa Clandestina</span>
-    <h1 class="hero-title">Una única mesa de autor. Un espacio a <em>puerta cerrada</em>.</h1>
+    <span class="hero-badge">Laboratorio Gastronómico · San José</span>
+    <h1 class="hero-title">El arte del buen comer, <em>en cada momento</em>.</h1>
     <p class="hero-desc">
-      Investigación culinaria, producto de origen y técnica contemporánea para grupos exclusivos de 8 a 12 comensales. Donde el proceso creativo ocurre frente a sus ojos.
+      Alta cocina de autor diseñada para su rutina diaria, sus celebraciones más importantes y encuentros íntimos a puerta cerrada.
     </p>
     <div class="hero-actions">
       <a href="#experiencia" class="btn-primary">Solicitar Fecha Exclusiva</a>
@@ -513,9 +544,9 @@
     <div class="secondary-grid">
       
       <!-- MEAL PREP -->
-      <article class="compact-card mealprep-featured">
+      <article class="compact-card">
         <div>
-          <span class="compact-kicker" style="color: var(--accent-gold);">Bienestar & Precisión</span>
+          <span class="compact-kicker">Bienestar & Precisión</span>
           <h4>Meal Prep de Autor</h4>
           <p>
             La técnica del laboratorio aplicada a su bienestar diario. Cocina amigable con su microbiota, porciones calibradas al gramo y entrega programada en el GAM.
@@ -527,7 +558,7 @@
       <!-- CATERING PRIVADO -->
       <article id="catering-section" class="compact-card">
         <div>
-          <span class="compact-kicker" style="color: var(--text-gold);">Catering Service</span>
+          <span class="compact-kicker">Catering Service</span>
           <h4>Eventos & Catering Corporativo</h4>
           <p>
             Propuestas conceptuales a medida para recepciones íntimas y corporativas de alto perfil. Montaje arquitectónico y servicio impecable.
@@ -552,15 +583,18 @@
       <!-- COLUMNA 1: SEDE DEL LABORATORIO & PICKUP -->
       <div class="contact-card">
         <span class="contact-label">Sede Central & Retiro</span>
-        <h3>El Atelier</h3>
+        <h3>Nuestra Cocina</h3>
         <p style="color: var(--text-primary); font-size: 0.95rem; line-height: 1.6;">
           San José, Costa Rica.
         </p>
         <p style="margin-top: 0.8rem; font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; flex-grow: 1;">
           Sede del laboratorio disponible para cenas privadas bajo reserva previa y punto habilitado de retiro presencial para órdenes de Meal Prep.
         </p>
-        <span style="display: block; margin-top: 1rem; color: var(--accent-gold); font-size: 0.82rem; letter-spacing: 0.05em;">
-          Ubicación disponible en Google Maps
+        <span style="display: block; margin-top: 1rem; color: var(--text-muted); font-size: 0.82rem; letter-spacing: 0.04em;">
+          Ubicación disponible en
+          <a href="https://maps.app.goo.gl/84sepSL4VEz1Dsb2A" target="_blank" class="map-inline-link">Google Maps</a>
+          y
+          <a href="https://ul.waze.com/ul?place=ChIJkdQGftXjoI8RbyqHK30zeag&ll=9.92943520%2C-84.06449560&navigate=yes&utm_campaign=live_map&utm_source=waze_website&utm_medium=lm_share_location" target="_blank" class="map-inline-link">Waze</a>
         </span>
       </div>
 
@@ -605,6 +639,26 @@
       Tratamiento confidencial de datos personales conforme a la Ley N° 8968.
     </p>
   </footer>
+
+  <script>
+    function toggleMobileMenu() {
+      const nav = document.getElementById('mainNav');
+      const btn = document.getElementById('menuToggleBtn');
+      const isOpen = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', isOpen);
+      btn.textContent = isOpen ? 'Cerrar' : 'Menú';
+    }
+
+    function closeMobileMenu() {
+      const nav = document.getElementById('mainNav');
+      const btn = document.getElementById('menuToggleBtn');
+      if (nav.classList.contains('open')) {
+        nav.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.textContent = 'Menú';
+      }
+    }
+  </script>
 
 </body>
 </html>
