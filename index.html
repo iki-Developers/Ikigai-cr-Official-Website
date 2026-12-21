@@ -173,14 +173,63 @@
       font-size: 1.05rem;
       font-weight: 300;
       line-height: 1.7;
-      margin-bottom: 2.5rem;
+      margin-bottom: 2.6rem;
     }
 
-    .hero-actions {
+    /* OPCIÓN 3: SELECTOR INTERACTIVO DE INTENCIÓN */
+    .intent-selector {
       display: flex;
-      gap: 1.25rem;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      max-width: 780px;
+      width: 100%;
+    }
+    .intent-prompt {
+      font-size: 0.76rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .intent-pills {
+      display: flex;
+      gap: 0.9rem;
       flex-wrap: wrap;
       justify-content: center;
+    }
+    .intent-pill {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.15rem;
+      padding: 0.75rem 1.45rem;
+      background: rgba(15, 18, 21, 0.72);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-bottom: 1px solid var(--accent-gold);
+      border-radius: 2px;
+      text-decoration: none;
+      color: var(--text-primary);
+      transition: all 0.22s ease;
+      min-width: 195px;
+    }
+    .intent-pill:hover {
+      background: rgba(197, 160, 89, 0.14);
+      border-color: var(--accent-gold);
+      transform: translateY(-2px);
+    }
+    .intent-pill-sub {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .intent-pill-main {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--accent-gold);
+      line-height: 1.15;
     }
 
     .btn-primary {
@@ -196,23 +245,6 @@
       transition: background 0.2s;
     }
     .btn-primary:hover { background: var(--accent-gold-hover); }
-
-    .btn-secondary {
-      background: transparent;
-      border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
-      padding: 0.9rem 2.2rem;
-      text-decoration: none;
-      font-size: 0.82rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      border-radius: 2px;
-      backdrop-filter: blur(4px);
-      transition: all 0.2s;
-    }
-    .btn-secondary:hover {
-      border-color: var(--text-primary);
-    }
 
     /* CONTENEDOR PRINCIPAL */
     .container {
@@ -291,7 +323,7 @@
       margin-bottom: 1.8rem;
     }
 
-    /* GRID SECUNDARIA */
+    /* GRID SECUNDARIA CON FOTOS PROPORCIONALES */
     .secondary-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -303,11 +335,9 @@
       border: 1px solid var(--border-subtle);
       border-top: 2px solid var(--accent-gold);
       border-radius: 4px;
-      padding: 3.2rem 2.75rem;
-      min-height: 360px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
       scroll-margin-top: 110px;
       transition: transform 0.25s, border-color 0.25s, background-color 0.25s;
     }
@@ -317,20 +347,37 @@
       background-color: var(--surface-hover);
     }
 
+    .compact-image {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .compact-body {
+      padding: 2.4rem 2.5rem 2.6rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-grow: 1;
+    }
+
     .compact-kicker {
       font-size: 0.75rem;
       letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--accent-gold);
       display: block;
-      margin-bottom: 0.9rem;
+      margin-bottom: 0.75rem;
     }
 
     .compact-card h4 {
       font-family: var(--font-serif);
       font-size: 1.85rem;
       font-weight: 500;
-      margin-bottom: 1rem;
+      margin-bottom: 0.9rem;
       line-height: 1.2;
     }
 
@@ -338,7 +385,7 @@
       color: var(--text-muted);
       font-size: 0.92rem;
       line-height: 1.7;
-      margin-bottom: 2.25rem;
+      margin-bottom: 2rem;
     }
 
     .btn-card-outline {
@@ -480,11 +527,15 @@
       }
       nav a:last-child { border-bottom: none; }
 
+      .intent-pills { flex-direction: column; width: 100%; max-width: 320px; }
+      .intent-pill { width: 100%; }
+
       .flagship-card { grid-template-columns: 1fr; }
       .flagship-image { max-height: 240px; }
       .flagship-content { padding: 2rem; }
       .secondary-grid { grid-template-columns: 1fr; }
-      .compact-card { min-height: auto; padding: 2.25rem; }
+      .compact-image { height: 200px; }
+      .compact-body { padding: 1.9rem 1.75rem 2.1rem; }
       .contact-grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -507,16 +558,30 @@
     </nav>
   </header>
 
-  <!-- HERO -->
+  <!-- HERO CON SELECTOR DE INTENCIÓN (OPCIÓN 3) -->
   <section class="hero">
     <span class="hero-badge">Laboratorio Gastronómico · San José</span>
     <h1 class="hero-title">El arte del buen comer, <em>en cada momento</em>.</h1>
     <p class="hero-desc">
       Alta cocina de autor diseñada para su rutina diaria, sus celebraciones más importantes y encuentros íntimos a puerta cerrada.
     </p>
-    <div class="hero-actions">
-      <a href="#experiencia" class="btn-primary">Solicitar Fecha Exclusiva</a>
-      <a href="meal-prep.html" class="btn-secondary">Explorar Menú Meal Prep</a>
+
+    <div class="intent-selector">
+      <span class="intent-prompt">¿Cómo desea vivir IKIGAI hoy?</span>
+      <div class="intent-pills">
+        <a href="meal-prep.html" class="intent-pill">
+          <span class="intent-pill-sub">Para mi semana</span>
+          <span class="intent-pill-main">Meal Prep</span>
+        </a>
+        <a href="#catering-section" class="intent-pill">
+          <span class="intent-pill-sub">Para un evento</span>
+          <span class="intent-pill-main">Catering</span>
+        </a>
+        <a href="#experiencia" class="intent-pill">
+          <span class="intent-pill-sub">Una cena privada</span>
+          <span class="intent-pill-main">Mesa Cerrada</span>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -540,31 +605,37 @@
       </div>
     </article>
 
-    <!-- 2. SERVICIOS SECUNDARIOS -->
+    <!-- 2. SERVICIOS SECUNDARIOS CON IMÁGENES PROPORCIONALES -->
     <div class="secondary-grid">
       
       <!-- MEAL PREP -->
       <article class="compact-card">
-        <div>
-          <span class="compact-kicker">Bienestar & Precisión</span>
-          <h4>Meal Prep de Autor</h4>
-          <p>
-            La técnica del laboratorio aplicada a su bienestar diario. Cocina amigable con su microbiota, porciones calibradas al gramo y entrega programada en el GAM.
-          </p>
+        <img src="assets/images/MealPrep Ikigai.png" alt="Meal Prep de Autor Ikigai" class="compact-image">
+        <div class="compact-body">
+          <div>
+            <span class="compact-kicker">Bienestar & Precisión</span>
+            <h4>Meal Prep de Autor</h4>
+            <p>
+              La técnica del laboratorio aplicada a su bienestar diario. Cocina amigable con su microbiota, porciones calibradas al gramo y entrega programada en el GAM.
+            </p>
+          </div>
+          <a href="meal-prep.html" class="btn-card-outline">Armar mi Selección Semanal &rarr;</a>
         </div>
-        <a href="meal-prep.html" class="btn-card-outline">Armar mi Selección Semanal &rarr;</a>
       </article>
 
       <!-- CATERING PRIVADO -->
       <article id="catering-section" class="compact-card">
-        <div>
-          <span class="compact-kicker">Catering Service</span>
-          <h4>Eventos & Catering Corporativo</h4>
-          <p>
-            Propuestas conceptuales a medida para recepciones íntimas y corporativas de alto perfil. Montaje arquitectónico y servicio impecable.
-          </p>
+        <img src="assets/images/Catering Service Ikigai.jpg" alt="Eventos y Catering Corporativo Ikigai" class="compact-image">
+        <div class="compact-body">
+          <div>
+            <span class="compact-kicker">Catering Service</span>
+            <h4>Eventos & Catering Corporativo</h4>
+            <p>
+              Propuestas conceptuales a medida para recepciones íntimas y corporativas de alto perfil. Montaje arquitectónico y servicio impecable.
+            </p>
+          </div>
+          <a href="https://wa.me/50660845444?text=Hola,%20quisiera%20cotizar%20un%20servicio%20de%20Catering" target="_blank" class="btn-card-outline">Cotizar Evento &rarr;</a>
         </div>
-        <a href="https://wa.me/50660845444?text=Hola,%20quisiera%20cotizar%20un%20servicio%20de%20Catering" target="_blank" class="btn-card-outline">Cotizar Evento &rarr;</a>
       </article>
 
     </div>
