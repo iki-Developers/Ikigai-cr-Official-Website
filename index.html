@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>IKIGAI | Laboratorio Gastronómico</title>
-  <meta name="description" content="Laboratorio gastronómico en Costa Rica. Exclusivo restaurante a puerta cerrada para grupos íntimos, servicio de Meal Prep contemporáneo y catering de autor.">
+  <meta name="description" content="Laboratorio gastronómico en Costa Rica. Exclusivo restaurante a puerta cerrada para grupos íntimos, servicio de Meal Prep contemporáneo, catering de autor y Academy.">
 
   <!-- Microdatos Schema.org para SEO Local en Google -->
   <script type="application/ld+json">
@@ -25,7 +25,7 @@
       "addressCountry": "CR"
     },
     "areaServed": "Gran Área Metropolitana (GAM)",
-    "description": "Laboratorio gastronómico, restaurante exclusivo a puerta cerrada para 8 a 12 comensales, catering privado y servicio de Meal Prep en Costa Rica."
+    "description": "Laboratorio gastronómico, restaurante exclusivo a puerta cerrada para 8 a 12 comensales, catering privado, academia de cocina y servicio de Meal Prep en Costa Rica."
   }
   </script>
   
@@ -109,7 +109,7 @@
     }
     nav a:hover { color: var(--accent-gold); }
 
-    /* BOTÓN MENÚ MÓVIL (OCULTO EN ESCRITORIO) */
+    /* BOTÓN MENÚ MÓVIL */
     .menu-toggle {
       display: none;
       background: transparent;
@@ -176,13 +176,13 @@
       margin-bottom: 2.6rem;
     }
 
-    /* OPCIÓN 3: SELECTOR INTERACTIVO DE INTENCIÓN */
+    /* SELECTOR INTERACTIVO DE INTENCIÓN */
     .intent-selector {
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 1rem;
-      max-width: 780px;
+      max-width: 920px;
       width: 100%;
     }
     .intent-prompt {
@@ -277,7 +277,7 @@
       overflow: hidden;
       display: grid;
       grid-template-columns: 1.15fr 1fr;
-      margin-bottom: 3rem;
+      margin-bottom: 2.5rem;
       scroll-margin-top: 110px;
       transition: border-color 0.3s;
     }
@@ -322,10 +322,10 @@
       margin-bottom: 1.8rem;
     }
 
-    /* GRID SECUNDARIA CON FOTOS PROPORCIONALES */
+    /* GRID SECUNDARIA DE 3 COLUMNAS */
     .secondary-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
       gap: 2rem;
     }
 
@@ -355,7 +355,7 @@
     }
 
     .compact-body {
-      padding: 2.4rem 2.5rem 2.6rem;
+      padding: 2.2rem 2rem 2.4rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -363,7 +363,7 @@
     }
 
     .compact-kicker {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--accent-gold);
@@ -373,7 +373,7 @@
 
     .compact-card h4 {
       font-family: var(--font-serif);
-      font-size: 1.85rem;
+      font-size: 1.75rem;
       font-weight: 500;
       margin-bottom: 0.9rem;
       line-height: 1.2;
@@ -381,9 +381,9 @@
 
     .compact-card p {
       color: var(--text-muted);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       line-height: 1.7;
-      margin-bottom: 2rem;
+      margin-bottom: 1.8rem;
     }
 
     .btn-card-outline {
@@ -395,9 +395,9 @@
       background: transparent;
       border: 1px solid var(--accent-gold);
       color: var(--accent-gold);
-      padding: 0.85rem 1.8rem;
+      padding: 0.8rem 1.5rem;
       text-decoration: none;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
       letter-spacing: 0.12em;
       text-transform: uppercase;
@@ -576,6 +576,10 @@
       color: #6b727a;
     }
 
+    @media (max-width: 1024px) {
+      .secondary-grid { grid-template-columns: 1fr 1fr; }
+    }
+
     @media (max-width: 900px) {
       header { padding: 0 1.5rem; height: 75px; }
       .brand-logo-img { height: 48px; }
@@ -634,16 +638,17 @@
       <a href="#experiencia" onclick="closeMobileMenu()">Rest. Puerta Cerrada</a>
       <a href="#catering-section" onclick="closeMobileMenu()">Catering</a>
       <a href="meal-prep.html" onclick="closeMobileMenu()">Meal Prep</a>
+      <a href="academy.html" onclick="closeMobileMenu()">Academy</a>
       <a href="#contacto" onclick="closeMobileMenu()">Contacto</a>
     </nav>
   </header>
 
-  <!-- HERO CON SELECTOR DE INTENCIÓN (OPCIÓN 3) -->
+  <!-- HERO CON SELECTOR DE INTENCIÓN -->
   <section class="hero">
     <span class="hero-badge">Laboratorio Gastronómico · San José</span>
     <h1 class="hero-title">El arte del buen comer, <em>en cada momento</em>.</h1>
     <p class="hero-desc">
-      Alta cocina de autor diseñada para su rutina diaria, sus celebraciones más importantes y encuentros íntimos a puerta cerrada.
+      Alta cocina de autor diseñada para su rutina diaria, sus celebraciones más importantes, encuentros íntimos a puerta cerrada y aprendizaje culinario.
     </p>
 
     <div class="intent-selector">
@@ -661,6 +666,10 @@
           <span class="intent-pill-sub">Una cena privada</span>
           <span class="intent-pill-main">Rest. Puerta Cerrada</span>
         </a>
+        <a href="academy.html" class="intent-pill">
+          <span class="intent-pill-sub">Quiero aprender</span>
+          <span class="intent-pill-main">Academy</span>
+        </a>
       </div>
     </div>
   </section>
@@ -669,7 +678,7 @@
   <main class="container">
     <div class="section-intro">
       <h2>Nuestras Expresiones</h2>
-      <p>La investigación del laboratorio traducida en experiencias presenciales y cotidianas.</p>
+      <p>La investigación del laboratorio traducida en experiencias presenciales, formativas y cotidianas.</p>
     </div>
 
     <!-- 1. PUERTA CERRADA -->
@@ -685,7 +694,7 @@
       </div>
     </article>
 
-    <!-- 2. SERVICIOS SECUNDARIOS CON IMÁGENES PROPORCIONALES -->
+    <!-- 2. SERVICIOS SECUNDARIOS (3 COLUMNAS) -->
     <div class="secondary-grid">
       
       <!-- MEAL PREP -->
@@ -693,13 +702,13 @@
         <img src="assets/images/MealPrep Ikigai.png" alt="Meal Prep de Autor Ikigai" class="compact-image">
         <div class="compact-body">
           <div>
-            <span class="compact-kicker">Bienestar & Precisión</span>
+            <span class="compact-kicker">Bienestar &amp; Precisión</span>
             <h4>Meal Prep de Autor</h4>
             <p>
               La técnica del laboratorio aplicada a su bienestar diario. Cocina amigable con su microbiota, porciones calibradas al gramo y entrega programada en el GAM.
             </p>
           </div>
-          <a href="meal-prep.html" class="btn-card-outline">Armar mi Selección Semanal &rarr;</a>
+          <a href="meal-prep.html" class="btn-card-outline">Armar mi Selección &rarr;</a>
         </div>
       </article>
 
@@ -709,12 +718,27 @@
         <div class="compact-body">
           <div>
             <span class="compact-kicker">Catering Service</span>
-            <h4>Eventos & Catering Corporativo</h4>
+            <h4>Eventos &amp; Catering Corporativo</h4>
             <p>
               Propuestas conceptuales a medida para recepciones íntimas y corporativas de alto perfil. Montaje arquitectónico y servicio impecable.
             </p>
           </div>
           <a href="https://wa.me/50660845444?text=Hola,%20quisiera%20cotizar%20un%20servicio%20de%20Catering" target="_blank" class="btn-card-outline">Cotizar Evento &rarr;</a>
+        </div>
+      </article>
+
+      <!-- ACADEMY -->
+      <article id="academy-section" class="compact-card">
+        <img src="assets/images/AcademyIkigai.jpg" alt="Ikigai Academy Cursos y Talleres de Cocina" class="compact-image" onerror="this.onerror=null; this.src='assets/images/Iki-background.jpeg';">
+        <div class="compact-body">
+          <div>
+            <span class="compact-kicker">Formación Culinaria</span>
+            <h4>Ikigai Academy</h4>
+            <p>
+              Cursos prácticos, masterclasses y talleres en grupos reducidos dentro del laboratorio. Aprenda técnica, producto y criterio gastronómico de la mano del chef.
+            </p>
+          </div>
+          <a href="academy.html" class="btn-card-outline">Explorar Cursos &rarr;</a>
         </div>
       </article>
 
@@ -724,8 +748,8 @@
   <!-- SECCIÓN CONTACTO, LOGÍSTICA & SEDE -->
   <section id="contacto" class="contact-section">
     <div class="contact-header">
-      <span>Operaciones & Logística</span>
-      <h2>Presencia & Cobertura</h2>
+      <span>Operaciones &amp; Logística</span>
+      <h2>Presencia &amp; Cobertura</h2>
       <p>Canales oficiales de atención, sede central y alcance de distribución.</p>
     </div>
 
@@ -733,13 +757,13 @@
       
       <!-- COLUMNA 1: SEDE DEL LABORATORIO & PICKUP -->
       <div class="contact-card">
-        <span class="contact-label">Sede Central & Retiro</span>
+        <span class="contact-label">Sede Central &amp; Retiro</span>
         <h3>Nuestra Cocina</h3>
         <p style="color: var(--text-primary); font-size: 0.95rem; line-height: 1.6;">
           San José, Costa Rica.
         </p>
         <p style="margin-top: 0.8rem; font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; flex-grow: 1;">
-          Sede del laboratorio disponible para cenas privadas bajo reserva previa y punto habilitado de retiro presencial para órdenes de Meal Prep.
+          Sede del laboratorio disponible para cenas privadas, talleres de Academy bajo reserva previa y punto habilitado de retiro presencial para órdenes de Meal Prep.
         </p>
         <span style="display: block; margin-top: 1rem; color: var(--text-muted); font-size: 0.82rem; letter-spacing: 0.04em;">
           Ubicación disponible en
@@ -766,7 +790,7 @@
 
       <!-- COLUMNA 3: ATENCIÓN DIRECTA -->
       <div class="contact-card">
-        <span class="contact-label">Atención & Consultas</span>
+        <span class="contact-label">Atención &amp; Consultas</span>
         <h3>Contacto Directo</h3>
         <ul style="list-style: none; margin-top: 0.5rem; display: flex; flex-direction: column; gap: 1rem;">
           <li>
@@ -801,6 +825,7 @@
           <li><a href="#experiencia">Restaurante a Puerta Cerrada</a></li>
           <li><a href="#catering-section">Eventos &amp; Catering</a></li>
           <li><a href="meal-prep.html">Meal Prep de Autor</a></li>
+          <li><a href="academy.html">Ikigai Academy</a></li>
           <li><a href="perfil.html?from=menu">Mi Perfil &amp; Órdenes</a></li>
         </ul>
       </div>
