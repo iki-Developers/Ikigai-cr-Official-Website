@@ -930,8 +930,8 @@
       <p style="font-size: 1.25rem; margin-top: 0.8rem;">
         Total a cancelar: <strong style="color: var(--accent-gold);" id="confTotalAmount"></strong>
       </p>
-      <p style="color: var(--text-muted); font-size: 0.88rem; margin-top: 0.65rem;">
-        En breve recibirás un correo electrónico con el resumen y los detalles de tu orden.
+      <p style="color: #cfd5dc; font-size: 0.92rem; margin-top: 0.9rem; padding: 0.65rem 1rem; background: rgba(197, 160, 89, 0.08); border: 1px solid rgba(197, 160, 89, 0.3); border-radius: 4px; display: inline-block;">
+        En breve recibirás un correo en <strong id="confUserEmail" style="color: var(--accent-gold);"></strong> con el resumen y los detalles de tu orden.
       </p>
 
       <!-- MÉTODOS DE PAGO -->
@@ -1542,6 +1542,7 @@
           document.getElementById('confOrderId').textContent = data.orderId;
           document.getElementById('confDeliveryDay').textContent = data.diaEntrega;
           document.getElementById('confTotalAmount').textContent = `${Number(data.total).toLocaleString('es-CR')} colones`;
+          document.getElementById('confUserEmail').textContent = email;
 
           window.scrollTo({ top: 0, behavior: 'smooth' });
         } else {
