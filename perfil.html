@@ -132,7 +132,7 @@
 
     .profile-layout {
       display: grid;
-      grid-template-columns: 260px 1fr;
+      grid-template-columns: 270px 1fr;
       gap: 2rem;
       align-items: start;
     }
@@ -144,7 +144,7 @@
       background: var(--surface-card);
       border: 1px solid var(--border-subtle);
       border-radius: 6px;
-      padding: 1.2rem;
+      padding: 1.25rem;
     }
     .sidebar-user {
       padding-bottom: 1rem;
@@ -169,37 +169,48 @@
     .sidebar-nav {
       display: flex;
       flex-direction: column;
-      gap: 0.45rem;
+      gap: 0.6rem;
     }
     .sidebar-btn {
       width: 100%;
-      background: transparent;
-      border: 1px solid transparent;
+      background: #0b0e11;
+      border: 1px solid var(--border-subtle);
       color: var(--text-muted);
-      padding: 0.8rem 0.95rem;
-      border-radius: 4px;
+      padding: 0.9rem 1rem;
+      border-radius: 5px;
       font-family: var(--font-sans);
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 500;
       text-align: left;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 0.6rem;
-      transition: all 0.2s;
+      justify-content: space-between;
+      transition: all 0.2s ease;
     }
     .sidebar-btn:hover {
       color: var(--text-primary);
+      border-color: #36404d;
       background: rgba(255, 255, 255, 0.03);
     }
     .sidebar-btn.active {
       color: var(--accent-gold);
-      background: rgba(197, 160, 89, 0.1);
-      border-color: rgba(197, 160, 89, 0.35);
+      background: rgba(197, 160, 89, 0.12);
+      border-color: rgba(197, 160, 89, 0.55);
       font-weight: 600;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+    .sidebar-btn .tab-arrow {
+      font-size: 0.85rem;
+      opacity: 0.45;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+    .sidebar-btn.active .tab-arrow {
+      opacity: 1;
+      transform: translateX(2px);
     }
     .sidebar-footer {
-      margin-top: 1.2rem;
+      margin-top: 1.25rem;
       padding-top: 1rem;
       border-top: 1px solid var(--border-subtle);
       display: flex;
@@ -294,6 +305,27 @@
     }
     input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent-gold); }
     textarea { resize: vertical; min-height: 76px; }
+
+    /* LEYENDA SUTIL DE RETIRO EN IKIGAI (SIN BOTONES) */
+    .delivery-legend {
+      margin-top: 0.7rem;
+      font-size: 0.81rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+    .delivery-legend strong {
+      color: #cfd5dc;
+      font-weight: 500;
+    }
+    .delivery-legend a {
+      color: var(--accent-gold);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 0.2s;
+    }
+    .delivery-legend a:hover {
+      color: var(--text-primary);
+    }
 
     .btn-gold {
       background: var(--accent-gold);
@@ -395,15 +427,6 @@
     }
     .saved-location-text { font-size: 0.8rem; color: var(--text-muted); line-height: 1.45; }
     .saved-location-text strong { color: var(--accent-gold); }
-    .pickup-info-box {
-      background: #0b0e11;
-      border: 1px solid var(--border-subtle);
-      border-left: 2px solid var(--accent-gold);
-      border-radius: 4px;
-      padding: 0.9rem 1.1rem;
-      margin-top: 0.65rem;
-    }
-    .pickup-info-box p { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.65rem; }
     .checkbox-row {
       display: flex;
       align-items: center;
@@ -665,18 +688,18 @@
       .brand-logo-img { height: 38px; }
       .profile-layout { grid-template-columns: 1fr; gap: 1.2rem; }
       .sidebar { position: static; }
-      /* Opciones siempre en vertical en celular, sin scroll horizontal */
       .sidebar-nav {
-        flex-direction: column;
-        overflow-x: visible;
-        gap: 0.45rem;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.5rem;
       }
       .sidebar-btn {
-        width: 100%;
-        justify-content: flex-start;
-        border: 1px solid var(--border-subtle);
-        background: #0b0e11;
+        justify-content: center;
+        text-align: center;
+        padding: 0.75rem 0.6rem;
+        font-size: 0.8rem;
       }
+      .sidebar-btn .tab-arrow { display: none; }
       .card { padding: 1.35rem; }
       .form-grid { grid-template-columns: 1fr; }
       .orders-table-header { display: none; }
@@ -747,7 +770,7 @@
       <div id="profOtpVerifySection" style="display: none; margin-top: 1.1rem;">
         <div class="form-group">
           <label for="profOtpCode">Código de Verificación (6 dígitos)</label>
-          <input type="text" id="profOtpCode" placeholder="000000" maxlength="6" style="letter-spacing: 0.25em; font-weight: 700;">
+          <input type="text" id="profOtpCode" placeholder="000000" maxlength="6" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]*" style="letter-spacing: 0.25em; font-weight: 700;">
         </div>
         <button type="button" class="btn-gold" style="width: 100%;" onclick="verifyProfileOTP()">Verificar Código</button>
       </div>
@@ -766,7 +789,7 @@
       </div>
 
       <div class="profile-layout">
-        <!-- BARRA LATERAL IZQUIERDA (VERTICAL SIEMPRE VISIBLE EN MÓVIL) -->
+        <!-- BARRA LATERAL IZQUIERDA (DOS OPCIONES CLARAS E INTUITIVAS) -->
         <aside class="sidebar">
           <div class="sidebar-user">
             <span>Mi Cuenta</span>
@@ -776,9 +799,11 @@
           <nav class="sidebar-nav" aria-label="Secciones del perfil">
             <button type="button" class="sidebar-btn active" data-tab="info" onclick="switchTab('info')">
               <span>Mi Información y Entrega</span>
+              <span class="tab-arrow" aria-hidden="true">&rarr;</span>
             </button>
             <button type="button" class="sidebar-btn" data-tab="ordenes" onclick="switchTab('ordenes')">
               <span>Mis Órdenes</span>
+              <span class="tab-arrow" aria-hidden="true">&rarr;</span>
             </button>
           </nav>
 
@@ -834,15 +859,12 @@
                   <option value="DELIVERY">Envío a Domicilio (GAM)</option>
                   <option value="RETIRO_LABORATORIO">Retiro en Ikigai (a partir de las 6:00 p.m.)</option>
                 </select>
-                <div class="pickup-info-box">
-                  <p>
-                    Puedes cambiar esta preferencia en cualquier pedido puntual. Si eliges <strong style="color: var(--text-primary);">Retiro en Ikigai</strong>, está disponible <strong style="color: var(--accent-gold);">a partir de las 6:00 p.m.</strong> o coordinando por WhatsApp.
-                  </p>
-                  <div style="display: flex; gap: 0.7rem; flex-wrap: wrap;">
-                    <a href="https://maps.app.goo.gl/84sepSL4VEz1Dsb2A" target="_blank" class="btn-outline" style="font-size: 0.75rem; padding: 0.45rem 0.9rem;">📍 Google Maps (Ikigai)</a>
-                    <a href="https://ul.waze.com/ul?place=ChIJkdQGftXjoI8RbyqHK30zeag&ll=9.92943520%2C-84.06449560&navigate=yes&utm_campaign=live_map&utm_source=waze_website&utm_medium=lm_share_location" target="_blank" class="btn-outline" style="font-size: 0.75rem; padding: 0.45rem 0.9rem;">🚗 Waze (Ikigai)</a>
-                  </div>
-                </div>
+                <p class="delivery-legend">
+                  Puedes cambiar esta preferencia en cualquier pedido puntual. Si eliges <strong>Retiro en Ikigai</strong>, está disponible a partir de las 6:00 p.m. o coordinando por WhatsApp. Ubicación disponible en
+                  <a href="https://maps.app.goo.gl/84sepSL4VEz1Dsb2A" target="_blank" rel="noopener noreferrer">Google Maps</a>
+                  y
+                  <a href="https://ul.waze.com/ul?place=ChIJkdQGftXjoI8RbyqHK30zeag&ll=9.92943520%2C-84.06449560&navigate=yes&utm_campaign=live_map&utm_source=waze_website&utm_medium=lm_share_location" target="_blank" rel="noopener noreferrer">Waze</a>.
+                </p>
               </div>
 
               <div class="form-grid">
@@ -968,6 +990,7 @@
           <li><a href="index.html#experiencia">Restaurante a Puerta Cerrada</a></li>
           <li><a href="index.html#catering-section">Eventos &amp; Catering</a></li>
           <li><a href="meal-prep.html">Meal Prep de Autor</a></li>
+          <li><a href="academy.html">Ikigai Academy</a></li>
           <li><a href="perfil.html?from=menu">Mi Perfil &amp; Órdenes</a></li>
         </ul>
       </div>
