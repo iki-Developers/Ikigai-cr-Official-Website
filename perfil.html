@@ -306,6 +306,97 @@
     input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent-gold); }
     textarea { resize: vertical; min-height: 76px; }
 
+    /* SWITCH DE FACTURACIÓN ELECTRÓNICA */
+    label.switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: #0b0e11;
+      border: 1px solid var(--border-subtle);
+      padding: 0.95rem 1.15rem;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-bottom: 0;
+      text-transform: none;
+      letter-spacing: 0;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+    label.switch-row:hover {
+      border-color: rgba(197, 160, 89, 0.45);
+    }
+    .switch-row-text strong {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+    .switch-row-text span {
+      display: block;
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+    .toggle-switch {
+      position: relative;
+      width: 46px;
+      height: 25px;
+      flex-shrink: 0;
+    }
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      padding: 0;
+      border: none;
+      position: absolute;
+    }
+    .toggle-slider {
+      position: absolute;
+      inset: 0;
+      background-color: #1a2027;
+      border: 1px solid #2f3844;
+      border-radius: 25px;
+      transition: 0.25s;
+    }
+    .toggle-slider::before {
+      content: "";
+      position: absolute;
+      height: 17px;
+      width: 17px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #8a9199;
+      border-radius: 50%;
+      transition: 0.25s;
+    }
+    .toggle-switch input:checked + .toggle-slider {
+      background-color: rgba(197, 160, 89, 0.22);
+      border-color: var(--accent-gold);
+    }
+    .toggle-switch input:checked + .toggle-slider::before {
+      transform: translateX(21px);
+      background-color: var(--accent-gold);
+    }
+    .factura-fields-box {
+      display: none;
+      margin-top: 1.1rem;
+      padding: 1.25rem;
+      background: rgba(11, 14, 17, 0.65);
+      border: 1px solid var(--border-subtle);
+      border-left: 2px solid var(--accent-gold);
+      border-radius: 0 5px 5px 0;
+    }
+    .factura-fields-box.visible {
+      display: block;
+    }
+    .field-hint {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 0.3rem;
+    }
+
     /* LEYENDA SUTIL DE RETIRO EN IKIGAI (SIN BOTONES) */
     .delivery-legend {
       margin-top: 0.7rem;
@@ -789,7 +880,7 @@
       </div>
 
       <div class="profile-layout">
-        <!-- BARRA LATERAL IZQUIERDA (DOS OPCIONES CLARAS E INTUITIVAS) -->
+        <!-- BARRA LATERAL IZQUIERDA -->
         <aside class="sidebar">
           <div class="sidebar-user">
             <span>Mi Cuenta</span>
@@ -815,12 +906,12 @@
 
         <!-- CONTENIDO DERECHO -->
         <div>
-          <!-- VISTA 1 CONSOLIDADA: INFORMACIÓN PERSONAL + DIRECCIÓN Y ENTREGA -->
+          <!-- VISTA 1 CONSOLIDADA: INFORMACIÓN PERSONAL + DIRECCIÓN + FACTURACIÓN -->
           <section class="tab-panel active" id="panel-info">
             <div class="card">
               <span class="page-kicker">Perfil IKIGAI</span>
               <h1 class="card-title">Mis Datos Permanentes</h1>
-              <p class="card-subtitle">Toda tu información de contacto y entrega en un solo lugar, lista para cada pedido.</p>
+              <p class="card-subtitle">Toda tu información de contacto, entrega y facturación en un solo lugar, lista para cada pedido.</p>
 
               <!-- SUBSECCIÓN 01: INFORMACIÓN PERSONAL -->
               <div class="form-section-divider">
@@ -932,6 +1023,50 @@
                 <div class="saved-location-summary">
                   <div class="saved-location-text" id="profCoordLabel">Sin punto fijado en el mapa (opcional).</div>
                   <button type="button" class="btn-outline" style="padding: 0.45rem 0.85rem; font-size: 0.74rem;" onclick="openMapChoiceOverlay()">Actualizar punto</button>
+                </div>
+              </div>
+
+              <!-- SUBSECCIÓN 03: FACTURACIÓN ELECTRÓNICA -->
+              <div class="form-section-divider">
+                <span class="section-tag">03</span>
+                <h2>Facturación Electrónica</h2>
+              </div>
+
+              <div class="form-group">
+                <label class="switch-row" for="profRequiereFactura">
+                  <div class="switch-row-text">
+                    <strong>Solicitar Factura Electrónica de forma predeterminada</strong>
+                    <span>Si lo activas, tus datos fiscales se completarán automáticamente al finalizar tus pedidos.</span>
+                  </div>
+                  <div class="toggle-switch">
+                    <input type="checkbox" id="profRequiereFactura" onchange="toggleProfFactura()">
+                    <span class="toggle-slider"></span>
+                  </div>
+                </label>
+
+                <div class="factura-fields-box" id="profFacturaFields">
+                  <div class="form-grid">
+                    <div class="form-group">
+                      <label for="profTipoCedula">Tipo de Identificación *</label>
+                      <select id="profTipoCedula" onchange="onProfTipoCedulaChange()">
+                        <option value="FISICA">Cédula Física (9 dígitos)</option>
+                        <option value="JURIDICA">Cédula Jurídica (10 dígitos)</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label for="profNumeroCedula" id="profCedulaLabel">Número de Cédula (9 dígitos) *</label>
+                      <input type="text" id="profNumeroCedula" inputmode="numeric" pattern="[0-9]*" maxlength="9" placeholder="Ej: 101110222 (sin guiones)" oninput="sanitizeProfCedula(this)">
+                      <span class="field-hint" id="profCedulaHint">Ingresa exactamente 9 números, sin espacios ni guiones.</span>
+                    </div>
+                    <div class="form-group">
+                      <label for="profEmailFactura">Correo para Factura Electrónica *</label>
+                      <input type="email" id="profEmailFactura" placeholder="facturacion@ejemplo.com">
+                    </div>
+                    <div class="form-group">
+                      <label for="profEmailFacturaConfirm">Confirmar Correo de Factura *</label>
+                      <input type="email" id="profEmailFacturaConfirm" placeholder="Repite el correo de facturación">
+                    </div>
+                  </div>
                 </div>
               </div>
 
@@ -1091,12 +1226,10 @@
     let currentLat = null, currentLng = null;
     let lastMapAddress = '';
 
-    // Mostrar enlace Checkout en el header solo si hay productos en el carrito o vino de checkout
     if (savedCart.length > 0 || fromParam === 'checkout') {
       document.getElementById('headerCheckoutLink').style.display = 'inline-block';
     }
 
-    // Botón de regreso inteligente
     const backBtn = document.getElementById('btnBackToCheckout');
     if (backBtn) {
       if (fromParam === 'checkout' || (isOnboarding && savedCart.length > 0)) {
@@ -1106,6 +1239,41 @@
         backBtn.href = 'meal-prep.html';
         backBtn.innerHTML = '&larr; Volver al Menú';
       }
+    }
+
+    // =========================================================================
+    // FACTURACIÓN ELECTRÓNICA (PERFIL)
+    // =========================================================================
+    function toggleProfFactura() {
+      const active = document.getElementById('profRequiereFactura').checked;
+      document.getElementById('profFacturaFields').classList.toggle('visible', active);
+    }
+
+    function onProfTipoCedulaChange() {
+      const tipo = document.getElementById('profTipoCedula').value;
+      const input = document.getElementById('profNumeroCedula');
+      const label = document.getElementById('profCedulaLabel');
+      const hint = document.getElementById('profCedulaHint');
+
+      if (tipo === 'JURIDICA') {
+        input.maxLength = 10;
+        input.placeholder = 'Ej: 3101123456 (sin guiones)';
+        label.textContent = 'Número de Cédula Jurídica (10 dígitos) *';
+        hint.textContent = 'Ingresa exactamente 10 números, sin espacios ni guiones.';
+      } else {
+        input.maxLength = 9;
+        input.placeholder = 'Ej: 101110222 (sin guiones)';
+        label.textContent = 'Número de Cédula Física (9 dígitos) *';
+        hint.textContent = 'Ingresa exactamente 9 números, sin espacios ni guiones.';
+        if (input.value.length > 9) {
+          input.value = input.value.slice(0, 9);
+        }
+      }
+    }
+
+    function sanitizeProfCedula(el) {
+      const maxLen = document.getElementById('profTipoCedula').value === 'JURIDICA' ? 10 : 9;
+      el.value = el.value.replace(/\D/g, '').slice(0, maxLen);
     }
 
     function switchTab(tabName) {
@@ -1162,7 +1330,7 @@
     }
 
     // =========================================================================
-    // LOGIN OTP DIRECTO EN PERFIL (SIN REDIRIGIR A CHECKOUT)
+    // LOGIN OTP DIRECTO EN PERFIL
     // =========================================================================
     async function requestProfileOTP() {
       const telefono = document.getElementById('profOtpPhone').value.trim();
@@ -1447,147 +1615,4 @@
     function fillProfile(p) {
       const fullName = [p.nombre, p.apellidos].filter(Boolean).join(' ');
       document.getElementById('sidebarUserName').textContent = fullName || 'Cliente IKIGAI';
-      document.getElementById('profNombre').value = p.nombre || '';
-      document.getElementById('profApellidos').value = p.apellidos || '';
-      document.getElementById('profTelefono').value = p.telefono || '';
-      document.getElementById('profEmail').value = p.email || '';
-      document.getElementById('profModalidadDefault').value = p.modalidadDefault || 'DELIVERY';
-
-      if (p.provincia) {
-        document.getElementById('profProvincia').value = p.provincia;
-        onProvinciaChange();
-        if (p.canton) {
-          document.getElementById('profCanton').value = p.canton;
-          onCantonChange();
-          if (p.distrito) document.getElementById('profDistrito').value = p.distrito;
-        }
-      }
-      document.getElementById('profEsCondominio').checked = !!p.esCondominio;
-      toggleCondominio();
-      document.getElementById('profCondominioCasa').value = p.condominioCasa || '';
-      document.getElementById('profSenas').value = p.senas || '';
-      if (p.mapsUrl) {
-        document.getElementById('profMapsUrl').value = p.mapsUrl;
-        const m = p.mapsUrl.match(/q=(-?\d+\.\d+),(-?\d+\.\d+)/);
-        if (m) setMapPos(parseFloat(m[1]), parseFloat(m[2]), 16, false);
-      } else {
-        updateLocationSummary();
-      }
-    }
-
-    function renderOrders(orders) {
-      const container = document.getElementById('ordersListContainer');
-      if (!orders || orders.length === 0) {
-        container.innerHTML = `<p style="color: var(--text-muted); font-size: 0.88rem; padding: 1.5rem 0; text-align: center;">Aún no tienes órdenes registradas.</p>`;
-        return;
-      }
-
-      container.innerHTML = orders.map((o, idx) => {
-        const st = formatOrderStatus(o.estadoPago);
-        return `
-          <div class="order-row-card" onclick="openOrderModal(${idx})">
-            <div class="order-id-cell">
-              <strong>${o.id}</strong>
-              <span>Ver detalle &rarr;</span>
-            </div>
-            <div class="order-date-cell">${formatFechaCR(o.fecha)}</div>
-            <div class="order-total-cell">${Number(o.total || 0).toLocaleString('es-CR')}</div>
-            <div class="order-status-cell">
-              <span class="status-badge ${st.cls}">${st.label}</span>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function openOrderModal(idx) {
-      const o = ordersCache[idx];
-      if (!o) return;
-      const st = formatOrderStatus(o.estadoPago);
-
-      document.getElementById('modalOrderId').textContent = o.id;
-      document.getElementById('modalOrderDate').textContent = formatFechaCR(o.fecha);
-      document.getElementById('modalOrderStatus').innerHTML = `<span class="status-badge ${st.cls}">${st.label}</span>`;
-      document.getElementById('modalOrderModality').textContent =
-        o.modalidad === 'RETIRO_LABORATORIO' ? 'Retiro en Ikigai' : 'Envío a Domicilio';
-      document.getElementById('modalOrderDeliveryDay').textContent = o.diaEntrega || 'Por confirmar';
-      document.getElementById('modalOrderTotal').textContent = `${Number(o.total || 0).toLocaleString('es-CR')} colones`;
-
-      const rawItems = String(o.detalle || '').split('|').map(s => s.trim()).filter(Boolean);
-      document.getElementById('modalOrderItems').innerHTML = rawItems.length
-        ? rawItems.map(line => `<div class="modal-dish-row">${line}</div>`).join('')
-        : `<div class="modal-dish-row">Sin detalle disponible</div>`;
-
-      const waMsg = encodeURIComponent(`Hola, tengo una consulta sobre mi orden ${o.id}.`);
-      document.getElementById('modalWaHelp').href = `https://wa.me/50660845444?text=${waMsg}`;
-
-      document.getElementById('orderModal').classList.add('open');
-    }
-
-    function closeOrderModal() {
-      document.getElementById('orderModal').classList.remove('open');
-    }
-
-    async function saveProfile() {
-      const profile = {
-        nombre: document.getElementById('profNombre').value.trim(),
-        apellidos: document.getElementById('profApellidos').value.trim(),
-        telefono: document.getElementById('profTelefono').value.trim(),
-        email: document.getElementById('profEmail').value.trim(),
-        modalidadDefault: document.getElementById('profModalidadDefault').value,
-        provincia: document.getElementById('profProvincia').value,
-        canton: document.getElementById('profCanton').value,
-        distrito: document.getElementById('profDistrito').value,
-        esCondominio: document.getElementById('profEsCondominio').checked,
-        condominioCasa: document.getElementById('profCondominioCasa').value.trim(),
-        senas: document.getElementById('profSenas').value.trim(),
-        mapsUrl: document.getElementById('profMapsUrl').value.trim()
-      };
-
-      if (!profile.nombre || !profile.apellidos || !profile.telefono || !profile.email) {
-        showMsg('error', 'Por favor completa tu nombre, apellidos, teléfono y correo electrónico.');
-        return;
-      }
-
-      if (profile.modalidadDefault === 'DELIVERY' && (!profile.provincia || !profile.canton || !profile.senas)) {
-        showMsg('error', 'Por favor completa provincia, cantón y señas exactas para envío a domicilio.');
-        return;
-      }
-
-      if (profile.esCondominio && !profile.condominioCasa) {
-        showMsg('error', 'Indica el nombre del condominio y número de casa o apartamento.');
-        return;
-      }
-
-      showLoading("Guardando tus datos...");
-      try {
-        const res = await fetch(API_URL, {
-          method: 'POST',
-          body: JSON.stringify({ action: 'updateProfile', token, profile })
-        });
-        const data = await res.json();
-        hideLoading();
-        if (data.status === 'success') {
-          document.getElementById('sidebarUserName').textContent = `${profile.nombre} ${profile.apellidos}`.trim();
-          showMsg('success', '¡Tus cambios fueron guardados correctamente!');
-          if (isOnboarding || (fromParam === 'checkout' && savedCart.length > 0)) {
-            setTimeout(() => { window.location.href = 'checkout.html'; }, 900);
-          }
-        } else {
-          showMsg('error', data.message || 'No se pudieron guardar los datos.');
-        }
-      } catch (e) {
-        hideLoading();
-        showMsg('error', 'Error de conexión al guardar.');
-      }
-    }
-
-    function logoutProfile() {
-      localStorage.removeItem('ikigai_token');
-      window.location.href = 'meal-prep.html';
-    }
-
-    initProfile();
-  </script>
-</body>
-</html>
+      document.getElementById('profNombre
