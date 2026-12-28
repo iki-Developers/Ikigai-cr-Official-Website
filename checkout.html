@@ -304,6 +304,27 @@
       color: var(--accent-gold);
     }
 
+    /* LEYENDA SUTIL DE RETIRO EN IKIGAI (SIN BOTONES) */
+    .delivery-legend {
+      margin-top: 0.2rem;
+      font-size: 0.82rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+    .delivery-legend strong {
+      color: #cfd5dc;
+      font-weight: 500;
+    }
+    .delivery-legend a {
+      color: var(--accent-gold);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 0.2s;
+    }
+    .delivery-legend a:hover {
+      color: var(--text-primary);
+    }
+
     /* MAPA CON POP-UP INTELIGENTE */
     .map-wrapper {
       position: relative;
@@ -716,7 +737,7 @@
               <div class="form-grid">
                 <div class="form-group">
                   <label for="otpCode">Código de Verificación (6 dígitos)</label>
-                  <input type="text" id="otpCode" placeholder="000000" maxlength="6" style="letter-spacing: 0.25em; font-weight: 700;">
+                  <input type="text" id="otpCode" placeholder="000000" maxlength="6" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]*" style="letter-spacing: 0.25em; font-weight: 700;">
                 </div>
                 <div class="form-group" style="display: flex; align-items: flex-end;">
                   <button type="button" class="btn-gold" style="width: 100%;" id="btnVerifyOtp" onclick="verifyOTP()">Verificar Código</button>
@@ -843,15 +864,13 @@
             </div>
           </div>
 
-          <div id="pickupInfoBlock" style="display: none; background: #0b0e11; border: 1px solid var(--border-subtle); padding: 1.2rem; border-radius: 4px;">
-            <strong style="color: var(--accent-gold); display: block; margin-bottom: 0.35rem;">Retiro en Ikigai</strong>
-            <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 0.85rem;">
-              El retiro se realiza a partir de las <strong style="color: var(--text-primary);">6:00 p.m.</strong> o coordinando previamente por WhatsApp.
+          <div id="pickupInfoBlock" style="display: none; background: #0b0e11; border: 1px solid var(--border-subtle); padding: 1.1rem 1.2rem; border-radius: 4px;">
+            <p class="delivery-legend">
+              <strong>Retiro en Ikigai:</strong> El retiro se realiza a partir de las 6:00 p.m. del día de entrega programado o coordinando previamente por WhatsApp. Ubicación disponible en
+              <a href="https://maps.app.goo.gl/84sepSL4VEz1Dsb2A" target="_blank" rel="noopener noreferrer">Google Maps</a>
+              y
+              <a href="https://ul.waze.com/ul?place=ChIJkdQGftXjoI8RbyqHK30zeag&ll=9.92943520%2C-84.06449560&navigate=yes&utm_campaign=live_map&utm_source=waze_website&utm_medium=lm_share_location" target="_blank" rel="noopener noreferrer">Waze</a>.
             </p>
-            <div style="display: flex; gap: 0.7rem; flex-wrap: wrap;">
-              <a href="https://maps.app.goo.gl/84sepSL4VEz1Dsb2A" target="_blank" class="btn-outline" style="font-size: 0.76rem; padding: 0.5rem 1rem;">📍 Abrir en Google Maps</a>
-              <a href="https://ul.waze.com/ul?place=ChIJkdQGftXjoI8RbyqHK30zeag&ll=9.92943520%2C-84.06449560&navigate=yes&utm_campaign=live_map&utm_source=waze_website&utm_medium=lm_share_location" target="_blank" class="btn-outline" style="font-size: 0.76rem; padding: 0.5rem 1rem;">🚗 Abrir en Waze</a>
-            </div>
           </div>
         </section>
       </div>
@@ -964,6 +983,7 @@
           <li><a href="index.html#experiencia">Restaurante a Puerta Cerrada</a></li>
           <li><a href="index.html#catering-section">Eventos &amp; Catering</a></li>
           <li><a href="meal-prep.html">Meal Prep de Autor</a></li>
+          <li><a href="academy.html">Ikigai Academy</a></li>
           <li><a href="perfil.html?from=checkout">Mi Perfil &amp; Órdenes</a></li>
         </ul>
       </div>
