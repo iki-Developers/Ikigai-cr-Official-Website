@@ -904,7 +904,7 @@
   <nav class="sticky-nav-wrapper" aria-label="Categorías del menú">
     <div class="categories-two-rows">
       <div class="cat-row-all">
-        <button class="filter-btn btn-all-main active" id="btnAllCategories" onclick="filterCategory('ALL')">Todos</button>
+        <button class="filter-btn btn-all-main active" id="btnAllCategories" data-category="ALL" onclick="filterCategory('ALL')">Todos</button>
       </div>
       <div class="category-filters" id="categoryFilters"></div>
     </div>
@@ -1034,6 +1034,26 @@
       if (profileBtn) profileBtn.classList.add('has-session');
     }
 
+    // Normaliza la categoría de cada platillo para que el top y el listado siempre coincidan
+    function normalizeCategory(rawCat) {
+      const cleaned = String(rawCat || '').trim();
+      return cleaned !== '' ? cleaned : 'Especialidades';
+    }
+
+    // Obtiene exactamente las categorías activas en el orden en que aparecen en Google Sheets
+    function getUniqueCategories() {
+      const seen = new Set();
+      const ordered = [];
+      catalog.forEach(item => {
+        const cat = normalizeCategory(item.categoria);
+        if (!seen.has(cat)) {
+          seen.add(cat);
+          ordered.push(cat);
+        }
+      });
+      return ordered;
+    }
+
     // =========================================================================
     // MENSAJERO EN VIVO DE ENTREGA (HORA COSTA RICA)
     // =========================================================================
@@ -1080,7 +1100,10 @@
         const result = await response.json();
         
         if (result.status === 'success' && result.data && result.data.length > 0) {
-          catalog = result.data;
+          catalog = result.data.map(item => ({
+            ...item,
+            categoria: normalizeCategory(item.categoria)
+          }));
         } else {
           showEmptyState("No hay platillos marcados como ACTIVO en este momento.");
           return;
@@ -1106,20 +1129,25 @@
 
     function buildFilters() {
       const filterContainer = document.getElementById('categoryFilters');
-      const categories = [...new Set(catalog.map(item => item.categoria).filter(Boolean))];
-      
-      filterContainer.innerHTML = categories.map(cat => `
-        <button class="filter-btn" onclick="filterCategory('${cat.replace(/'/g, "\\'")}')">
-          ${cat}
-        </button>
-      `).join('');
+      filterContainer.innerHTML = '';
+
+      const categories = getUniqueCategories();
+      categories.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'filter-btn';
+        btn.dataset.category = cat;
+        btn.textContent = cat;
+        btn.addEventListener('click', () => filterCategory(cat));
+        filterContainer.appendChild(btn);
+      });
     }
 
     function filterCategory(selectedCategory) {
       currentFilter = selectedCategory;
       document.querySelectorAll('.filter-btn').forEach(btn => {
-        const label = btn.textContent.trim();
-        btn.classList.toggle('active', label === (selectedCategory === 'ALL' ? 'Todos' : selectedCategory));
+        const btnCat = btn.dataset.category || (btn.id === 'btnAllCategories' ? 'ALL' : btn.textContent.trim());
+        btn.classList.toggle('active', btnCat === selectedCategory);
       });
       renderMenu(selectedCategory);
       
@@ -1193,10 +1221,10 @@
       const container = document.getElementById('menuContainer');
 
       if (filter === 'ALL') {
-        const categories = [...new Set(catalog.map(item => item.categoria || 'Especialidades'))];
+        const categories = getUniqueCategories();
         
         container.innerHTML = categories.map(cat => {
-          const dishesInCat = catalog.filter(p => (p.categoria || 'Especialidades') === cat);
+          const dishesInCat = catalog.filter(p => p.categoria === cat);
           return `
             <section class="category-section">
               <div class="category-section-header">
