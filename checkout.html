@@ -1028,7 +1028,7 @@
 
             <div class="modality-tabs">
               <button type="button" class="modality-tab active" id="tabDelivery" onclick="setModality('DELIVERY')">Envío a Domicilio</button>
-              <button type="button" class="modality-tab" id="tabPickup" onclick="setModality('RETIRO_LABORATORIO')">Retiro en Ikigai (₡0)</button>
+              <button type="button" class="modality-tab" id="tabPickup" onclick="setModality('RETIRO_LABORATORIO')">Retiro en Ikigai (Sin costo)</button>
             </div>
 
             <div id="deliveryFieldsBlock">
@@ -1367,7 +1367,7 @@
 
       if (modality === 'RETIRO_LABORATORIO') {
         document.getElementById('compactDeliveryText').textContent =
-          'Retiro en Ikigai (₡0) · A partir de las 6:00 p.m. del día de entrega programado.';
+          'Retiro en Ikigai (Sin costo) · A partir de las 6:00 p.m. del día de entrega programado.';
       } else {
         const prov = document.getElementById('chkProvincia').value;
         const cant = document.getElementById('chkCanton').value;
@@ -2058,8 +2058,8 @@
         modality === 'RETIRO_LABORATORIO' ? 'Retiro en Ikigai' : 'Envío';
       document.getElementById('summaryShipping').textContent =
         modality === 'RETIRO_LABORATORIO'
-          ? '₡0'
-          : (shippingBlockedReason ? 'No disponible' : (env > 0 ? `₡${env.toLocaleString('es-CR')}` : 'Selecciona zona'));
+          ? '0'
+          : (shippingBlockedReason ? 'No disponible' : (env > 0 ? env.toLocaleString('es-CR') : 'Selecciona zona'));
       document.getElementById('summaryDiscountRow').style.display = discount > 0 ? 'flex' : 'none';
       document.getElementById('summaryDiscount').textContent = `-${discount.toLocaleString('es-CR')}`;
       document.getElementById('summaryTotal').textContent = grand.toLocaleString('es-CR');
