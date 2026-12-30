@@ -396,14 +396,6 @@
     }
     .delivery-legend a:hover { color: var(--text-primary); }
 
-    .shipping-weight-pill {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-top: 0.35rem;
-      margin-bottom: 0.9rem;
-    }
-    .shipping-weight-pill strong { color: var(--accent-gold); font-weight: 600; }
-
     .map-wrapper {
       position: relative;
       border-radius: 6px;
@@ -965,7 +957,6 @@
       <aside class="card" style="position: sticky; top: 96px;">
         <h2 class="card-title">Resumen de Orden</h2>
         <div id="summaryItemsContainer"></div>
-        <div class="shipping-weight-pill" id="summaryWeightInfo">Peso neto estimado: 0.00 kg</div>
 
         <div class="promo-box">
           <label for="promoCodeInput">¿Tienes un código?</label>
@@ -1129,7 +1120,7 @@
       el.textContent = text;
     }
 
-    // Cálculo de peso neto desde CAT_PRESENTACION (ml = g, "4 porciones" = 1 kg)
+    // Cálculo interno de peso neto desde CAT_PRESENTACION (ml = g, "4 porciones" = 1 kg)
     function parsePresentationWeightGrams(rawPres) {
       const normalized = String(rawPres || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
       if (!normalized) return 0;
@@ -1646,9 +1637,6 @@
           </div>
         `).join('');
       }
-
-      const weightKg = getCartWeightKg();
-      document.getElementById('summaryWeightInfo').innerHTML = `Peso neto estimado: <strong>${weightKg.toFixed(2)} kg</strong>`;
 
       computeShippingQuote();
 
