@@ -321,6 +321,7 @@
       gap: 0.45rem;
     }
     .btn-outline:hover { border-color: var(--accent-gold); color: var(--accent-gold); }
+    .btn-outline:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .btn-edit-profile {
       background: var(--accent-edit-bg);
@@ -551,7 +552,14 @@
       margin-bottom: 0.2rem;
     }
     .map-choice-actions { display: flex; flex-direction: column; gap: 0.55rem; }
-    .map-search-bar { display: flex; gap: 0.5rem; margin-bottom: 0.55rem; }
+    .map-search-bar {
+      display: none;
+      gap: 0.5rem;
+      margin-bottom: 0.55rem;
+    }
+    .map-search-bar.enabled {
+      display: flex;
+    }
     .saved-location-summary {
       background: #0b0e11;
       border: 1px solid var(--border-subtle);
@@ -1062,19 +1070,19 @@
 
               <div class="form-group">
                 <label>Ubicación Exacta en el Mapa (Opcional)</label>
-                <div class="map-search-bar">
-                  <input type="text" id="mapSearchInput" placeholder="Buscar condominio, barrio o calle...">
-                  <button type="button" class="btn-outline" onclick="searchLocationOnMap()">Buscar</button>
+                <div class="map-search-bar" id="chkMapSearchBar">
+                  <input type="text" id="mapSearchInput" placeholder="Buscar condominio, barrio o calle..." disabled onkeydown="if(event.key==='Enter'){event.preventDefault();searchLocationOnMap();}">
+                  <button type="button" class="btn-outline" id="btnMapSearchSubmit" onclick="searchLocationOnMap()" disabled>Buscar</button>
                 </div>
 
                 <div class="map-wrapper">
                   <div class="map-choice-overlay" id="mapChoiceOverlay">
                     <div class="map-choice-box">
                       <h4 id="overlayTitle">¿Cómo prefieres indicar tu ubicación?</h4>
-                      <p id="overlayDesc">Este paso es opcional. Puedes usar tu GPS, buscar manualmente o continuar sin marcar el mapa.</p>
+                      <p id="overlayDesc">Este paso es opcional. Puedes usar tu ubicación actual, buscar manualmente o continuar sin marcar el mapa.</p>
                       <div class="overlay-address-preview" id="overlayAddressPreview"></div>
                       <div class="map-choice-actions">
-                        <button type="button" class="btn-gold" id="btnKeepLocation" style="display: none;" onclick="dismissMapOverlay(false)">✓ Conservar ubicación actual</button>
+                        <button type="button" class="btn-gold" id="btnKeepLocation" style="display: none;" onclick="dismissMapOverlay(false)">✓ Conservar Ubicación Guardada</button>
                         <button type="button" class="btn-gold" id="btnUseGps" onclick="useGpsOnCheckout()">📍 Usar mi ubicación GPS</button>
                         <button type="button" class="btn-outline" id="btnManualSearch" onclick="dismissMapOverlay(true)">Buscar manualmente en el mapa</button>
                       </div>
@@ -1333,6 +1341,16 @@
       el.textContent = text;
     }
 
+    function setCheckoutMapSearchEnabled(enabled) {
+      const bar = document.getElementById('chkMapSearchBar');
+      const input = document.getElementById('mapSearchInput');
+      const btn = document.getElementById('btnMapSearchSubmit');
+      if (!bar || !input || !btn) return;
+      bar.classList.toggle('enabled', !!enabled);
+      input.disabled = !enabled;
+      btn.disabled = !enabled;
+    }
+
     function refreshCompactSummary() {
       const nombre = document.getElementById('chkNombre').value.trim();
       const apellidos = document.getElementById('chkApellidos').value.trim();
@@ -1413,6 +1431,7 @@
             openMapChoiceOverlay();
           } else {
             document.getElementById('mapChoiceOverlay').classList.add('hidden');
+            setCheckoutMapSearchEnabled(false);
           }
         }, 120);
       }
@@ -1444,7 +1463,6 @@
         if (guestBanner) guestBanner.style.display = 'none';
         refreshCompactSummary();
         if (prefilledCard) prefilledCard.style.display = 'block';
-        // Si ya está todo completo desde el perfil, dejar contraído para evitar scroll; si falta algo, abrirlo
         const shouldCollapse = isAuthenticatedFormComplete();
         toggleExpandedForm(!shouldCollapse);
       }
@@ -1667,6 +1685,8 @@
     }
 
     function openMapChoiceOverlay() {
+      setCheckoutMapSearchEnabled(false);
+
       const overlay = document.getElementById('mapChoiceOverlay');
       const titleEl = document.getElementById('overlayTitle');
       const descEl = document.getElementById('overlayDesc');
@@ -1680,11 +1700,12 @@
         previewEl.style.display = 'block';
         previewEl.innerHTML = `<strong>Punto actual en el mapa</strong>${lastMapAddress || 'Consultando dirección del mapa...'}<br><span style="color:var(--text-muted); font-size:0.75rem;">Coords: ${currentLat.toFixed(5)}, ${currentLng.toFixed(5)}</span>`;
         keepBtn.style.display = 'inline-flex';
+        keepBtn.textContent = '✓ Conservar Ubicación Guardada';
         gpsBtn.className = 'btn-outline';
-        gpsBtn.textContent = '📍 Actualizar con mi GPS';
+        gpsBtn.textContent = '📍 Actualizar con mi Ubicación Actual';
       } else {
         titleEl.textContent = '¿Cómo prefieres indicar tu ubicación?';
-        descEl.textContent = 'Este paso es opcional. Puedes usar tu GPS, buscar manualmente o continuar sin marcar el mapa.';
+        descEl.textContent = 'Este paso es opcional. Puedes usar tu ubicación actual, buscar manualmente o continuar sin marcar el mapa.';
         previewEl.style.display = 'none';
         keepBtn.style.display = 'none';
         gpsBtn.className = 'btn-gold';
@@ -1705,12 +1726,17 @@
       reverseGeocode(lat, lng);
     }
 
-    function dismissMapOverlay(focusSearch = false) {
+    function dismissMapOverlay(enableManualSearch = false) {
       document.getElementById('mapChoiceOverlay').classList.add('hidden');
-      if (focusSearch) setTimeout(() => document.getElementById('mapSearchInput').focus(), 100);
+      setCheckoutMapSearchEnabled(enableManualSearch);
+      if (map) setTimeout(() => map.invalidateSize(), 60);
+      if (enableManualSearch) {
+        setTimeout(() => document.getElementById('mapSearchInput').focus(), 100);
+      }
     }
 
     function useGpsOnCheckout() {
+      setCheckoutMapSearchEnabled(false);
       if (!navigator.geolocation) {
         alert("Tu navegador no soporta geolocalización. Usa la búsqueda manual.");
         dismissMapOverlay(true);
@@ -1719,7 +1745,7 @@
       navigator.geolocation.getCurrentPosition(
         (pos) => setMapPosition(pos.coords.latitude, pos.coords.longitude, 17, true),
         () => {
-          alert("No pudimos obtener tu ubicación GPS. Puedes buscar manualmente en el mapa.");
+          alert("No pudimos obtener tu ubicación actual. Puedes buscar manualmente en el mapa.");
           dismissMapOverlay(true);
         },
         { enableHighAccuracy: true, timeout: 10000 }
@@ -1727,7 +1753,9 @@
     }
 
     async function searchLocationOnMap() {
-      const q = document.getElementById('mapSearchInput').value.trim();
+      const inputEl = document.getElementById('mapSearchInput');
+      if (inputEl.disabled) return;
+      const q = inputEl.value.trim();
       if (!q) return;
       document.getElementById('mapChoiceOverlay').classList.add('hidden');
 
@@ -1910,6 +1938,7 @@
 
     function applyProfileToCheckout(p) {
       initMap();
+      setCheckoutMapSearchEnabled(false);
       document.getElementById('headerProfileLink').style.display = 'inline-block';
       document.getElementById('otpAuthBox').style.display = 'none';
       document.getElementById('step1Title').textContent = '1. Tu sesión activa';
