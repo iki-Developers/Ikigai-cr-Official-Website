@@ -934,7 +934,6 @@
   <!-- FOOTER GLOBAL -->
   <footer class="site-footer">
     <div class="footer-inner">
-      <!-- COLUMNA 1: MARCA -->
       <div>
         <img src="assets/images/Logo.White.png" alt="Ikigai Laboratorio Gastronómico" class="footer-brand-logo" onerror="this.onerror=null; this.src='Logo.White.png';">
         <p class="footer-tagline">
@@ -942,7 +941,6 @@
         </p>
       </div>
 
-      <!-- COLUMNA 2: SERVICIOS -->
       <div>
         <h3 class="footer-heading">Servicios</h3>
         <ul class="footer-links">
@@ -954,7 +952,6 @@
         </ul>
       </div>
 
-      <!-- COLUMNA 3: CONTACTO & REDES -->
       <div>
         <h3 class="footer-heading">Contacto</h3>
         <ul class="footer-links">
@@ -967,7 +964,6 @@
           </li>
         </ul>
 
-        <!-- REDES SOCIALES -->
         <div class="footer-socials">
           <a href="https://www.instagram.com/ikilabgastro/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
             <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.9.3 2.4.5.6.2 1.1.5 1.6 1 .5.5.8 1 1 1.6.2.5.4 1.2.5 2.4.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.9-.5 2.4-.2.6-.5 1.1-1 1.6-.5.5-1 .8-1.6 1-.5.2-1.2.4-2.4.5-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.9-.3-2.4-.5-.6-.2-1.1-.5-1.6-1-.5-.5-.8-1-1-1.6-.2-.5-.4-1.2-.5-2.4-.1-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c.1-1.2.3-1.9.5-2.4.2-.6.5-1.1 1-1.6.5-.5 1-.8 1.6-1 .5-.2 1.2-.4 2.4-.5 1.3-.1 1.7-.1 4.9-.1m0-2.2C8.7 0 8.3 0 7 .1 5.7.2 4.8.4 4 .7c-.8.3-1.5.7-2.2 1.4C1.1 2.8.7 3.5.4 4.3.1 5.1-.1 6-.1 7.3-.2 8.6-.2 9-.2 12s0 3.4.1 4.7c.1 1.3.3 2.2.6 3 .3.8.7 1.5 1.4 2.2.7.7 1.4 1.1 2.2 1.4.8.3 1.7.5 3 .6 1.3.1 1.7.1 4.9.1s3.6 0 4.9-.1c1.3-.1 2.2-.3 3-.6.8-.3 1.5-.7 2.2-1.4.7-.7 1.1-1.4 1.4-2.2.3-.8.5-1.7.6-3 .1-1.3.1-1.7.1-4.9s0-3.6-.1-4.9c-.1-1.3-.3-2.2-.6-3-.3-.8-.7-1.5-1.4-2.2-.7-.7-1.4-1.1-2.2-1.4-.8-.3-1.7-.5-3-.6C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg>
@@ -1003,7 +999,6 @@
       <button class="btn-checkout" onclick="proceedToCheckout()">Completar Orden &rarr;</button>
       <button class="btn-continue-shopping" onclick="closeCart()">&larr; Seguir Comprando</button>
       
-      <!-- ENLACE SUTIL DE VACIAR CARRITO (PIE DEL CARRITO) -->
       <div class="drawer-clear-wrapper" id="drawerClearCartBar">
         <button type="button" class="link-clear-cart" onclick="clearCart()">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1028,19 +1023,16 @@
     let currentFilter = 'ALL';
     let cart = JSON.parse(localStorage.getItem('ikigai_cart') || '[]');
 
-    // Marcar visualmente si el usuario ya tiene sesión iniciada
     if (localStorage.getItem('ikigai_token')) {
       const profileBtn = document.getElementById('headerProfileBtn');
       if (profileBtn) profileBtn.classList.add('has-session');
     }
 
-    // Normaliza la categoría de cada platillo para que el top y el listado siempre coincidan
     function normalizeCategory(rawCat) {
       const cleaned = String(rawCat || '').trim();
       return cleaned !== '' ? cleaned : 'Especialidades';
     }
 
-    // Obtiene exactamente las categorías activas en el orden en que aparecen en Google Sheets
     function getUniqueCategories() {
       const seen = new Set();
       const ordered = [];
@@ -1054,22 +1046,45 @@
       return ordered;
     }
 
-    // =========================================================================
-    // MENSAJERO EN VIVO DE ENTREGA (HORA COSTA RICA)
-    // =========================================================================
+    function estimateWeightGramsFromPresentation(rawPres) {
+      const normalized = String(rawPres || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .trim();
+      if (!normalized) return 0;
+      if (/4\s*porciones/.test(normalized)) return 1000;
+
+      let grams = 0;
+      let matched = false;
+      const rx = /(\d+(?:[.,]\d+)?)\s*(kg|k|grs|gms|g|ml)\b/gi;
+      let m;
+      while ((m = rx.exec(normalized)) !== null) {
+        matched = true;
+        const val = parseFloat(m[1].replace(',', '.'));
+        if (isNaN(val)) continue;
+        const unit = m[2].toLowerCase();
+        grams += (unit === 'kg' || unit === 'k') ? val * 1000 : val;
+      }
+      if (matched) return grams;
+
+      const num = normalized.match(/(\d+(?:[.,]\d+)?)/);
+      return num ? (parseFloat(num[1].replace(',', '.')) || 0) : 0;
+    }
+
     function updateLiveDeliveryMessenger() {
       const now = new Date();
       const crString = now.toLocaleString("en-US", { timeZone: "America/Costa_Rica" });
       const crDate = new Date(crString);
 
-      const day = crDate.getDay(); // 0=Dom, 1=Lun, 2=Mar, 3=Mié, 4=Jue, 5=Vie, 6=Sáb
+      const day = crDate.getDay();
       const hour = crDate.getHours();
 
       let targetDayOfWeek;
       if ((day === 1 && hour >= 18) || day === 2 || day === 3 || day === 4 || (day === 5 && hour < 18)) {
-        targetDayOfWeek = 0; // Domingo
+        targetDayOfWeek = 0;
       } else {
-        targetDayOfWeek = 3; // Miércoles
+        targetDayOfWeek = 3;
       }
 
       let daysToAdd = (targetDayOfWeek - day + 7) % 7;
@@ -1102,7 +1117,10 @@
         if (result.status === 'success' && result.data && result.data.length > 0) {
           catalog = result.data.map(item => ({
             ...item,
-            categoria: normalizeCategory(item.categoria)
+            categoria: normalizeCategory(item.categoria),
+            pesoGramos: (typeof item.pesoGramos === 'number' && item.pesoGramos > 0)
+              ? item.pesoGramos
+              : estimateWeightGramsFromPresentation(item.presentacion)
           }));
         } else {
           showEmptyState("No hay platillos marcados como ACTIVO en este momento.");
@@ -1270,14 +1288,22 @@
       const product = catalog.find(p => String(p.id) === String(dishId));
       if (!product) return;
 
+      const pesoGramos = (typeof product.pesoGramos === 'number' && product.pesoGramos > 0)
+        ? product.pesoGramos
+        : estimateWeightGramsFromPresentation(product.presentacion);
+
       const existing = cart.find(item => String(item.id) === String(dishId));
       if (existing) {
         existing.qty += 1;
+        existing.presentacion = product.presentacion || existing.presentacion || '';
+        existing.pesoGramos = pesoGramos || existing.pesoGramos || 0;
       } else {
         cart.push({
           id: product.id,
           nombre: product.nombre,
           precio: Number(product.precio),
+          presentacion: product.presentacion || '',
+          pesoGramos: pesoGramos,
           qty: 1
         });
       }
