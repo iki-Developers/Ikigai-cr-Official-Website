@@ -185,6 +185,10 @@
       outline: none;
       border-color: var(--accent-gold);
     }
+    input:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
     textarea { resize: vertical; min-height: 76px; }
 
     label.switch-row {
@@ -1072,7 +1076,7 @@
                 <label>Ubicación Exacta en el Mapa (Opcional)</label>
                 <div class="map-search-bar" id="chkMapSearchBar">
                   <input type="text" id="mapSearchInput" placeholder="Buscar condominio, barrio o calle..." disabled onkeydown="if(event.key==='Enter'){event.preventDefault();searchLocationOnMap();}">
-                  <button type="button" class="btn-outline" id="btnMapSearchSubmit" onclick="searchLocationOnMap()" disabled>Buscar</button>
+                  <button type="button" class="btn-outline" id="btnMapSearch" onclick="searchLocationOnMap()" disabled>Buscar</button>
                 </div>
 
                 <div class="map-wrapper">
@@ -1083,7 +1087,7 @@
                       <div class="overlay-address-preview" id="overlayAddressPreview"></div>
                       <div class="map-choice-actions">
                         <button type="button" class="btn-gold" id="btnKeepLocation" style="display: none;" onclick="dismissMapOverlay(false)">✓ Conservar Ubicación Guardada</button>
-                        <button type="button" class="btn-gold" id="btnUseGps" onclick="useGpsOnCheckout()">📍 Usar mi ubicación GPS</button>
+                        <button type="button" class="btn-gold" id="btnUseGps" onclick="useGpsOnCheckout()">📍 Usar mi Ubicación Actual</button>
                         <button type="button" class="btn-outline" id="btnManualSearch" onclick="dismissMapOverlay(true)">Buscar manualmente en el mapa</button>
                       </div>
                     </div>
@@ -1341,14 +1345,14 @@
       el.textContent = text;
     }
 
-    function setCheckoutMapSearchEnabled(enabled) {
+    function setManualMapSearchEnabled(enabled) {
       const bar = document.getElementById('chkMapSearchBar');
       const input = document.getElementById('mapSearchInput');
-      const btn = document.getElementById('btnMapSearchSubmit');
-      if (!bar || !input || !btn) return;
-      bar.classList.toggle('enabled', !!enabled);
-      input.disabled = !enabled;
-      btn.disabled = !enabled;
+      const btn = document.getElementById('btnMapSearch');
+      if (bar) bar.classList.toggle('enabled', !!enabled);
+      if (input) input.disabled = !enabled;
+      if (btn) btn.disabled = !enabled;
+      if (map) setTimeout(() => map.invalidateSize(), 60);
     }
 
     function refreshCompactSummary() {
@@ -1431,7 +1435,7 @@
             openMapChoiceOverlay();
           } else {
             document.getElementById('mapChoiceOverlay').classList.add('hidden');
-            setCheckoutMapSearchEnabled(false);
+            setManualMapSearchEnabled(false);
           }
         }, 120);
       }
@@ -1482,7 +1486,6 @@
       document.getElementById('otpPhone').focus();
     }
 
-    // Cálculo interno de peso neto desde CAT_PRESENTACION (ml = g, "4 porciones" = 1 kg)
     function parsePresentationWeightGrams(rawPres) {
       const normalized = String(rawPres || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
       if (!normalized) return 0;
@@ -1685,7 +1688,7 @@
     }
 
     function openMapChoiceOverlay() {
-      setCheckoutMapSearchEnabled(false);
+      setManualMapSearchEnabled(false);
 
       const overlay = document.getElementById('mapChoiceOverlay');
       const titleEl = document.getElementById('overlayTitle');
@@ -1709,7 +1712,7 @@
         previewEl.style.display = 'none';
         keepBtn.style.display = 'none';
         gpsBtn.className = 'btn-gold';
-        gpsBtn.textContent = '📍 Usar mi ubicación GPS';
+        gpsBtn.textContent = '📍 Usar mi Ubicación Actual';
       }
       overlay.classList.remove('hidden');
     }
@@ -1728,15 +1731,14 @@
 
     function dismissMapOverlay(enableManualSearch = false) {
       document.getElementById('mapChoiceOverlay').classList.add('hidden');
-      setCheckoutMapSearchEnabled(enableManualSearch);
-      if (map) setTimeout(() => map.invalidateSize(), 60);
+      setManualMapSearchEnabled(enableManualSearch);
       if (enableManualSearch) {
         setTimeout(() => document.getElementById('mapSearchInput').focus(), 100);
       }
     }
 
     function useGpsOnCheckout() {
-      setCheckoutMapSearchEnabled(false);
+      setManualMapSearchEnabled(false);
       if (!navigator.geolocation) {
         alert("Tu navegador no soporta geolocalización. Usa la búsqueda manual.");
         dismissMapOverlay(true);
@@ -1753,9 +1755,7 @@
     }
 
     async function searchLocationOnMap() {
-      const inputEl = document.getElementById('mapSearchInput');
-      if (inputEl.disabled) return;
-      const q = inputEl.value.trim();
+      const q = document.getElementById('mapSearchInput').value.trim();
       if (!q) return;
       document.getElementById('mapChoiceOverlay').classList.add('hidden');
 
@@ -1938,7 +1938,6 @@
 
     function applyProfileToCheckout(p) {
       initMap();
-      setCheckoutMapSearchEnabled(false);
       document.getElementById('headerProfileLink').style.display = 'inline-block';
       document.getElementById('otpAuthBox').style.display = 'none';
       document.getElementById('step1Title').textContent = '1. Tu sesión activa';
@@ -1973,7 +1972,10 @@
       if (p.mapsUrl) {
         document.getElementById('chkMapsUrl').value = p.mapsUrl;
         const m = p.mapsUrl.match(/q=(-?\d+\.\d+),(-?\d+\.\d+)/);
-        if (m) setMapPosition(parseFloat(m[1]), parseFloat(m[2]), 16, true);
+        if (m) {
+          setManualMapSearchEnabled(false);
+          setMapPosition(parseFloat(m[1]), parseFloat(m[2]), 16, true);
+        }
       } else {
         updateLocationSummary();
       }
