@@ -140,21 +140,20 @@
       margin-bottom: 1.3rem;
     }
 
-    .guest-divider {
+    .guest-choice-box {
       display: flex;
+      flex-direction: column;
       align-items: center;
       text-align: center;
-      margin: 1.1rem 0 0.2rem;
+      margin-top: 1.35rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--border-subtle);
+      gap: 0.65rem;
+    }
+    .guest-choice-box span {
       color: var(--text-muted);
-      font-size: 0.78rem;
+      font-size: 0.8rem;
     }
-    .guest-divider::before,
-    .guest-divider::after {
-      content: '';
-      flex: 1;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-    .guest-divider span { padding: 0 0.85rem; }
 
     .form-grid {
       display: grid;
@@ -354,6 +353,21 @@
     }
     .logged-banner-text strong { color: var(--success); font-size: 0.88rem; display: block; }
     .logged-banner-text span { color: var(--text-muted); font-size: 0.8rem; }
+
+    .guest-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      background: rgba(197, 160, 89, 0.08);
+      border: 1px solid rgba(197, 160, 89, 0.35);
+      padding: 0.9rem 1.15rem;
+      border-radius: 5px;
+      margin-bottom: 1.2rem;
+    }
+    .guest-banner-text strong { color: var(--accent-gold); font-size: 0.86rem; display: block; }
+    .guest-banner-text span { color: var(--text-muted); font-size: 0.79rem; }
 
     .modality-tabs {
       display: grid;
@@ -561,6 +575,18 @@
       border-radius: 20px;
       margin-bottom: 1rem;
     }
+    .payment-requirement-callout {
+      background: rgba(197, 160, 89, 0.1);
+      border: 1px solid rgba(197, 160, 89, 0.5);
+      border-left: 3px solid var(--accent-gold);
+      border-radius: 4px;
+      padding: 0.9rem 1.15rem;
+      text-align: left;
+      margin: 1.15rem 0 0.4rem;
+      font-size: 0.88rem;
+      color: #f3dfb6;
+      line-height: 1.55;
+    }
     .payment-box {
       background: #090b0d;
       border: 1px solid rgba(197, 160, 89, 0.45);
@@ -725,11 +751,11 @@
 
     <div class="checkout-grid" id="checkoutMainView">
       <div>
-        <!-- 1. INICIO DE SESIÓN -->
+        <!-- 1. INICIO DE SESIÓN O INVITADO (GATE INICIAL) -->
         <section class="card">
           <h2 class="card-title">1. Inicia sesión o regístrate</h2>
           <p class="card-subtitle">
-            Ingresa tu número de WhatsApp para cargar tus datos guardados y agilizar tu pedido. Si es tu primera vez, te guiaremos para crear tu perfil.
+            Verifica tu número de WhatsApp para cargar tus datos guardados y agilizar este y futuros pedidos, o elige continuar como invitado.
           </p>
 
           <div class="logged-banner" id="loggedBanner" style="display: none;">
@@ -783,174 +809,186 @@
 
             <div class="status-msg" id="otpStatusMsg"></div>
 
-            <div class="guest-divider">
-              <span>o continúa completando tus datos como invitado</span>
+            <div class="guest-choice-box" id="guestChoiceBox">
+              <span>¿Prefieres no crear perfil por ahora?</span>
+              <button type="button" class="btn-outline" onclick="continueAsGuest()">Continuar como invitado &rarr;</button>
             </div>
           </div>
         </section>
 
-        <!-- 2. DATOS DE CONTACTO -->
-        <section class="card">
-          <h2 class="card-title">2. Tus datos de contacto</h2>
-          <p class="card-subtitle">Utilizaremos esta información para confirmar tu orden y coordinar la entrega.</p>
-
-          <div class="form-grid">
-            <div class="form-group">
-              <label for="chkNombre">Nombre *</label>
-              <input type="text" id="chkNombre" placeholder="Tu nombre">
+        <!-- SECCIONES 2, 3 Y 4 (OCULTAS HASTA INICIAR SESIÓN O ELEGIR INVITADO) -->
+        <div id="checkoutDetailsSections" style="display: none;">
+          <div class="guest-banner" id="guestBanner" style="display: none;">
+            <div class="guest-banner-text">
+              <strong>Continuando como invitado</strong>
+              <span>Completa tus datos para esta orden. Si deseas guardarlos para próximas compras, puedes iniciar sesión arriba.</span>
             </div>
-            <div class="form-group">
-              <label for="chkApellidos">Apellidos *</label>
-              <input type="text" id="chkApellidos" placeholder="Tus apellidos">
-            </div>
-            <div class="form-group">
-              <label for="chkTelefono">Teléfono WhatsApp *</label>
-              <input type="tel" id="chkTelefono" placeholder="88887777">
-            </div>
-            <div class="form-group">
-              <label for="chkEmail">Correo Electrónico *</label>
-              <input type="email" id="chkEmail" placeholder="correo@ejemplo.com">
-            </div>
-          </div>
-        </section>
-
-        <!-- 3. MODALIDAD Y DIRECCIÓN DE ENTREGA -->
-        <section class="card">
-          <h2 class="card-title">3. Modalidad y dirección de entrega</h2>
-          <p class="card-subtitle" id="deliveryWindowHint">Cargando próxima ventana de entrega...</p>
-
-          <div class="modality-tabs">
-            <button type="button" class="modality-tab active" id="tabDelivery" onclick="setModality('DELIVERY')">Envío a Domicilio</button>
-            <button type="button" class="modality-tab" id="tabPickup" onclick="setModality('RETIRO_LABORATORIO')">Retiro en Ikigai (₡0)</button>
+            <button type="button" class="btn-outline" onclick="switchBackToAuthChoice()">Iniciar sesión / Registrarme</button>
           </div>
 
-          <div id="deliveryFieldsBlock">
+          <!-- 2. DATOS DE CONTACTO -->
+          <section class="card">
+            <h2 class="card-title">2. Tus datos de contacto</h2>
+            <p class="card-subtitle">Utilizaremos esta información para confirmar tu orden y coordinar la entrega.</p>
+
             <div class="form-grid">
               <div class="form-group">
-                <label for="chkProvincia">Provincia *</label>
-                <select id="chkProvincia" onchange="onProvinciaChange()">
-                  <option value="">Selecciona provincia...</option>
-                </select>
+                <label for="chkNombre">Nombre *</label>
+                <input type="text" id="chkNombre" placeholder="Tu nombre">
               </div>
               <div class="form-group">
-                <label for="chkCanton">Cantón *</label>
-                <select id="chkCanton" onchange="onCantonChange()">
-                  <option value="">Selecciona cantón...</option>
-                </select>
+                <label for="chkApellidos">Apellidos *</label>
+                <input type="text" id="chkApellidos" placeholder="Tus apellidos">
               </div>
-              <div class="form-group full">
-                <label for="chkDistrito">Distrito *</label>
-                <select id="chkDistrito" onchange="onDistritoChange()">
-                  <option value="">Selecciona distrito...</option>
-                </select>
+              <div class="form-group">
+                <label for="chkTelefono">Teléfono WhatsApp *</label>
+                <input type="tel" id="chkTelefono" placeholder="88887777">
+              </div>
+              <div class="form-group">
+                <label for="chkEmail">Correo Electrónico *</label>
+                <input type="email" id="chkEmail" placeholder="correo@ejemplo.com">
               </div>
             </div>
+          </section>
 
-            <div class="status-msg" id="shippingCoverageMsg" style="margin-bottom: 0.9rem;"></div>
+          <!-- 3. MODALIDAD Y DIRECCIÓN DE ENTREGA -->
+          <section class="card">
+            <h2 class="card-title">3. Modalidad y dirección de entrega</h2>
+            <p class="card-subtitle" id="deliveryWindowHint">Cargando próxima ventana de entrega...</p>
 
-            <div class="form-group">
-              <label class="checkbox-row">
-                <input type="checkbox" id="chkEsCondominio" onchange="toggleCondominioField()">
-                <span>La entrega es en un condominio o residencial con seguridad</span>
-              </label>
+            <div class="modality-tabs">
+              <button type="button" class="modality-tab active" id="tabDelivery" onclick="setModality('DELIVERY')">Envío a Domicilio</button>
+              <button type="button" class="modality-tab" id="tabPickup" onclick="setModality('RETIRO_LABORATORIO')">Retiro en Ikigai (₡0)</button>
             </div>
 
-            <div class="form-group" id="condominioNameGroup" style="display: none;">
-              <label for="chkCondominioCasa">Nombre del Condominio y # de Casa / Apartamento *</label>
-              <input type="text" id="chkCondominioCasa" placeholder="Ej: Condominio Las Palmas, Casa 14B">
-            </div>
-
-            <div class="form-group">
-              <label for="chkSenas">Señas Exactas de Entrega *</label>
-              <textarea id="chkSenas" placeholder="Color de portón, puntos de referencia, instrucciones para el mensajero..."></textarea>
-            </div>
-
-            <div class="form-group">
-              <label>Ubicación Exacta en el Mapa (Opcional)</label>
-              <div class="map-search-bar">
-                <input type="text" id="mapSearchInput" placeholder="Buscar condominio, barrio o calle...">
-                <button type="button" class="btn-outline" onclick="searchLocationOnMap()">Buscar</button>
+            <div id="deliveryFieldsBlock">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="chkProvincia">Provincia *</label>
+                  <select id="chkProvincia" onchange="onProvinciaChange()">
+                    <option value="">Selecciona provincia...</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="chkCanton">Cantón *</label>
+                  <select id="chkCanton" onchange="onCantonChange()">
+                    <option value="">Selecciona cantón...</option>
+                  </select>
+                </div>
+                <div class="form-group full">
+                  <label for="chkDistrito">Distrito *</label>
+                  <select id="chkDistrito" onchange="onDistritoChange()">
+                    <option value="">Selecciona distrito...</option>
+                  </select>
+                </div>
               </div>
 
-              <div class="map-wrapper">
-                <div class="map-choice-overlay" id="mapChoiceOverlay">
-                  <div class="map-choice-box">
-                    <h4 id="overlayTitle">¿Cómo prefieres indicar tu ubicación?</h4>
-                    <p id="overlayDesc">Este paso es opcional. Puedes usar tu GPS, buscar manualmente o continuar sin marcar el mapa.</p>
-                    <div class="overlay-address-preview" id="overlayAddressPreview"></div>
-                    <div class="map-choice-actions">
-                      <button type="button" class="btn-gold" id="btnKeepLocation" style="display: none;" onclick="dismissMapOverlay(false)">✓ Conservar ubicación actual</button>
-                      <button type="button" class="btn-gold" id="btnUseGps" onclick="useGpsOnCheckout()">📍 Usar mi ubicación GPS</button>
-                      <button type="button" class="btn-outline" id="btnManualSearch" onclick="dismissMapOverlay(true)">Buscar manualmente en el mapa</button>
+              <div class="status-msg" id="shippingCoverageMsg" style="margin-bottom: 0.9rem;"></div>
+
+              <div class="form-group">
+                <label class="checkbox-row">
+                  <input type="checkbox" id="chkEsCondominio" onchange="toggleCondominioField()">
+                  <span>La entrega es en un condominio o residencial con seguridad</span>
+                </label>
+              </div>
+
+              <div class="form-group" id="condominioNameGroup" style="display: none;">
+                <label for="chkCondominioCasa">Nombre del Condominio y # de Casa / Apartamento *</label>
+                <input type="text" id="chkCondominioCasa" placeholder="Ej: Condominio Las Palmas, Casa 14B">
+              </div>
+
+              <div class="form-group">
+                <label for="chkSenas">Señas Exactas de Entrega *</label>
+                <textarea id="chkSenas" placeholder="Color de portón, puntos de referencia, instrucciones para el mensajero..."></textarea>
+              </div>
+
+              <div class="form-group">
+                <label>Ubicación Exacta en el Mapa (Opcional)</label>
+                <div class="map-search-bar">
+                  <input type="text" id="mapSearchInput" placeholder="Buscar condominio, barrio o calle...">
+                  <button type="button" class="btn-outline" onclick="searchLocationOnMap()">Buscar</button>
+                </div>
+
+                <div class="map-wrapper">
+                  <div class="map-choice-overlay" id="mapChoiceOverlay">
+                    <div class="map-choice-box">
+                      <h4 id="overlayTitle">¿Cómo prefieres indicar tu ubicación?</h4>
+                      <p id="overlayDesc">Este paso es opcional. Puedes usar tu GPS, buscar manualmente o continuar sin marcar el mapa.</p>
+                      <div class="overlay-address-preview" id="overlayAddressPreview"></div>
+                      <div class="map-choice-actions">
+                        <button type="button" class="btn-gold" id="btnKeepLocation" style="display: none;" onclick="dismissMapOverlay(false)">✓ Conservar ubicación actual</button>
+                        <button type="button" class="btn-gold" id="btnUseGps" onclick="useGpsOnCheckout()">📍 Usar mi ubicación GPS</button>
+                        <button type="button" class="btn-outline" id="btnManualSearch" onclick="dismissMapOverlay(true)">Buscar manualmente en el mapa</button>
+                      </div>
                     </div>
                   </div>
+                  <div id="checkoutMap"></div>
                 </div>
-                <div id="checkoutMap"></div>
-              </div>
 
-              <input type="hidden" id="chkMapsUrl">
-              <div class="saved-location-summary">
-                <div class="saved-location-text" id="mapCoordLabel">Sin punto fijado en el mapa (opcional).</div>
-                <button type="button" class="btn-outline" style="padding: 0.45rem 0.85rem; font-size: 0.74rem;" onclick="openMapChoiceOverlay()">Actualizar punto</button>
-              </div>
+                <input type="hidden" id="chkMapsUrl">
+                <div class="saved-location-summary">
+                  <div class="saved-location-text" id="mapCoordLabel">Sin punto fijado en el mapa (opcional).</div>
+                  <button type="button" class="btn-outline" style="padding: 0.45rem 0.85rem; font-size: 0.74rem;" onclick="openMapChoiceOverlay()">Actualizar punto</button>
+                </div>
 
-              <p class="map-help-note">
-                ¿Tienes problemas encontrando tu ubicación? No te preocupes: una vez confirmado el pedido, un representante de IKIGAI te contactará por WhatsApp para brindarte asistencia.
+                <p class="map-help-note">
+                  ¿Tienes problemas encontrando tu ubicación? No te preocupes: una vez confirmado el pedido, un representante de IKIGAI te contactará por WhatsApp para brindarte asistencia.
+                </p>
+              </div>
+            </div>
+
+            <div id="pickupInfoBlock" style="display: none; background: #0b0e11; border: 1px solid var(--border-subtle); padding: 1.1rem 1.2rem; border-radius: 4px;">
+              <p class="delivery-legend">
+                <strong>Retiro en Ikigai:</strong> El retiro se realiza a partir de las 6:00 p.m. del día de entrega programado o coordinando previamente por WhatsApp. Ubicación disponible en
+                <a href="https://maps.app.goo.gl/84sepSL4VEz1Dsb2A" target="_blank" rel="noopener noreferrer">Google Maps</a>
+                y
+                <a href="https://ul.waze.com/ul?place=ChIJkdQGftXjoI8RbyqHK30zeag&ll=9.92943520%2C-84.06449560&navigate=yes&utm_campaign=live_map&utm_source=waze_website&utm_medium=lm_share_location" target="_blank" rel="noopener noreferrer">Waze</a>.
               </p>
             </div>
-          </div>
+          </section>
 
-          <div id="pickupInfoBlock" style="display: none; background: #0b0e11; border: 1px solid var(--border-subtle); padding: 1.1rem 1.2rem; border-radius: 4px;">
-            <p class="delivery-legend">
-              <strong>Retiro en Ikigai:</strong> El retiro se realiza a partir de las 6:00 p.m. del día de entrega programado o coordinando previamente por WhatsApp. Ubicación disponible en
-              <a href="https://maps.app.goo.gl/84sepSL4VEz1Dsb2A" target="_blank" rel="noopener noreferrer">Google Maps</a>
-              y
-              <a href="https://ul.waze.com/ul?place=ChIJkdQGftXjoI8RbyqHK30zeag&ll=9.92943520%2C-84.06449560&navigate=yes&utm_campaign=live_map&utm_source=waze_website&utm_medium=lm_share_location" target="_blank" rel="noopener noreferrer">Waze</a>.
-            </p>
-          </div>
-        </section>
+          <!-- 4. FACTURACIÓN ELECTRÓNICA -->
+          <section class="card">
+            <h2 class="card-title">4. Facturación Electrónica</h2>
+            <p class="card-subtitle">Activa esta opción únicamente si requieres comprobante electrónico para Hacienda.</p>
 
-        <!-- 4. FACTURACIÓN ELECTRÓNICA -->
-        <section class="card">
-          <h2 class="card-title">4. Facturación Electrónica</h2>
-          <p class="card-subtitle">Activa esta opción únicamente si requieres comprobante electrónico para Hacienda.</p>
-
-          <label class="switch-row" for="chkRequiereFactura">
-            <div class="switch-row-text">
-              <strong>Deseo recibir Factura Electrónica</strong>
-              <span>Si iniciaste sesión y la configuraste en tu perfil, tus datos se cargarán automáticamente.</span>
-            </div>
-            <div class="toggle-switch">
-              <input type="checkbox" id="chkRequiereFactura" onchange="toggleChkFactura()">
-              <span class="toggle-slider"></span>
-            </div>
-          </label>
-
-          <div class="factura-fields-box" id="chkFacturaFields">
-            <div class="form-grid">
-              <div class="form-group">
-                <label for="chkTipoCedula">Tipo de Identificación *</label>
-                <select id="chkTipoCedula" onchange="onChkTipoCedulaChange()">
-                  <option value="FISICA">Cédula Física (9 dígitos)</option>
-                  <option value="JURIDICA">Cédula Jurídica (10 dígitos)</option>
-                </select>
+            <label class="switch-row" for="chkRequiereFactura">
+              <div class="switch-row-text">
+                <strong>Deseo recibir Factura Electrónica</strong>
+                <span>Si iniciaste sesión y la configuraste en tu perfil, tus datos se cargarán automáticamente.</span>
               </div>
-              <div class="form-group">
-                <label for="chkNumeroCedula" id="chkCedulaLabel">Número de Cédula Física (9 dígitos) *</label>
-                <input type="text" id="chkNumeroCedula" inputmode="numeric" pattern="[0-9]*" maxlength="9" placeholder="Ej: 101110222 (sin guiones)" oninput="sanitizeChkCedula(this)">
-                <span class="field-hint" id="chkCedulaHint">Ingresa exactamente 9 números, sin espacios ni guiones.</span>
+              <div class="toggle-switch">
+                <input type="checkbox" id="chkRequiereFactura" onchange="toggleChkFactura()">
+                <span class="toggle-slider"></span>
               </div>
-              <div class="form-group">
-                <label for="chkEmailFactura">Correo para Factura Electrónica *</label>
-                <input type="email" id="chkEmailFactura" placeholder="facturacion@ejemplo.com">
-              </div>
-              <div class="form-group">
-                <label for="chkEmailFacturaConfirm">Confirmar Correo de Factura *</label>
-                <input type="email" id="chkEmailFacturaConfirm" placeholder="Repite el correo de facturación">
+            </label>
+
+            <div class="factura-fields-box" id="chkFacturaFields">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="chkTipoCedula">Tipo de Identificación *</label>
+                  <select id="chkTipoCedula" onchange="onChkTipoCedulaChange()">
+                    <option value="FISICA">Cédula Física (9 dígitos)</option>
+                    <option value="JURIDICA">Cédula Jurídica (10 dígitos)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="chkNumeroCedula" id="chkCedulaLabel">Número de Cédula Física (9 dígitos) *</label>
+                  <input type="text" id="chkNumeroCedula" inputmode="numeric" pattern="[0-9]*" maxlength="9" placeholder="Ej: 101110222 (sin guiones)" oninput="sanitizeChkCedula(this)">
+                  <span class="field-hint" id="chkCedulaHint">Ingresa exactamente 9 números, sin espacios ni guiones.</span>
+                </div>
+                <div class="form-group">
+                  <label for="chkEmailFactura">Correo para Factura Electrónica *</label>
+                  <input type="email" id="chkEmailFactura" placeholder="facturacion@ejemplo.com">
+                </div>
+                <div class="form-group">
+                  <label for="chkEmailFacturaConfirm">Confirmar Correo de Factura *</label>
+                  <input type="email" id="chkEmailFacturaConfirm" placeholder="Repite el correo de facturación">
+                </div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
+        </div>
       </div>
 
       <!-- RESUMEN -->
@@ -996,7 +1034,7 @@
 
     <!-- CONFIRMACIÓN -->
     <section class="card confirmation-card" id="confirmationView" style="display: none;">
-      <span class="confirmation-badge">✓ Pedido Registrado</span>
+      <span class="confirmation-badge">✓ Orden Registrada · Pendiente de Pago</span>
       <h2 style="font-family: var(--font-display); font-size: 2.4rem; font-weight: 400; margin-bottom: 0.5rem;">
         ¡Gracias por tu orden!
       </h2>
@@ -1007,6 +1045,11 @@
       <p style="font-size: 1.25rem; margin-top: 0.8rem;">
         Total a cancelar: <strong style="color: var(--accent-gold);" id="confTotalAmount"></strong>
       </p>
+
+      <div class="payment-requirement-callout">
+        <strong>Pago requerido para preparación y entrega:</strong> El pago es indispensable para iniciar la preparación de su orden y reservar el cupo de entrega programada. Una vez validado el comprobante, su pedido pasa a producción.
+      </div>
+
       <p style="color: #cfd5dc; font-size: 0.92rem; margin-top: 0.9rem; padding: 0.65rem 1rem; background: rgba(197, 160, 89, 0.08); border: 1px solid rgba(197, 160, 89, 0.3); border-radius: 4px; display: inline-block;">
         En breve recibirás un correo en <strong id="confUserEmail" style="color: var(--accent-gold);"></strong> con el resumen y los detalles de tu orden.
       </p>
@@ -1014,7 +1057,7 @@
       <div class="payment-box">
         <h3>Instrucciones de Pago</h3>
         <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 1.1rem;">
-          Para procesar tu pedido, realiza el pago mediante cualquiera de los siguientes métodos y envíanos el comprobante por WhatsApp indicando tu número de orden.
+          Para iniciar la preparación de su pedido, realice el pago mediante cualquiera de los siguientes métodos y envíenos el comprobante por WhatsApp indicando su número de orden.
         </p>
 
         <div class="payment-method">
@@ -1103,7 +1146,9 @@
     let shippingBlockedReason = '';
     let appliedCode = null;
     let currentToken = localStorage.getItem('ikigai_token') || '';
+    let guestMode = false;
     let map, marker;
+    let mapInitialized = false;
     let currentLat = null, currentLng = null;
     let lastMapAddress = '';
 
@@ -1118,6 +1163,35 @@
       const el = document.getElementById(elId);
       el.className = `status-msg ${type}`;
       el.textContent = text;
+    }
+
+    function setDetailsVisibility(show, isGuest) {
+      const detailsEl = document.getElementById('checkoutDetailsSections');
+      const guestBanner = document.getElementById('guestBanner');
+      detailsEl.style.display = show ? 'block' : 'none';
+      if (guestBanner) guestBanner.style.display = (show && isGuest) ? 'flex' : 'none';
+
+      if (show) {
+        initMap();
+        setTimeout(() => {
+          if (map) map.invalidateSize();
+          openMapChoiceOverlay();
+        }, 120);
+      }
+    }
+
+    function continueAsGuest() {
+      guestMode = true;
+      document.getElementById('loggedBanner').style.display = 'none';
+      setDetailsVisibility(true, true);
+      document.getElementById('chkNombre').focus();
+    }
+
+    function switchBackToAuthChoice() {
+      guestMode = false;
+      setDetailsVisibility(false, false);
+      document.getElementById('otpAuthBox').style.display = 'block';
+      document.getElementById('otpPhone').focus();
     }
 
     // Cálculo interno de peso neto desde CAT_PRESENTACION (ml = g, "4 porciones" = 1 kg)
@@ -1244,7 +1318,6 @@
     async function initCheckout() {
       showLoading("Cargando tu información...");
       renderSummary();
-      initMap();
 
       try {
         const res = await fetch(`${API_URL}?action=getCheckoutData`);
@@ -1264,13 +1337,15 @@
 
       if (currentToken) {
         await loadAuthenticatedProfile(currentToken);
+      } else {
+        setDetailsVisibility(false, false);
       }
 
       hideLoading();
-      openMapChoiceOverlay();
     }
 
     function initMap() {
+      if (mapInitialized) return;
       const defaultLat = 9.9281;
       const defaultLng = -84.0907;
       map = L.map('checkoutMap').setView([defaultLat, defaultLng], 12);
@@ -1281,6 +1356,7 @@
         setMapPosition(pos.lat, pos.lng, 16, true);
       });
       map.on('click', (e) => setMapPosition(e.latlng.lat, e.latlng.lng, 16, true));
+      mapInitialized = true;
     }
 
     async function reverseGeocode(lat, lng) {
@@ -1518,7 +1594,9 @@
             window.location.href = 'perfil.html?onboarding=1&from=checkout';
             return;
           }
+          guestMode = false;
           applyProfileToCheckout(p);
+          setDetailsVisibility(true, false);
           showMsg('otpStatusMsg', 'success', '¡Sesión iniciada correctamente!');
         } else {
           showMsg('otpStatusMsg', 'error', data.message || 'Código inválido.');
@@ -1537,12 +1615,17 @@
         });
         const data = await res.json();
         if (data.status === 'success' && data.profile) {
+          guestMode = false;
           applyProfileToCheckout(data.profile);
+          setDetailsVisibility(true, false);
         } else {
           localStorage.removeItem('ikigai_token');
           currentToken = '';
+          setDetailsVisibility(false, false);
         }
-      } catch (e) {}
+      } catch (e) {
+        setDetailsVisibility(false, false);
+      }
     }
 
     function applyProfileToCheckout(p) {
@@ -1670,6 +1753,11 @@
     async function submitOrder() {
       if (cart.length === 0) {
         showMsg('orderStatusMsg', 'error', 'Tu carrito está vacío.');
+        return;
+      }
+
+      if (!currentToken && !guestMode) {
+        showMsg('orderStatusMsg', 'error', 'Primero inicia sesión o elige "Continuar como invitado" en el paso 1.');
         return;
       }
 
