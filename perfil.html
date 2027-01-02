@@ -33,306 +33,82 @@
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      background-color: var(--bg-main);
-      color: var(--text-primary);
-      font-family: var(--font-sans);
-      line-height: 1.5;
-    }
+    body { background-color: var(--bg-main); color: var(--text-primary); font-family: var(--font-sans); line-height: 1.5; }
 
     .loading-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(7, 8, 9, 0.92);
-      backdrop-filter: blur(8px);
-      z-index: 999;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 1rem;
+      position: fixed; inset: 0; background: rgba(7, 8, 9, 0.92); backdrop-filter: blur(8px);
+      z-index: 999; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;
     }
     .loading-overlay.active { display: flex; }
     .spinner {
-      width: 38px;
-      height: 38px;
-      border: 3px solid rgba(197, 160, 89, 0.2);
-      border-top-color: var(--accent-gold);
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
+      width: 38px; height: 38px; border: 3px solid rgba(197, 160, 89, 0.2);
+      border-top-color: var(--accent-gold); border-radius: 50%; animation: spin 0.8s linear infinite;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
     header {
-      position: fixed;
-      top: 0;
-      width: 100%;
-      height: 78px;
-      padding: 0 3rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: rgba(7, 8, 9, 0.95);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-subtle);
-      z-index: 120;
+      position: fixed; top: 0; width: 100%; height: 78px; padding: 0 3rem;
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(7, 8, 9, 0.95); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle); z-index: 120;
     }
     .brand-logo-img { height: 44px; width: auto; display: block; }
     .header-nav { display: flex; align-items: center; gap: 1.4rem; }
-    .nav-link {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      transition: color 0.2s;
-    }
+    .nav-link { color: var(--text-muted); text-decoration: none; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; transition: color 0.2s; }
     .nav-link:hover { color: var(--accent-gold); }
 
-    .container {
-      max-width: 1120px;
-      margin: 108px auto 0;
-      padding: 0 1.5rem;
-    }
+    .container { max-width: 1120px; margin: 108px auto 0; padding: 0 1.5rem; }
 
-    .auth-card {
-      max-width: 500px;
-      margin: 2.5rem auto 0;
-      background: var(--surface-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 6px;
-      padding: 2.4rem 2.2rem;
-    }
-    .new-user-notice {
-      background: rgba(197, 160, 89, 0.12);
-      border: 1px solid rgba(197, 160, 89, 0.45);
-      color: #f3dfb6;
-      padding: 0.75rem 0.95rem;
-      border-radius: 4px;
-      font-size: 0.84rem;
-      line-height: 1.45;
-      margin-bottom: 0.9rem;
-    }
+    .auth-card { max-width: 500px; margin: 2.5rem auto 0; background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 2.4rem 2.2rem; }
+    .new-user-notice { background: rgba(197, 160, 89, 0.12); border: 1px solid rgba(197, 160, 89, 0.45); color: #f3dfb6; padding: 0.75rem 0.95rem; border-radius: 4px; font-size: 0.84rem; line-height: 1.45; margin-bottom: 0.9rem; }
+    .onboarding-banner { background: rgba(197, 160, 89, 0.12); border: 1px solid var(--accent-gold); color: #f3dfb6; padding: 1rem 1.2rem; border-radius: 5px; font-size: 0.88rem; margin-bottom: 1.5rem; display: none; }
 
-    .onboarding-banner {
-      background: rgba(197, 160, 89, 0.12);
-      border: 1px solid var(--accent-gold);
-      color: #f3dfb6;
-      padding: 1rem 1.2rem;
-      border-radius: 5px;
-      font-size: 0.88rem;
-      margin-bottom: 1.5rem;
-      display: none;
-    }
-
-    .profile-layout {
-      display: grid;
-      grid-template-columns: 270px 1fr;
-      gap: 2rem;
-      align-items: start;
-    }
-
-    .sidebar {
-      position: sticky;
-      top: 100px;
-      background: var(--surface-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 6px;
-      padding: 1.25rem;
-    }
-    .sidebar-user {
-      padding-bottom: 1rem;
-      margin-bottom: 1rem;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-    .sidebar-user span {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      color: var(--accent-gold);
-      display: block;
-      margin-bottom: 0.2rem;
-    }
-    .sidebar-user strong {
-      font-family: var(--font-editorial);
-      font-size: 1.1rem;
-      font-weight: 600;
-      display: block;
-      color: var(--text-primary);
-    }
+    .profile-layout { display: grid; grid-template-columns: 270px 1fr; gap: 2rem; align-items: start; }
+    .sidebar { position: sticky; top: 100px; background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 1.25rem; }
+    .sidebar-user { padding-bottom: 1rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border-subtle); }
+    .sidebar-user span { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--accent-gold); display: block; margin-bottom: 0.2rem; }
+    .sidebar-user strong { font-family: var(--font-editorial); font-size: 1.1rem; font-weight: 600; display: block; color: var(--text-primary); }
     .sidebar-nav { display: flex; flex-direction: column; gap: 0.6rem; }
-    .sidebar-btn {
-      width: 100%;
-      background: #0b0e11;
-      border: 1px solid var(--border-subtle);
-      color: var(--text-muted);
-      padding: 0.9rem 1rem;
-      border-radius: 5px;
-      font-family: var(--font-sans);
-      font-size: 0.85rem;
-      font-weight: 500;
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      transition: all 0.2s ease;
-    }
-    .sidebar-btn:hover {
-      color: var(--text-primary);
-      border-color: #36404d;
-      background: rgba(255, 255, 255, 0.03);
-    }
-    .sidebar-btn.active {
-      color: var(--accent-gold);
-      background: rgba(197, 160, 89, 0.12);
-      border-color: rgba(197, 160, 89, 0.55);
-      font-weight: 600;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
-    }
-    .sidebar-btn .tab-arrow {
-      font-size: 0.85rem;
-      opacity: 0.45;
-      transition: transform 0.2s, opacity 0.2s;
-    }
+    .sidebar-btn { width: 100%; background: #0b0e11; border: 1px solid var(--border-subtle); color: var(--text-muted); padding: 0.9rem 1rem; border-radius: 5px; font-family: var(--font-sans); font-size: 0.85rem; font-weight: 500; text-align: left; cursor: pointer; display: flex; align-items: center; justify-content: space-between; transition: all 0.2s ease; }
+    .sidebar-btn:hover { color: var(--text-primary); border-color: #36404d; background: rgba(255, 255, 255, 0.03); }
+    .sidebar-btn.active { color: var(--accent-gold); background: rgba(197, 160, 89, 0.12); border-color: rgba(197, 160, 89, 0.55); font-weight: 600; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3); }
+    .sidebar-btn .tab-arrow { font-size: 0.85rem; opacity: 0.45; transition: transform 0.2s, opacity 0.2s; }
     .sidebar-btn.active .tab-arrow { opacity: 1; transform: translateX(2px); }
-    .sidebar-footer {
-      margin-top: 1.25rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--border-subtle);
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
+    .sidebar-footer { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 0.5rem; }
 
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
-    .card {
-      background: var(--surface-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 6px;
-      padding: 2rem;
-      margin-bottom: 1.5rem;
-    }
-    .page-kicker {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.22em;
-      color: var(--accent-gold);
-      display: block;
-      margin-bottom: 0.25rem;
-    }
+    .card { background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 2rem; margin-bottom: 1.5rem; }
+    .page-kicker { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.22em; color: var(--accent-gold); display: block; margin-bottom: 0.25rem; }
     .card-title { font-family: var(--font-editorial); font-size: 1.5rem; margin-bottom: 0.35rem; }
     .card-subtitle { font-size: 0.86rem; color: var(--text-muted); margin-bottom: 1.6rem; }
 
-    .form-section-divider {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      padding-bottom: 0.65rem;
-      margin: 1.8rem 0 1.2rem;
-      border-bottom: 1px solid #20262e;
-    }
+    .form-section-divider { display: flex; align-items: center; gap: 0.65rem; padding-bottom: 0.65rem; margin: 1.8rem 0 1.2rem; border-bottom: 1px solid #20262e; }
     .form-section-divider:first-of-type { margin-top: 0; }
-    .section-tag {
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: var(--accent-gold);
-      letter-spacing: 0.12em;
-      background: rgba(197, 160, 89, 0.12);
-      border: 1px solid rgba(197, 160, 89, 0.3);
-      padding: 0.14rem 0.48rem;
-      border-radius: 3px;
-    }
-    .form-section-divider h2 {
-      font-family: var(--font-editorial);
-      font-size: 1.15rem;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
+    .section-tag { font-size: 0.7rem; font-weight: 700; color: var(--accent-gold); letter-spacing: 0.12em; background: rgba(197, 160, 89, 0.12); border: 1px solid rgba(197, 160, 89, 0.3); padding: 0.14rem 0.48rem; border-radius: 3px; }
+    .form-section-divider h2 { font-family: var(--font-editorial); font-size: 1.15rem; font-weight: 600; color: var(--text-primary); }
 
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
     .form-group { margin-bottom: 1rem; }
     .form-group.full { grid-column: 1 / -1; }
-    label {
-      display: block;
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-      margin-bottom: 0.4rem;
-    }
-    input, select, textarea {
-      width: 100%;
-      background: #0b0e11;
-      border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
-      padding: 0.75rem 0.9rem;
-      border-radius: 4px;
-      font-family: var(--font-sans);
-      font-size: 0.9rem;
-    }
+    label { display: block; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 0.4rem; }
+    input, select, textarea { width: 100%; background: #0b0e11; border: 1px solid var(--border-subtle); color: var(--text-primary); padding: 0.75rem 0.9rem; border-radius: 4px; font-family: var(--font-sans); font-size: 0.9rem; }
     input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent-gold); }
     input:disabled { opacity: 0.5; cursor: not-allowed; }
     textarea { resize: vertical; min-height: 76px; }
 
-    label.switch-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      background: #0b0e11;
-      border: 1px solid var(--border-subtle);
-      padding: 0.95rem 1.15rem;
-      border-radius: 5px;
-      cursor: pointer;
-      margin-bottom: 0;
-      text-transform: none;
-      letter-spacing: 0;
-      transition: border-color 0.2s, background-color 0.2s;
-    }
+    label.switch-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; background: #0b0e11; border: 1px solid var(--border-subtle); padding: 0.95rem 1.15rem; border-radius: 5px; cursor: pointer; margin-bottom: 0; text-transform: none; letter-spacing: 0; transition: border-color 0.2s, background-color 0.2s; }
     label.switch-row:hover { border-color: rgba(197, 160, 89, 0.45); }
     .switch-row-text strong { display: block; font-size: 0.9rem; font-weight: 500; color: var(--text-primary); }
     .switch-row-text span { display: block; font-size: 0.79rem; color: var(--text-muted); margin-top: 0.15rem; }
     .toggle-switch { position: relative; width: 46px; height: 25px; flex-shrink: 0; }
     .toggle-switch input { opacity: 0; width: 0; height: 0; padding: 0; border: none; position: absolute; }
-    .toggle-slider {
-      position: absolute;
-      inset: 0;
-      background-color: #1a2027;
-      border: 1px solid #2f3844;
-      border-radius: 25px;
-      transition: 0.25s;
-    }
-    .toggle-slider::before {
-      content: "";
-      position: absolute;
-      height: 17px;
-      width: 17px;
-      left: 3px;
-      bottom: 3px;
-      background-color: #8a9199;
-      border-radius: 50%;
-      transition: 0.25s;
-    }
-    .toggle-switch input:checked + .toggle-slider {
-      background-color: rgba(197, 160, 89, 0.22);
-      border-color: var(--accent-gold);
-    }
-    .toggle-switch input:checked + .toggle-slider::before {
-      transform: translateX(21px);
-      background-color: var(--accent-gold);
-    }
-    .factura-fields-box {
-      display: none;
-      margin-top: 1.1rem;
-      padding: 1.25rem;
-      background: rgba(11, 14, 17, 0.65);
-      border: 1px solid var(--border-subtle);
-      border-left: 2px solid var(--accent-gold);
-      border-radius: 0 5px 5px 0;
-    }
+    .toggle-slider { position: absolute; inset: 0; background-color: #1a2027; border: 1px solid #2f3844; border-radius: 25px; transition: 0.25s; }
+    .toggle-slider::before { content: ""; position: absolute; height: 17px; width: 17px; left: 3px; bottom: 3px; background-color: #8a9199; border-radius: 50%; transition: 0.25s; }
+    .toggle-switch input:checked + .toggle-slider { background-color: rgba(197, 160, 89, 0.22); border-color: var(--accent-gold); }
+    .toggle-switch input:checked + .toggle-slider::before { transform: translateX(21px); background-color: var(--accent-gold); }
+    .factura-fields-box { display: none; margin-top: 1.1rem; padding: 1.25rem; background: rgba(11, 14, 17, 0.65); border: 1px solid var(--border-subtle); border-left: 2px solid var(--accent-gold); border-radius: 0 5px 5px 0; }
     .factura-fields-box.visible { display: block; }
     .field-hint { display: block; font-size: 0.74rem; color: var(--text-muted); margin-top: 0.3rem; }
 
@@ -341,99 +117,25 @@
     .delivery-legend a { color: var(--accent-gold); text-decoration: underline; text-underline-offset: 3px; transition: color 0.2s; }
     .delivery-legend a:hover { color: var(--text-primary); }
 
-    .btn-gold {
-      background: var(--accent-gold);
-      color: #070809;
-      border: none;
-      padding: 0.85rem 1.5rem;
-      border-radius: 4px;
-      font-weight: 700;
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
-      text-decoration: none;
-    }
+    .btn-gold { background: var(--accent-gold); color: #070809; border: none; padding: 0.85rem 1.5rem; border-radius: 4px; font-weight: 700; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; text-decoration: none; }
     .btn-gold:hover { background: var(--accent-gold-hover); }
-    .btn-outline {
-      background: transparent;
-      border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
-      padding: 0.7rem 1.15rem;
-      border-radius: 4px;
-      font-size: 0.78rem;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
-    }
+    .btn-outline { background: transparent; border: 1px solid var(--border-subtle); color: var(--text-primary); padding: 0.7rem 1.15rem; border-radius: 4px; font-size: 0.78rem; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; }
     .btn-outline:hover { border-color: var(--accent-gold); color: var(--accent-gold); }
     .btn-outline:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .map-wrapper { position: relative; border-radius: 6px; overflow: hidden; border: 1px solid var(--border-subtle); margin-top: 0.6rem; }
     #profileMap { width: 100%; height: 340px; background: #0b0e11; z-index: 1; }
-    .map-choice-overlay {
-      position: absolute;
-      inset: 0;
-      background: rgba(7, 8, 9, 0.82);
-      backdrop-filter: blur(5px);
-      z-index: 500;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.2rem;
-    }
+    .map-choice-overlay { position: absolute; inset: 0; background: rgba(7, 8, 9, 0.82); backdrop-filter: blur(5px); z-index: 500; display: flex; align-items: center; justify-content: center; padding: 1.2rem; }
     .map-choice-overlay.hidden { display: none; }
-    .map-choice-box {
-      background: #12161b;
-      border: 1px solid var(--accent-gold);
-      border-radius: 6px;
-      padding: 1.4rem 1.5rem;
-      max-width: 430px;
-      width: 100%;
-      text-align: center;
-    }
+    .map-choice-box { background: #12161b; border: 1px solid var(--accent-gold); border-radius: 6px; padding: 1.4rem 1.5rem; max-width: 430px; width: 100%; text-align: center; }
     .map-choice-box h4 { font-family: var(--font-editorial); font-size: 1.12rem; margin-bottom: 0.45rem; }
     .map-choice-box p { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.9rem; }
-    .overlay-address-preview {
-      background: #0b0e11;
-      border: 1px solid rgba(197, 160, 89, 0.35);
-      border-radius: 4px;
-      padding: 0.65rem 0.85rem;
-      font-size: 0.8rem;
-      text-align: left;
-      margin-bottom: 1rem;
-      display: none;
-    }
+    .overlay-address-preview { background: #0b0e11; border: 1px solid rgba(197, 160, 89, 0.35); border-radius: 4px; padding: 0.65rem 0.85rem; font-size: 0.8rem; text-align: left; margin-bottom: 1rem; display: none; }
     .overlay-address-preview strong { color: var(--accent-gold); display: block; font-size: 0.72rem; text-transform: uppercase; margin-bottom: 0.2rem; }
     .map-choice-actions { display: flex; flex-direction: column; gap: 0.55rem; }
-    .map-search-bar {
-      display: none;
-      gap: 0.5rem;
-      margin-bottom: 0.55rem;
-    }
-    .map-search-bar.enabled {
-      display: flex;
-    }
-    .saved-location-summary {
-      background: #0b0e11;
-      border: 1px solid var(--border-subtle);
-      border-left: 2px solid var(--accent-gold);
-      border-radius: 0 4px 4px 0;
-      padding: 0.75rem 0.95rem;
-      margin-top: 0.65rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.8rem;
-      flex-wrap: wrap;
-    }
+    .map-search-bar { display: none; gap: 0.5rem; margin-bottom: 0.55rem; }
+    .map-search-bar.enabled { display: flex; }
+    .saved-location-summary { background: #0b0e11; border: 1px solid var(--border-subtle); border-left: 2px solid var(--accent-gold); border-radius: 0 4px 4px 0; padding: 0.75rem 0.95rem; margin-top: 0.65rem; display: flex; justify-content: space-between; align-items: center; gap: 0.8rem; flex-wrap: wrap; }
     .saved-location-text { font-size: 0.8rem; color: var(--text-muted); line-height: 1.45; }
     .saved-location-text strong { color: var(--accent-gold); }
     .checkbox-row { display: flex; align-items: center; gap: 0.6rem; font-size: 0.86rem; color: var(--text-primary); text-transform: none; letter-spacing: 0; }
@@ -444,42 +146,14 @@
     .status-msg.success { display: block; background: rgba(95, 179, 123, 0.12); color: var(--success); border: 1px solid rgba(95, 179, 123, 0.35); }
     .status-msg.info { display: block; background: rgba(197, 160, 89, 0.12); color: #e8cfa0; border: 1px solid rgba(197, 160, 89, 0.35); }
 
-    .reconciliation-note {
-      background: rgba(197, 160, 89, 0.08);
-      border: 1px solid rgba(197, 160, 89, 0.28);
-      border-radius: 4px;
-      padding: 0.75rem 1rem;
-      font-size: 0.8rem;
-      color: #e2d1ae;
-      margin-bottom: 1.4rem;
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-    }
-    .orders-table-header {
-      display: grid;
-      grid-template-columns: 1.3fr 1fr 0.9fr 1fr;
-      padding: 0 1rem 0.65rem;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-    .order-row-card {
-      display: grid;
-      grid-template-columns: 1.3fr 1fr 0.9fr 1fr;
-      align-items: center;
-      padding: 1rem;
-      border-bottom: 1px solid #1b2026;
-      cursor: pointer;
-      transition: background 0.18s;
-      gap: 0.5rem;
-    }
+    .reconciliation-note { background: rgba(197, 160, 89, 0.08); border: 1px solid rgba(197, 160, 89, 0.28); border-radius: 4px; padding: 0.75rem 1rem; font-size: 0.8rem; color: #e2d1ae; margin-bottom: 1.4rem; display: flex; align-items: center; gap: 0.6rem; }
+    .orders-table-header { display: grid; grid-template-columns: 1.2fr 1.1fr 0.9fr 1fr; padding: 0 1rem 0.65rem; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); border-bottom: 1px solid var(--border-subtle); }
+    .order-row-card { display: grid; grid-template-columns: 1.2fr 1.1fr 0.9fr 1fr; align-items: center; padding: 1rem; border-bottom: 1px solid #1b2026; cursor: pointer; transition: background 0.18s; gap: 0.5rem; }
     .order-row-card:hover { background: rgba(197, 160, 89, 0.06); }
     .order-id-cell strong { color: var(--accent-gold); font-size: 0.9rem; display: block; }
     .order-id-cell span { font-size: 0.74rem; color: var(--text-muted); }
-    .order-date-cell { font-size: 0.86rem; color: var(--text-primary); }
+    .order-date-cell { font-size: 0.84rem; color: var(--text-primary); }
+    .order-date-cell small { display: block; font-size: 0.74rem; color: var(--text-muted); margin-top: 0.15rem; }
     .order-total-cell { font-size: 0.92rem; font-weight: 500; color: var(--text-primary); }
     .order-status-cell { text-align: right; }
 
@@ -487,29 +161,9 @@
     .status-badge.paid { background: rgba(95, 179, 123, 0.14); color: var(--success); border: 1px solid rgba(95, 179, 123, 0.35); }
     .status-badge.pending { background: rgba(212, 163, 89, 0.14); color: var(--warning); border: 1px solid rgba(212, 163, 89, 0.38); }
 
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.78);
-      backdrop-filter: blur(5px);
-      z-index: 600;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1.2rem;
-    }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(5px); z-index: 600; display: none; align-items: center; justify-content: center; padding: 1.2rem; }
     .modal-backdrop.open { display: flex; }
-    .modal-card {
-      background: var(--surface-card);
-      border: 1px solid var(--accent-gold);
-      border-radius: 6px;
-      width: 100%;
-      max-width: 540px;
-      padding: 1.8rem;
-      max-height: 90vh;
-      overflow-y: auto;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.75);
-    }
+    .modal-card { background: var(--surface-card); border: 1px solid var(--accent-gold); border-radius: 6px; width: 100%; max-width: 540px; padding: 1.8rem; max-height: 90vh; overflow-y: auto; box-shadow: 0 18px 45px rgba(0, 0, 0, 0.75); }
     .modal-header { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 1rem; margin-bottom: 1.2rem; border-bottom: 1px solid var(--border-subtle); }
     .modal-close { background: none; border: none; color: var(--text-muted); font-size: 1.6rem; cursor: pointer; line-height: 1; }
     .modal-close:hover { color: var(--text-primary); }
@@ -646,35 +300,15 @@
               <h1 class="card-title">Mis Datos Permanentes</h1>
               <p class="card-subtitle">Toda tu información de contacto, entrega y facturación en un solo lugar, lista para cada pedido.</p>
 
-              <div class="form-section-divider">
-                <span class="section-tag">01</span>
-                <h2>Información Personal</h2>
-              </div>
-
+              <div class="form-section-divider"><span class="section-tag">01</span><h2>Información Personal</h2></div>
               <div class="form-grid">
-                <div class="form-group">
-                  <label for="profNombre">Nombre *</label>
-                  <input type="text" id="profNombre" placeholder="Tu nombre">
-                </div>
-                <div class="form-group">
-                  <label for="profApellidos">Apellidos *</label>
-                  <input type="text" id="profApellidos" placeholder="Tus apellidos">
-                </div>
-                <div class="form-group">
-                  <label for="profTelefono">Teléfono WhatsApp *</label>
-                  <input type="tel" id="profTelefono" placeholder="88887777">
-                </div>
-                <div class="form-group">
-                  <label for="profEmail">Correo Electrónico *</label>
-                  <input type="email" id="profEmail" placeholder="tu@correo.com">
-                </div>
+                <div class="form-group"><label for="profNombre">Nombre *</label><input type="text" id="profNombre" placeholder="Tu nombre"></div>
+                <div class="form-group"><label for="profApellidos">Apellidos *</label><input type="text" id="profApellidos" placeholder="Tus apellidos"></div>
+                <div class="form-group"><label for="profTelefono">Teléfono WhatsApp *</label><input type="tel" id="profTelefono" placeholder="88887777"></div>
+                <div class="form-group"><label for="profEmail">Correo Electrónico *</label><input type="email" id="profEmail" placeholder="tu@correo.com"></div>
               </div>
 
-              <div class="form-section-divider">
-                <span class="section-tag">02</span>
-                <h2>Dirección y Preferencia de Entrega</h2>
-              </div>
-
+              <div class="form-section-divider"><span class="section-tag">02</span><h2>Dirección y Preferencia de Entrega</h2></div>
               <div class="form-group" style="margin-bottom: 1.4rem;">
                 <label for="profModalidadDefault">Modalidad predeterminada</label>
                 <select id="profModalidadDefault">
@@ -690,31 +324,13 @@
               </div>
 
               <div class="form-grid">
-                <div class="form-group">
-                  <label for="profProvincia">Provincia *</label>
-                  <select id="profProvincia" onchange="onProvinciaChange();">
-                    <option value="">Selecciona provincia...</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label for="profCanton">Cantón *</label>
-                  <select id="profCanton" onchange="onCantonChange();">
-                    <option value="">Selecciona cantón...</option>
-                  </select>
-                </div>
-                <div class="form-group full">
-                  <label for="profDistrito">Distrito *</label>
-                  <select id="profDistrito">
-                    <option value="">Selecciona distrito...</option>
-                  </select>
-                </div>
+                <div class="form-group"><label for="profProvincia">Provincia *</label><select id="profProvincia" onchange="onProvinciaChange();"><option value="">Selecciona provincia...</option></select></div>
+                <div class="form-group"><label for="profCanton">Cantón *</label><select id="profCanton" onchange="onCantonChange();"><option value="">Selecciona cantón...</option></select></div>
+                <div class="form-group full"><label for="profDistrito">Distrito *</label><select id="profDistrito"><option value="">Selecciona distrito...</option></select></div>
               </div>
 
               <div class="form-group" style="margin-top: 0.4rem;">
-                <label class="checkbox-row">
-                  <input type="checkbox" id="profEsCondominio" onchange="toggleCondominio();">
-                  <span>La entrega es en un condominio o residencial con seguridad</span>
-                </label>
+                <label class="checkbox-row"><input type="checkbox" id="profEsCondominio" onchange="toggleCondominio();"><span>La entrega es en un condominio o residencial con seguridad</span></label>
               </div>
 
               <div class="form-group" id="profCondominioGroup" style="display: none;">
@@ -757,52 +373,27 @@
                 </div>
               </div>
 
-              <div class="form-section-divider">
-                <span class="section-tag">03</span>
-                <h2>Facturación Electrónica</h2>
-              </div>
-
+              <div class="form-section-divider"><span class="section-tag">03</span><h2>Facturación Electrónica</h2></div>
               <div class="form-group">
                 <label class="switch-row" for="profRequiereFactura">
                   <div class="switch-row-text">
                     <strong>Solicitar Factura Electrónica de forma predeterminada</strong>
                     <span>Si lo activas, tus datos fiscales se completarán automáticamente al finalizar tus pedidos.</span>
                   </div>
-                  <div class="toggle-switch">
-                    <input type="checkbox" id="profRequiereFactura" onchange="toggleProfFactura()">
-                    <span class="toggle-slider"></span>
-                  </div>
+                  <div class="toggle-switch"><input type="checkbox" id="profRequiereFactura" onchange="toggleProfFactura()"><span class="toggle-slider"></span></div>
                 </label>
 
                 <div class="factura-fields-box" id="profFacturaFields">
                   <div class="form-grid">
-                    <div class="form-group">
-                      <label for="profTipoCedula">Tipo de Identificación *</label>
-                      <select id="profTipoCedula" onchange="onProfTipoCedulaChange()">
-                        <option value="FISICA">Cédula Física (9 dígitos)</option>
-                        <option value="JURIDICA">Cédula Jurídica (10 dígitos)</option>
-                      </select>
-                    </div>
-                    <div class="form-group">
-                      <label for="profNumeroCedula" id="profCedulaLabel">Número de Cédula Física (9 dígitos) *</label>
-                      <input type="text" id="profNumeroCedula" inputmode="numeric" pattern="[0-9]*" maxlength="9" placeholder="Ej: 101110222 (sin guiones)" oninput="sanitizeProfCedula(this)">
-                      <span class="field-hint" id="profCedulaHint">Ingresa exactamente 9 números, sin espacios ni guiones.</span>
-                    </div>
-                    <div class="form-group">
-                      <label for="profEmailFactura">Correo para Factura Electrónica *</label>
-                      <input type="email" id="profEmailFactura" placeholder="facturacion@ejemplo.com">
-                    </div>
-                    <div class="form-group">
-                      <label for="profEmailFacturaConfirm">Confirmar Correo de Factura *</label>
-                      <input type="email" id="profEmailFacturaConfirm" placeholder="Repite el correo de facturación">
-                    </div>
+                    <div class="form-group"><label for="profTipoCedula">Tipo de Identificación *</label><select id="profTipoCedula" onchange="onProfTipoCedulaChange()"><option value="FISICA">Cédula Física (9 dígitos)</option><option value="JURIDICA">Cédula Jurídica (10 dígitos)</option></select></div>
+                    <div class="form-group"><label for="profNumeroCedula" id="profCedulaLabel">Número de Cédula Física (9 dígitos) *</label><input type="text" id="profNumeroCedula" inputmode="numeric" pattern="[0-9]*" maxlength="9" placeholder="Ej: 101110222 (sin guiones)" oninput="sanitizeProfCedula(this)"><span class="field-hint" id="profCedulaHint">Ingresa exactamente 9 números, sin espacios ni guiones.</span></div>
+                    <div class="form-group"><label for="profEmailFactura">Correo para Factura Electrónica *</label><input type="email" id="profEmailFactura" placeholder="facturacion@ejemplo.com"></div>
+                    <div class="form-group"><label for="profEmailFacturaConfirm">Confirmar Correo de Factura *</label><input type="email" id="profEmailFacturaConfirm" placeholder="Repite el correo de facturación"></div>
                   </div>
                 </div>
               </div>
 
-              <div style="margin-top: 1.5rem;">
-                <button type="button" class="btn-gold" style="width: 100%;" onclick="saveProfile()">Guardar Datos Permanentes</button>
-              </div>
+              <div style="margin-top: 1.5rem;"><button type="button" class="btn-gold" style="width: 100%;" onclick="saveProfile()">Guardar Datos Permanentes</button></div>
               <div class="status-msg" id="profStatusMsg"></div>
             </div>
           </section>
@@ -819,15 +410,13 @@
 
               <div class="orders-table-header">
                 <span>Orden</span>
-                <span>Fecha</span>
+                <span>Fecha / Entrega</span>
                 <span>Monto</span>
                 <span style="text-align: right;">Estatus</span>
               </div>
 
               <div id="ordersListContainer">
-                <p style="color: var(--text-muted); font-size: 0.88rem; padding: 1.5rem 0; text-align: center;">
-                  Aún no tienes órdenes registradas.
-                </p>
+                <p style="color: var(--text-muted); font-size: 0.88rem; padding: 1.5rem 0; text-align: center;">Aún no tienes órdenes registradas.</p>
               </div>
             </div>
           </section>
@@ -840,9 +429,7 @@
     <div class="footer-inner">
       <div>
         <img src="assets/images/Logo.White.png" alt="Ikigai Laboratorio Gastronómico" class="footer-brand-logo" onerror="this.onerror=null; this.src='Logo.White.png';">
-        <p class="footer-tagline">
-          Comer bien no debería reservarse para el fin de semana ni para una celebración. Por eso existimos en lo cotidiano, en lo festivo y en lo reservado.
-        </p>
+        <p class="footer-tagline">Comer bien no debería reservarse para el fin de semana ni para una celebración. Por eso existimos en lo cotidiano, en lo festivo y en lo reservado.</p>
       </div>
       <div>
         <h3 class="footer-heading">Servicios</h3>
@@ -866,12 +453,8 @@
           </li>
         </ul>
         <div class="footer-socials">
-          <a href="https://www.instagram.com/ikilabgastro/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
-            <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.9.3 2.4.5.6.2 1.1.5 1.6 1 .5.5.8 1 1 1.6.2.5.4 1.2.5 2.4.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.9-.5 2.4-.2.6-.5 1.1-1 1.6-.5.5-1 .8-1.6 1-.5.2-1.2.4-2.4.5-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.9-.3-2.4-.5-.6-.2-1.1-.5-1.6-1-.5-.5-.8-1-1-1.6-.2-.5-.4-1.2-.5-2.4-.1-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c.1-1.2.3-1.9.5-2.4.2-.6.5-1.1 1-1.6.5-.5 1-.8 1.6-1 .5-.2 1.2-.4 2.4-.5 1.3-.1 1.7-.1 4.9-.1m0-2.2C8.7 0 8.3 0 7 .1 5.7.2 4.8.4 4 .7c-.8.3-1.5.7-2.2 1.4C1.1 2.8.7 3.5.4 4.3.1 5.1-.1 6-.1 7.3-.2 8.6-.2 9-.2 12s0 3.4.1 4.7c.1 1.3.3 2.2.6 3 .3.8.7 1.5 1.4 2.2.7.7 1.4 1.1 2.2 1.4.8.3 1.7.5 3 .6 1.3.1 1.7.1 4.9.1s3.6 0 4.9-.1c1.3-.1 2.2-.3 3-.6.8-.3 1.5-.7 2.2-1.4.7-.7 1.1-1.4 1.4-2.2.3-.8.5-1.7.6-3 .1-1.3.1-1.7.1-4.9s0-3.6-.1-4.9c-.1-1.3-.3-2.2-.6-3-.3-.8-.7-1.5-1.4-2.2-.7-.7-1.4-1.1-2.2-1.4-.8-.3-1.7-.5-3-.6C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg>
-          </a>
-          <a href="https://www.facebook.com/profile.php?id=61572589943476" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook">
-            <svg viewBox="0 0 24 24"><path d="M22.7 0H1.3C.6 0 0 .6 0 1.3v21.3c0 .8.6 1.4 1.3 1.4h11.5v-9.3H9.7v-3.6h3.1V8.4c0-3.1 1.9-4.8 4.7-4.8 1.3 0 2.5.1 2.8.1v3.3h-1.9c-1.5 0-1.8.7-1.8 1.8v2.3h3.6l-.5 3.6h-3.1V24h6.1c.7 0 1.3-.6 1.3-1.3V1.3C24 .6 23.4 0 22.7 0z"/></svg>
-          </a>
+          <a href="https://www.instagram.com/ikilabgastro/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.9.3 2.4.5.6.2 1.1.5 1.6 1 .5.5.8 1 1 1.6.2.5.4 1.2.5 2.4.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.9-.5 2.4-.2.6-.5 1.1-1 1.6-.5.5-1 .8-1.6 1-.5.2-1.2.4-2.4.5-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.9-.3-2.4-.5-.6-.2-1.1-.5-1.6-1-.5-.5-.8-1-1-1.6-.2-.5-.4-1.2-.5-2.4-.1-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c-.1-1.2.3-1.9.5-2.4.2-.6.5-1.1 1-1.6.5-.5 1-.8 1.6-1 .5-.2 1.2-.4 2.4-.5 1.3-.1 1.7-.1 4.9-.1m0-2.2C8.7 0 8.3 0 7 .1 5.7.2 4.8.4 4 .7c-.8.3-1.5.7-2.2 1.4C1.1 2.8.7 3.5.4 4.3.1 5.1-.1 6-.1 7.3-.2 8.6-.2 9-.2 12s0 3.4.1 4.7c.1 1.3.3 2.2.6 3 .3.8.7 1.5 1.4 2.2.7.7 1.4 1.1 2.2 1.4.8.3 1.7.5 3 .6 1.3.1 1.7.1 4.9.1s3.6 0 4.9-.1c1.3-.1 2.2-.3 3-.6.8-.3 1.5-.7 2.2-1.4.7-.7 1.1-1.4 1.4-2.2.3-.8.5-1.7.6-3 .1-1.3.1-1.7.1-4.9s0-3.6-.1-4.9c-.1-1.3-.3-2.2-.6-3-.3-.8-.7-1.5-1.4-2.2-.7-.7-1.4-1.1-2.2-1.4-.8-.3-1.7-.5-3-.6C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></a>
+          <a href="https://www.facebook.com/profile.php?id=61572589943476" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M22.7 0H1.3C.6 0 0 .6 0 1.3v21.3c0 .8.6 1.4 1.3 1.4h11.5v-9.3H9.7v-3.6h3.1V8.4c0-3.1 1.9-4.8 4.7-4.8 1.3 0 2.5.1 2.8.1v3.3h-1.9c-1.5 0-1.8.7-1.8 1.8v2.3h3.6l-.5 3.6h-3.1V24h6.1c.7 0 1.3-.6 1.3-1.3V1.3C24 .6 23.4 0 22.7 0z"/></svg></a>
         </div>
       </div>
     </div>
@@ -894,7 +477,7 @@
         <div><span>Fecha de orden</span><strong id="modalOrderDate">-</strong></div>
         <div><span>Estatus</span><div id="modalOrderStatus">-</div></div>
         <div><span>Modalidad</span><strong id="modalOrderModality">-</strong></div>
-        <div><span>Día de entrega</span><strong id="modalOrderDeliveryDay">-</strong></div>
+        <div><span>Fecha de entrega</span><strong id="modalOrderDeliveryDay">-</strong></div>
       </div>
       <div class="modal-items-list">
         <h4>Platillos incluidos</h4>
@@ -929,19 +512,12 @@
     let currentLat = null, currentLng = null;
     let lastMapAddress = '';
 
-    if (savedCart.length > 0 || fromParam === 'checkout') {
-      document.getElementById('headerCheckoutLink').style.display = 'inline-block';
-    }
+    if (savedCart.length > 0 || fromParam === 'checkout') document.getElementById('headerCheckoutLink').style.display = 'inline-block';
 
     const backBtn = document.getElementById('btnBackToCheckout');
     if (backBtn) {
-      if (fromParam === 'checkout' || (isOnboarding && savedCart.length > 0)) {
-        backBtn.href = 'checkout.html';
-        backBtn.innerHTML = '&larr; Volver a Finalizar Pedido';
-      } else {
-        backBtn.href = 'meal-prep.html';
-        backBtn.innerHTML = '&larr; Volver al Menú';
-      }
+      if (fromParam === 'checkout' || (isOnboarding && savedCart.length > 0)) { backBtn.href = 'checkout.html'; backBtn.innerHTML = '&larr; Volver a Finalizar Pedido'; }
+      else { backBtn.href = 'meal-prep.html'; backBtn.innerHTML = '&larr; Volver al Menú'; }
     }
 
     function setProfManualMapSearchEnabled(enabled) {
@@ -954,25 +530,19 @@
       if (map) setTimeout(() => map.invalidateSize(), 60);
     }
 
-    function toggleProfFactura() {
-      const active = document.getElementById('profRequiereFactura').checked;
-      document.getElementById('profFacturaFields').classList.toggle('visible', active);
-    }
+    function toggleProfFactura() { document.getElementById('profFacturaFields').classList.toggle('visible', document.getElementById('profRequiereFactura').checked); }
 
     function onProfTipoCedulaChange() {
       const tipo = document.getElementById('profTipoCedula').value;
       const input = document.getElementById('profNumeroCedula');
       const label = document.getElementById('profCedulaLabel');
       const hint = document.getElementById('profCedulaHint');
-
       if (tipo === 'JURIDICA') {
-        input.maxLength = 10;
-        input.placeholder = 'Ej: 3101123456 (sin guiones)';
+        input.maxLength = 10; input.placeholder = 'Ej: 3101123456 (sin guiones)';
         label.textContent = 'Número de Cédula Jurídica (10 dígitos) *';
         hint.textContent = 'Ingresa exactamente 10 números, sin espacios ni guiones.';
       } else {
-        input.maxLength = 9;
-        input.placeholder = 'Ej: 101110222 (sin guiones)';
+        input.maxLength = 9; input.placeholder = 'Ej: 101110222 (sin guiones)';
         label.textContent = 'Número de Cédula Física (9 dígitos) *';
         hint.textContent = 'Ingresa exactamente 9 números, sin espacios ni guiones.';
         if (input.value.length > 9) input.value = input.value.slice(0, 9);
@@ -987,27 +557,13 @@
     function switchTab(tabName) {
       document.querySelectorAll('.sidebar-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tabName));
       document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.toggle('active', panel.id === `panel-${tabName}`));
-      if (tabName === 'info' && map) {
-        setTimeout(() => {
-          map.invalidateSize();
-          if (currentLat !== null && currentLng !== null) map.setView([currentLat, currentLng], 16);
-        }, 120);
-      }
+      if (tabName === 'info' && map) setTimeout(() => { map.invalidateSize(); if (currentLat !== null && currentLng !== null) map.setView([currentLat, currentLng], 16); }, 120);
     }
 
-    function showLoading(msg = "Cargando tu perfil...") {
-      document.getElementById('loadingText').textContent = msg;
-      document.getElementById('loadingOverlay').classList.add('active');
-    }
+    function showLoading(msg = "Cargando tu perfil...") { document.getElementById('loadingText').textContent = msg; document.getElementById('loadingOverlay').classList.add('active'); }
     function hideLoading() { document.getElementById('loadingOverlay').classList.remove('active'); }
-    function showMsg(type, text) {
-      const el = document.getElementById('profStatusMsg');
-      if (el) { el.className = `status-msg ${type}`; el.textContent = text; }
-    }
-    function showAuthMsg(type, text) {
-      const el = document.getElementById('profOtpStatusMsg');
-      if (el) { el.className = `status-msg ${type}`; el.textContent = text; }
-    }
+    function showMsg(type, text) { const el = document.getElementById('profStatusMsg'); if (el) { el.className = `status-msg ${type}`; el.textContent = text; } }
+    function showAuthMsg(type, text) { const el = document.getElementById('profOtpStatusMsg'); if (el) { el.className = `status-msg ${type}`; el.textContent = text; } }
 
     function formatFechaCR(raw) {
       if (!raw) return 'Sin fecha';
@@ -1032,15 +588,9 @@
       try {
         const res = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: 'requestOTP', telefono, email }) });
         const data = await res.json();
-        if (data.status === 'need_email') {
-          document.getElementById('profNewUserEmailSection').style.display = 'block';
-          showAuthMsg('info', 'Ingresa tu correo electrónico en el campo superior para enviarte el código.');
-        } else if (data.status === 'success') {
-          document.getElementById('profOtpVerifySection').style.display = 'block';
-          showAuthMsg('success', data.message);
-        } else {
-          showAuthMsg('error', data.message || 'No se pudo enviar el código.');
-        }
+        if (data.status === 'need_email') { document.getElementById('profNewUserEmailSection').style.display = 'block'; showAuthMsg('info', 'Ingresa tu correo electrónico en el campo superior para enviarte el código.'); }
+        else if (data.status === 'success') { document.getElementById('profOtpVerifySection').style.display = 'block'; showAuthMsg('success', data.message); }
+        else showAuthMsg('error', data.message || 'No se pudo enviar el código.');
       } catch (e) { showAuthMsg('error', 'Error de conexión. Intenta nuevamente.'); }
     }
 
@@ -1054,48 +604,26 @@
         const res = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: 'verifyOTP', telefono, otp, email }) });
         const data = await res.json();
         hideLoading();
-        if (data.status === 'success') {
-          token = data.token;
-          localStorage.setItem('ikigai_token', data.token);
-          await initProfile();
-        } else { showAuthMsg('error', data.message || 'Código inválido.'); }
+        if (data.status === 'success') { token = data.token; localStorage.setItem('ikigai_token', data.token); await initProfile(); }
+        else showAuthMsg('error', data.message || 'Código inválido.');
       } catch (e) { hideLoading(); showAuthMsg('error', 'Error al verificar el código.'); }
     }
 
     async function initProfile() {
-      if (!token) {
-        document.getElementById('profileAuthView').style.display = 'block';
-        document.getElementById('profileMainContent').style.display = 'none';
-        return;
-      }
-
-      document.getElementById('profileAuthView').style.display = 'none';
-      document.getElementById('profileMainContent').style.display = 'block';
+      if (!token) { document.getElementById('profileAuthView').style.display = 'block'; document.getElementById('profileMainContent').style.display = 'none'; return; }
+      document.getElementById('profileAuthView').style.display = 'none'; document.getElementById('profileMainContent').style.display = 'block';
       if (isOnboarding) document.getElementById('onboardingBanner').style.display = 'block';
 
       showLoading("Cargando tu información...");
       initMap();
-
       try {
         const zRes = await fetch(`${API_URL}?action=getDeliveryZones`);
         const zData = await zRes.json();
-        if (zData.status === 'success') {
-          zones = zData.zones || [];
-          populateProvincias();
-        }
-
+        if (zData.status === 'success') { zones = zData.zones || []; populateProvincias(); }
         const res = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: 'getProfile', token }) });
         const data = await res.json();
-        if (data.status === 'success' && data.profile) {
-          fillProfile(data.profile);
-          ordersCache = data.orders || [];
-          renderOrders(ordersCache);
-        } else {
-          localStorage.removeItem('ikigai_token');
-          token = '';
-          document.getElementById('profileAuthView').style.display = 'block';
-          document.getElementById('profileMainContent').style.display = 'none';
-        }
+        if (data.status === 'success' && data.profile) { fillProfile(data.profile); ordersCache = data.orders || []; renderOrders(ordersCache); }
+        else { localStorage.removeItem('ikigai_token'); token = ''; document.getElementById('profileAuthView').style.display = 'block'; document.getElementById('profileMainContent').style.display = 'none'; }
       } catch (e) { showMsg('error', 'Error al cargar tu información.'); }
       hideLoading();
       setTimeout(() => { if (map) map.invalidateSize(); openMapChoiceOverlay(); }, 150);
@@ -1122,7 +650,7 @@
           const a = data.address;
           const parts = [a.road || a.neighbourhood || a.suburb || '', a.city_district || a.town || a.village || a.city || a.county || '', a.state || ''].filter(Boolean);
           lastMapAddress = parts.length > 0 ? parts.join(', ') : (data.display_name || '');
-        } else { lastMapAddress = 'Dirección no disponible para este punto'; }
+        } else lastMapAddress = 'Dirección no disponible para este punto';
       } catch (e) { lastMapAddress = 'No se pudo consultar la dirección del mapa'; }
       updateLocationSummary();
       if (previewEl && !document.getElementById('profMapOverlay').classList.contains('hidden')) {
@@ -1132,14 +660,12 @@
 
     function updateLocationSummary() {
       const labelEl = document.getElementById('profCoordLabel');
-      if (currentLat !== null && currentLng !== null) {
-        labelEl.innerHTML = `<strong>✓ Ubicación fijada en el mapa:</strong> ${currentLat.toFixed(5)}, ${currentLng.toFixed(5)}` + (lastMapAddress ? `<br><span style="color:#cfd5dc;">${lastMapAddress}</span>` : '');
-      } else { labelEl.innerHTML = `<strong>Sin punto en el mapa (opcional).</strong> Si lo prefieres, te asistimos por WhatsApp.`; }
+      if (currentLat !== null && currentLng !== null) labelEl.innerHTML = `<strong>✓ Ubicación fijada en el mapa:</strong> ${currentLat.toFixed(5)}, ${currentLng.toFixed(5)}` + (lastMapAddress ? `<br><span style="color:#cfd5dc;">${lastMapAddress}</span>` : '');
+      else labelEl.innerHTML = `<strong>Sin punto en el mapa (opcional).</strong> Si lo prefieres, te asistimos por WhatsApp.`;
     }
 
     function openMapChoiceOverlay() {
       setProfManualMapSearchEnabled(false);
-
       const overlay = document.getElementById('profMapOverlay');
       const titleEl = document.getElementById('overlayTitle');
       const descEl = document.getElementById('overlayDesc');
@@ -1147,21 +673,14 @@
       const keepBtn = document.getElementById('btnKeepLocation');
       const gpsBtn = document.getElementById('btnUseGps');
       if (currentLat !== null && currentLng !== null) {
-        titleEl.textContent = 'Tu ubicación guardada';
-        descEl.textContent = 'Confirma si este punto sigue siendo correcto o elige cómo actualizarlo:';
-        previewEl.style.display = 'block';
-        previewEl.innerHTML = `<strong>Punto actual en el mapa</strong>${lastMapAddress || 'Consultando dirección del mapa...'}<br><span style="color:var(--text-muted); font-size:0.75rem;">Coords: ${currentLat.toFixed(5)}, ${currentLng.toFixed(5)}</span>`;
-        keepBtn.style.display = 'inline-flex';
-        keepBtn.textContent = '✓ Conservar Ubicación Guardada';
-        gpsBtn.className = 'btn-outline';
-        gpsBtn.textContent = '📍 Actualizar con mi Ubicación Actual';
+        titleEl.textContent = 'Tu ubicación guardada'; descEl.textContent = 'Confirma si este punto sigue siendo correcto o elige cómo actualizarlo:';
+        previewEl.style.display = 'block'; previewEl.innerHTML = `<strong>Punto actual en el mapa</strong>${lastMapAddress || 'Consultando dirección del mapa...'}<br><span style="color:var(--text-muted); font-size:0.75rem;">Coords: ${currentLat.toFixed(5)}, ${currentLng.toFixed(5)}</span>`;
+        keepBtn.style.display = 'inline-flex'; keepBtn.textContent = '✓ Conservar Ubicación Guardada';
+        gpsBtn.className = 'btn-outline'; gpsBtn.textContent = '📍 Actualizar con mi Ubicación Actual';
       } else {
-        titleEl.textContent = '¿Cómo prefieres indicar tu ubicación?';
-        descEl.textContent = 'Este paso es opcional. Puedes usar tu ubicación actual, buscar manualmente o continuar sin marcar el mapa.';
-        previewEl.style.display = 'none';
-        keepBtn.style.display = 'none';
-        gpsBtn.className = 'btn-gold';
-        gpsBtn.textContent = '📍 Usar mi Ubicación Actual';
+        titleEl.textContent = '¿Cómo prefieres indicar tu ubicación?'; descEl.textContent = 'Este paso es opcional. Puedes usar tu ubicación actual, buscar manualmente o continuar sin marcar el mapa.';
+        previewEl.style.display = 'none'; keepBtn.style.display = 'none';
+        gpsBtn.className = 'btn-gold'; gpsBtn.textContent = '📍 Usar mi Ubicación Actual';
       }
       overlay.classList.remove('hidden');
     }
@@ -1177,24 +696,15 @@
     function dismissProfMapOverlay(enableManualSearch = false) {
       document.getElementById('profMapOverlay').classList.add('hidden');
       setProfManualMapSearchEnabled(enableManualSearch);
-      if (enableManualSearch) {
-        setTimeout(() => document.getElementById('profMapSearch').focus(), 100);
-      }
+      if (enableManualSearch) setTimeout(() => document.getElementById('profMapSearch').focus(), 100);
     }
 
     function useGpsOnProfile() {
       setProfManualMapSearchEnabled(false);
-      if (!navigator.geolocation) {
-        alert("Tu navegador no soporta geolocalización. Usa la búsqueda manual.");
-        dismissProfMapOverlay(true);
-        return;
-      }
+      if (!navigator.geolocation) { alert("Tu navegador no soporta geolocalización. Usa la búsqueda manual."); dismissProfMapOverlay(true); return; }
       navigator.geolocation.getCurrentPosition(
         (pos) => setMapPos(pos.coords.latitude, pos.coords.longitude, 17, true),
-        () => {
-          alert("No pudimos obtener tu ubicación actual. Busca manualmente en el mapa.");
-          dismissProfMapOverlay(true);
-        },
+        () => { alert("No pudimos obtener tu ubicación actual. Busca manualmente en el mapa."); dismissProfMapOverlay(true); },
         { enableHighAccuracy: true, timeout: 10000 }
       );
     }
@@ -1216,25 +726,10 @@
       alert("No encontramos ese lugar exacto. Mueve el pin manualmente en el mapa.");
     }
 
-    function populateProvincias() {
-      const provs = [...new Set(zones.map(z => z.provincia))];
-      document.getElementById('profProvincia').innerHTML = `<option value="">Selecciona provincia...</option>` + provs.map(p => `<option value="${p}">${p}</option>`).join('');
-    }
-    function onProvinciaChange() {
-      const prov = document.getElementById('profProvincia').value;
-      const cants = [...new Set(zones.filter(z => z.provincia === prov).map(z => z.canton))];
-      document.getElementById('profCanton').innerHTML = `<option value="">Selecciona cantón...</option>` + cants.map(c => `<option value="${c}">${c}</option>`).join('');
-      document.getElementById('profDistrito').innerHTML = `<option value="">Selecciona distrito...</option>`;
-    }
-    function onCantonChange() {
-      const prov = document.getElementById('profProvincia').value;
-      const cant = document.getElementById('profCanton').value;
-      const dists = zones.filter(z => z.provincia === prov && z.canton === cant).map(z => z.distrito || cant);
-      document.getElementById('profDistrito').innerHTML = `<option value="">Selecciona distrito...</option>` + dists.map(d => `<option value="${d}">${d}</option>`).join('');
-    }
-    function toggleCondominio() {
-      document.getElementById('profCondominioGroup').style.display = document.getElementById('profEsCondominio').checked ? 'block' : 'none';
-    }
+    function populateProvincias() { const provs = [...new Set(zones.map(z => z.provincia))]; document.getElementById('profProvincia').innerHTML = `<option value="">Selecciona provincia...</option>` + provs.map(p => `<option value="${p}">${p}</option>`).join(''); }
+    function onProvinciaChange() { const prov = document.getElementById('profProvincia').value; const cants = [...new Set(zones.filter(z => z.provincia === prov).map(z => z.canton))]; document.getElementById('profCanton').innerHTML = `<option value="">Selecciona cantón...</option>` + cants.map(c => `<option value="${c}">${c}</option>`).join(''); document.getElementById('profDistrito').innerHTML = `<option value="">Selecciona distrito...</option>`; }
+    function onCantonChange() { const prov = document.getElementById('profProvincia').value; const cant = document.getElementById('profCanton').value; const dists = zones.filter(z => z.provincia === prov && z.canton === cant).map(z => z.distrito || cant); document.getElementById('profDistrito').innerHTML = `<option value="">Selecciona distrito...</option>` + dists.map(d => `<option value="${d}">${d}</option>`).join(''); }
+    function toggleCondominio() { document.getElementById('profCondominioGroup').style.display = document.getElementById('profEsCondominio').checked ? 'block' : 'none'; }
 
     function fillProfile(p) {
       const fullName = [p.nombre, p.apellidos].filter(Boolean).join(' ');
@@ -1244,25 +739,11 @@
       document.getElementById('profTelefono').value = p.telefono || '';
       document.getElementById('profEmail').value = p.email || '';
       document.getElementById('profModalidadDefault').value = p.modalidadDefault || 'DELIVERY';
-      if (p.provincia) {
-        document.getElementById('profProvincia').value = p.provincia;
-        onProvinciaChange();
-        if (p.canton) {
-          document.getElementById('profCanton').value = p.canton;
-          onCantonChange();
-          if (p.distrito) document.getElementById('profDistrito').value = p.distrito;
-        }
-      }
-      document.getElementById('profEsCondominio').checked = !!p.esCondominio;
-      toggleCondominio();
+      if (p.provincia) { document.getElementById('profProvincia').value = p.provincia; onProvinciaChange(); if (p.canton) { document.getElementById('profCanton').value = p.canton; onCantonChange(); if (p.distrito) document.getElementById('profDistrito').value = p.distrito; } }
+      document.getElementById('profEsCondominio').checked = !!p.esCondominio; toggleCondominio();
       document.getElementById('profCondominioCasa').value = p.condominioCasa || '';
       document.getElementById('profSenas').value = p.senas || '';
-      if (p.mapsUrl) {
-        document.getElementById('profMapsUrl').value = p.mapsUrl;
-        const m = p.mapsUrl.match(/q=(-?\d+\.\d+),(-?\d+\.\d+)/);
-        if (m) setMapPos(parseFloat(m[1]), parseFloat(m[2]), 16, false);
-      } else { updateLocationSummary(); }
-
+      if (p.mapsUrl) { document.getElementById('profMapsUrl').value = p.mapsUrl; const m = p.mapsUrl.match(/q=(-?\d+\.\d+),(-?\d+\.\d+)/); if (m) setMapPos(parseFloat(m[1]), parseFloat(m[2]), 16, false); } else updateLocationSummary();
       const reqFactura = !!p.requiereFactura;
       document.getElementById('profRequiereFactura').checked = reqFactura;
       document.getElementById('profTipoCedula').value = (p.tipoCedula === 'JURIDICA') ? 'JURIDICA' : 'FISICA';
@@ -1281,7 +762,13 @@
       }
       container.innerHTML = orders.map((o, idx) => {
         const st = formatOrderStatus(o.estadoPago);
-        return `<div class="order-row-card" onclick="openOrderModal(${idx})"><div class="order-id-cell"><strong>${o.id}</strong><span>Ver detalle &rarr;</span></div><div class="order-date-cell">${formatFechaCR(o.fecha)}</div><div class="order-total-cell">${Number(o.total || 0).toLocaleString('es-CR')}</div><div class="order-status-cell"><span class="status-badge ${st.cls}">${st.label}</span></div></div>`;
+        const deliveryInfo = o.fechaEntregaISO ? `Entrega: ${o.fechaEntregaISO}` : (o.diaEntrega || '');
+        return `<div class="order-row-card" onclick="openOrderModal(${idx})">
+          <div class="order-id-cell"><strong>${o.id}</strong><span>Ver detalle &rarr;</span></div>
+          <div class="order-date-cell">${formatFechaCR(o.fecha)}<small>${deliveryInfo}</small></div>
+          <div class="order-total-cell">${Number(o.total || 0).toLocaleString('es-CR')}</div>
+          <div class="order-status-cell"><span class="status-badge ${st.cls}">${st.label}</span></div>
+        </div>`;
       }).join('');
     }
 
@@ -1289,11 +776,14 @@
       const o = ordersCache[idx];
       if (!o) return;
       const st = formatOrderStatus(o.estadoPago);
+      const entregaModal = o.fechaEntregaLegible
+        ? `${o.fechaEntregaLegible}${o.fechaEntregaISO ? ' (' + o.fechaEntregaISO + ')' : ''}`
+        : (o.diaEntrega || 'Por confirmar');
       document.getElementById('modalOrderId').textContent = o.id;
       document.getElementById('modalOrderDate').textContent = formatFechaCR(o.fecha);
       document.getElementById('modalOrderStatus').innerHTML = `<span class="status-badge ${st.cls}">${st.label}</span>`;
       document.getElementById('modalOrderModality').textContent = o.modalidad === 'RETIRO_LABORATORIO' ? 'Retiro en Ikigai' : 'Envío a Domicilio';
-      document.getElementById('modalOrderDeliveryDay').textContent = o.diaEntrega || 'Por confirmar';
+      document.getElementById('modalOrderDeliveryDay').textContent = entregaModal;
       document.getElementById('modalOrderTotal').textContent = `${Number(o.total || 0).toLocaleString('es-CR')} colones`;
       const rawItems = String(o.detalle || '').split('|').map(s => s.trim()).filter(Boolean);
       document.getElementById('modalOrderItems').innerHTML = rawItems.length ? rawItems.map(line => `<div class="modal-dish-row">${line}</div>`).join('') : `<div class="modal-dish-row">Sin detalle disponible</div>`;
@@ -1317,27 +807,18 @@
         if (!emailFactura || !emailFactura.includes('@')) { showMsg('error', 'Ingresa un correo electrónico válido para la factura electrónica.'); return; }
         if (emailFactura !== emailFacturaConfirm) { showMsg('error', 'Los correos electrónicos de facturación no coinciden. Verifícalos por favor.'); return; }
       }
-
       const profile = {
-        nombre: document.getElementById('profNombre').value.trim(),
-        apellidos: document.getElementById('profApellidos').value.trim(),
-        telefono: document.getElementById('profTelefono').value.trim(),
-        email: document.getElementById('profEmail').value.trim(),
-        modalidadDefault: document.getElementById('profModalidadDefault').value,
-        provincia: document.getElementById('profProvincia').value,
-        canton: document.getElementById('profCanton').value,
-        distrito: document.getElementById('profDistrito').value,
-        esCondominio: document.getElementById('profEsCondominio').checked,
-        condominioCasa: document.getElementById('profCondominioCasa').value.trim(),
-        senas: document.getElementById('profSenas').value.trim(),
-        mapsUrl: document.getElementById('profMapsUrl').value.trim(),
+        nombre: document.getElementById('profNombre').value.trim(), apellidos: document.getElementById('profApellidos').value.trim(),
+        telefono: document.getElementById('profTelefono').value.trim(), email: document.getElementById('profEmail').value.trim(),
+        modalidadDefault: document.getElementById('profModalidadDefault').value, provincia: document.getElementById('profProvincia').value,
+        canton: document.getElementById('profCanton').value, distrito: document.getElementById('profDistrito').value,
+        esCondominio: document.getElementById('profEsCondominio').checked, condominioCasa: document.getElementById('profCondominioCasa').value.trim(),
+        senas: document.getElementById('profSenas').value.trim(), mapsUrl: document.getElementById('profMapsUrl').value.trim(),
         requiereFactura, tipoCedula, numeroCedula, emailFactura
       };
-
       if (!profile.nombre || !profile.apellidos || !profile.telefono || !profile.email) { showMsg('error', 'Por favor completa tu nombre, apellidos, teléfono y correo electrónico.'); return; }
       if (profile.modalidadDefault === 'DELIVERY' && (!profile.provincia || !profile.canton || !profile.senas)) { showMsg('error', 'Por favor completa provincia, cantón y señas exactas para envío a domicilio.'); return; }
       if (profile.esCondominio && !profile.condominioCasa) { showMsg('error', 'Indica el nombre del condominio y número de casa o apartamento.'); return; }
-
       showLoading("Guardando tus datos...");
       try {
         const res = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: 'updateProfile', token, profile }) });
@@ -1346,15 +827,15 @@
         if (data.status === 'success') {
           document.getElementById('sidebarUserName').textContent = `${profile.nombre} ${profile.apellidos}`.trim();
           showMsg('success', '¡Tus cambios fueron guardados correctamente!');
-          if (isOnboarding || (fromParam === 'checkout' && savedCart.length > 0)) { setTimeout(() => { window.location.href = 'checkout.html'; }, 900); }
-        } else { showMsg('error', data.message || 'No se pudieron guardar los datos.'); }
+          if (isOnboarding || (fromParam === 'checkout' && savedCart.length > 0)) setTimeout(() => { window.location.href = 'checkout.html'; }, 900);
+        } else showMsg('error', data.message || 'No se pudieron guardar los datos.');
       } catch (e) { hideLoading(); showMsg('error', 'Error de conexión al guardar.'); }
     }
 
     function logoutProfile() {
       const currentTok = localStorage.getItem('ikigai_token');
       localStorage.removeItem('ikigai_token');
-      if (currentTok) { fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: 'logout', token: currentTok }) }).catch(() => {}); }
+      if (currentTok) fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: 'logout', token: currentTok }) }).catch(() => {});
       window.location.href = 'meal-prep.html';
     }
 
