@@ -374,7 +374,6 @@
     .guest-banner-text strong { color: var(--accent-gold); font-size: 0.86rem; display: block; }
     .guest-banner-text span { color: var(--text-muted); font-size: 0.79rem; }
 
-    /* TARJETA RESUMEN COMPACTA / EXPANSIBLE (PARA SESIÓN INICIADA) */
     .prefilled-accordion-card {
       background: var(--surface-card);
       border: 1px solid rgba(197, 160, 89, 0.38);
@@ -418,9 +417,7 @@
       padding: 0.7rem 0.9rem;
       min-width: 0;
     }
-    .prefilled-item.full {
-      grid-column: 1 / -1;
-    }
+    .prefilled-item.full { grid-column: 1 / -1; }
     .prefilled-item small {
       display: block;
       font-size: 0.68rem;
@@ -450,10 +447,7 @@
       gap: 0.45rem;
       transition: all 0.2s;
     }
-    .btn-toggle-details:hover {
-      background: var(--accent-gold);
-      color: #070809;
-    }
+    .btn-toggle-details:hover { background: var(--accent-gold); color: #070809; }
 
     .modality-tabs {
       display: grid;
@@ -503,12 +497,7 @@
       border: 1px solid var(--border-subtle);
       margin-top: 0.6rem;
     }
-    #checkoutMap {
-      width: 100%;
-      height: 310px;
-      background: #0b0e11;
-      z-index: 1;
-    }
+    #checkoutMap { width: 100%; height: 310px; background: #0b0e11; z-index: 1; }
     .map-choice-overlay {
       position: absolute;
       inset: 0;
@@ -556,14 +545,8 @@
       margin-bottom: 0.2rem;
     }
     .map-choice-actions { display: flex; flex-direction: column; gap: 0.55rem; }
-    .map-search-bar {
-      display: none;
-      gap: 0.5rem;
-      margin-bottom: 0.55rem;
-    }
-    .map-search-bar.enabled {
-      display: flex;
-    }
+    .map-search-bar { display: none; gap: 0.5rem; margin-bottom: 0.55rem; }
+    .map-search-bar.enabled { display: flex; }
     .saved-location-summary {
       background: #0b0e11;
       border: 1px solid var(--border-subtle);
@@ -650,7 +633,6 @@
     .status-msg.success { display: block; background: rgba(95, 179, 123, 0.12); color: var(--success); border: 1px solid rgba(95, 179, 123, 0.35); }
     .status-msg.info { display: block; background: rgba(197, 160, 89, 0.12); color: #e8cfa0; border: 1px solid rgba(197, 160, 89, 0.35); }
 
-    /* TARJETA DE CONFIRMACIÓN & MÉTODOS DE PAGO RESPONSIVOS */
     .confirmation-card {
       max-width: 720px;
       margin: 2rem auto 0;
@@ -720,10 +702,7 @@
       min-width: 0;
     }
     .copy-row:last-child { margin-bottom: 0; }
-    .copy-info {
-      min-width: 0;
-      flex: 1 1 auto;
-    }
+    .copy-info { min-width: 0; flex: 1 1 auto; }
     .copy-label {
       display: block;
       font-size: 0.72rem;
@@ -775,18 +754,8 @@
       padding-bottom: 2.8rem;
       border-bottom: 1px solid var(--border-subtle);
     }
-    .footer-brand-logo {
-      height: 44px;
-      width: auto;
-      display: block;
-      margin-bottom: 1rem;
-    }
-    .footer-tagline {
-      color: var(--text-muted);
-      font-size: 0.85rem;
-      line-height: 1.65;
-      max-width: 300px;
-    }
+    .footer-brand-logo { height: 44px; width: auto; display: block; margin-bottom: 1rem; }
+    .footer-tagline { color: var(--text-muted); font-size: 0.85rem; line-height: 1.65; max-width: 300px; }
     .footer-heading {
       font-size: 0.72rem;
       text-transform: uppercase;
@@ -795,18 +764,8 @@
       margin-bottom: 1rem;
       font-weight: 600;
     }
-    .footer-links {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-    }
-    .footer-links a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.86rem;
-      transition: color 0.2s;
-    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+    .footer-links a { color: var(--text-muted); text-decoration: none; font-size: 0.86rem; transition: color 0.2s; }
     .footer-links a:hover { color: var(--text-primary); }
     .footer-socials { display: flex; gap: 0.75rem; margin-top: 1.1rem; }
     .social-link {
@@ -843,28 +802,17 @@
       .modality-tabs { grid-template-columns: 1fr; }
       .prefilled-summary-grid { grid-template-columns: 1fr; }
     }
-
     @media (max-width: 820px) {
       .footer-inner { grid-template-columns: 1fr; gap: 2.2rem; }
       .footer-bottom { flex-direction: column; text-align: center; }
     }
-
     @media (max-width: 560px) {
       .container { padding: 0 1rem; }
       .card { padding: 1.35rem 1.15rem; }
       .confirmation-card { padding: 1.8rem 1.15rem; }
       .payment-box { padding: 1.15rem 1rem; }
-      .copy-row {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0.6rem;
-        padding: 0.75rem 0.85rem;
-      }
-      .btn-copy {
-        width: 100%;
-        text-align: center;
-        padding: 0.55rem 0.85rem;
-      }
+      .copy-row { flex-direction: column; align-items: stretch; gap: 0.6rem; padding: 0.75rem 0.85rem; }
+      .btn-copy { width: 100%; text-align: center; padding: 0.55rem 0.85rem; }
     }
   </style>
 </head>
@@ -893,7 +841,6 @@
 
     <div class="checkout-grid" id="checkoutMainView">
       <div>
-        <!-- 1. INICIO DE SESIÓN O INVITADO (GATE INICIAL CUANDO NO HAY SESIÓN) -->
         <section class="card" id="step1AuthCard">
           <h2 class="card-title" id="step1Title">1. Inicia sesión o regístrate</h2>
           <p class="card-subtitle" id="step1Subtitle">
@@ -958,7 +905,6 @@
           </div>
         </section>
 
-        <!-- TARJETA COMPACTA EXPANSIBLE (SOLO CUANDO HAY SESIÓN INICIADA CON DATOS CARGADOS) -->
         <section class="prefilled-accordion-card" id="prefilledSummaryCard" style="display: none;">
           <div class="prefilled-header">
             <div class="prefilled-header-title">
@@ -986,7 +932,6 @@
           </div>
         </section>
 
-        <!-- SECCIONES 2, 3 Y 4 -->
         <div id="checkoutDetailsSections" style="display: none;">
           <div class="guest-banner" id="guestBanner" style="display: none;">
             <div class="guest-banner-text">
@@ -996,7 +941,6 @@
             <button type="button" class="btn-outline" onclick="switchBackToAuthChoice()">Iniciar sesión / Registrarme</button>
           </div>
 
-          <!-- 2. DATOS DE CONTACTO -->
           <section class="card">
             <h2 class="card-title">2. Tus datos de contacto</h2>
             <p class="card-subtitle">Utilizaremos esta información para confirmar tu orden y coordinar la entrega.</p>
@@ -1021,7 +965,6 @@
             </div>
           </section>
 
-          <!-- 3. MODALIDAD Y DIRECCIÓN DE ENTREGA -->
           <section class="card">
             <h2 class="card-title">3. Modalidad y dirección de entrega</h2>
             <p class="card-subtitle" id="deliveryWindowHint">Cargando próxima ventana de entrega...</p>
@@ -1117,7 +1060,6 @@
             </div>
           </section>
 
-          <!-- 4. FACTURACIÓN ELECTRÓNICA -->
           <section class="card">
             <h2 class="card-title">4. Facturación Electrónica</h2>
             <p class="card-subtitle">Activa esta opción únicamente si requieres comprobante electrónico para Hacienda.</p>
@@ -1161,7 +1103,6 @@
         </div>
       </div>
 
-      <!-- RESUMEN -->
       <aside class="card" style="position: sticky; top: 96px;">
         <h2 class="card-title">Resumen de Orden</h2>
         <div id="summaryItemsContainer"></div>
@@ -1202,7 +1143,6 @@
       </aside>
     </div>
 
-    <!-- CONFIRMACIÓN -->
     <section class="card confirmation-card" id="confirmationView" style="display: none;">
       <span class="confirmation-badge">✓ Orden Registrada · Pendiente de Pago</span>
       <h2 style="font-family: var(--font-display); font-size: 2.4rem; font-weight: 400; margin-bottom: 0.5rem;">
@@ -1297,7 +1237,7 @@
         </ul>
         <div class="footer-socials">
           <a href="https://www.instagram.com/ikilabgastro/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
-            <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.9.3 2.4.5.6.2 1.1.5 1.6 1 .5.5.8 1 1 1.6.2.5.4 1.2.5 2.4.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.9-.5 2.4-.2.6-.5 1.1-1 1.6-.5.5-1 .8-1.6 1-.5.2-1.2.4-2.4.5-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.9-.3-2.4-.5-.6-.2-1.1-.5-1.6-1-.5-.5-.8-1-1-1.6-.2-.5-.4-1.2-.5-2.4-.1-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c.1-1.2.3-1.9.5-2.4.2-.6.5-1.1 1-1.6.5-.5 1-.8 1.6-1 .5-.2 1.2-.4 2.4-.5 1.3-.1 1.7-.1 4.9-.1m0-2.2C8.7 0 8.3 0 7 .1 5.7.2 4.8.4 4 .7c-.8.3-1.5.7-2.2 1.4C1.1 2.8.7 3.5.4 4.3.1 5.1-.1 6-.1 7.3-.2 8.6-.2 9-.2 12s0 3.4.1 4.7c.1 1.3.3 2.2.6 3 .3.8.7 1.5 1.4 2.2.7.7 1.4 1.1 2.2 1.4.8.3 1.7.5 3 .6 1.3.1 1.7.1 4.9.1s3.6 0 4.9-.1c1.3-.1 2.2-.3 3-.6.8-.3 1.5-.7 2.2-1.4.7-.7 1.1-1.4 1.4-2.2.3-.8.5-1.7.6-3 .1-1.3.1-1.7.1-4.9s0-3.6-.1-4.9c-.1-1.3-.3-2.2-.6-3-.3-.8-.7-1.5-1.4-2.2-.7-.7-1.4-1.1-2.2-1.4-.8-.3-1.7-.5-3-.6C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.9.3 2.4.5.6.2 1.1.5 1.6 1 .5.5.8 1 1 1.6.2.5.4 1.2.5 2.4.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.9-.5 2.4-.2.6-.5 1.1-1 1.6-.5.5-1 .8-1.6 1-.5.2-1.2.4-2.4.5-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.9-.3-2.4-.5-.6-.2-1.1-.5-1.6-1-.5-.5-.8-1-1-1.6-.2-.5-.4-1.2-.5-2.4-.1-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c-.1-1.2.3-1.9.5-2.4.2-.6.5-1.1 1-1.6.5-.5 1-.8 1.6-1 .5-.2 1.2-.4 2.4-.5 1.3-.1 1.7-.1 4.9-.1m0-2.2C8.7 0 8.3 0 7 .1 5.7.2 4.8.4 4 .7c-.8.3-1.5.7-2.2 1.4C1.1 2.8.7 3.5.4 4.3.1 5.1-.1 6-.1 7.3-.2 8.6-.2 9-.2 12s0 3.4.1 4.7c.1 1.3.3 2.2.6 3 .3.8.7 1.5 1.4 2.2.7.7 1.4 1.1 2.2 1.4.8.3 1.7.5 3 .6 1.3.1 1.7.1 4.9.1s3.6 0 4.9-.1c1.3-.1 2.2-.3 3-.6.8-.3 1.5-.7 2.2-1.4.7-.7 1.1-1.4 1.4-2.2.3-.8.5-1.7.6-3 .1-1.3.1-1.7.1-4.9s0-3.6-.1-4.9c-.1-1.3-.3-2.2-.6-3-.3-.8-.7-1.5-1.4-2.2-.7-.7-1.4-1.1-2.2-1.4-.8-.3-1.7-.5-3-.6C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg>
           </a>
           <a href="https://www.facebook.com/profile.php?id=61572589943476" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook">
             <svg viewBox="0 0 24 24"><path d="M22.7 0H1.3C.6 0 0 .6 0 1.3v21.3c0 .8.6 1.4 1.3 1.4h11.5v-9.3H9.7v-3.6h3.1V8.4c0-3.1 1.9-4.8 4.7-4.8 1.3 0 2.5.1 2.8.1v3.3h-1.9c-1.5 0-1.8.7-1.8 1.8v2.3h3.6l-.5 3.6h-3.1V24h6.1c.7 0 1.3-.6 1.3-1.3V1.3C24 .6 23.4 0 22.7 0z"/></svg>
@@ -1336,13 +1276,19 @@
       document.getElementById('loadingText').textContent = msg;
       document.getElementById('loadingOverlay').classList.add('active');
     }
-    function hideLoading() {
-      document.getElementById('loadingOverlay').classList.remove('active');
-    }
+    function hideLoading() { document.getElementById('loadingOverlay').classList.remove('active'); }
     function showMsg(elId, type, text) {
       const el = document.getElementById(elId);
       el.className = `status-msg ${type}`;
       el.textContent = text;
+    }
+
+    function formatDeliveryLabel(win) {
+      if (!win) return '';
+      if (win.fechaLegible && win.fechaISO) {
+        return `${win.fechaLegible} (${win.fechaISO}) · ${win.horario || 'A partir de las 6:00 p.m.'}`;
+      }
+      return win.etiqueta || win.dia || '';
     }
 
     function setManualMapSearchEnabled(enabled) {
@@ -1362,8 +1308,7 @@
       const email = document.getElementById('chkEmail').value.trim();
 
       const fullName = [nombre, apellidos].filter(Boolean).join(' ') || 'Sin nombre';
-      document.getElementById('compactContactText').textContent =
-        [fullName, tel, email].filter(Boolean).join(' · ');
+      document.getElementById('compactContactText').textContent = [fullName, tel, email].filter(Boolean).join(' · ');
 
       if (modality === 'RETIRO_LABORATORIO') {
         document.getElementById('compactDeliveryText').textContent =
@@ -1373,15 +1318,12 @@
         const cant = document.getElementById('chkCanton').value;
         const dist = document.getElementById('chkDistrito').value;
         const senas = document.getElementById('chkSenas').value.trim();
-        const condo = document.getElementById('chkEsCondominio').checked
-          ? document.getElementById('chkCondominioCasa').value.trim()
-          : '';
+        const condo = document.getElementById('chkEsCondominio').checked ? document.getElementById('chkCondominioCasa').value.trim() : '';
         const locParts = [prov, cant, dist].filter(Boolean).join(', ');
         const extraParts = [condo, senas].filter(Boolean).join(' — ');
-        document.getElementById('compactDeliveryText').textContent =
-          locParts
-            ? `Envío a Domicilio: ${locParts}${extraParts ? ' · ' + extraParts : ''}`
-            : 'Envío a Domicilio · Falta seleccionar zona o señas';
+        document.getElementById('compactDeliveryText').textContent = locParts
+          ? `Envío a Domicilio: ${locParts}${extraParts ? ' · ' + extraParts : ''}`
+          : 'Envío a Domicilio · Falta seleccionar zona o señas';
       }
 
       const reqFact = document.getElementById('chkRequiereFactura').checked;
@@ -1389,8 +1331,7 @@
         const tipo = document.getElementById('chkTipoCedula').value === 'JURIDICA' ? 'Jurídica' : 'Física';
         const ced = document.getElementById('chkNumeroCedula').value.trim();
         const emFact = document.getElementById('chkEmailFactura').value.trim();
-        document.getElementById('compactBillingText').textContent =
-          `Sí · Cédula ${tipo} ${ced || ''} ${emFact ? '(' + emFact + ')' : ''}`.trim();
+        document.getElementById('compactBillingText').textContent = `Sí · Cédula ${tipo} ${ced || ''} ${emFact ? '(' + emFact + ')' : ''}`.trim();
       } else {
         document.getElementById('compactBillingText').textContent = 'No solicitada';
       }
@@ -1408,9 +1349,7 @@
         const cant = document.getElementById('chkCanton').value;
         const senas = document.getElementById('chkSenas').value.trim();
         if (!prov || !cant || !senas || shippingBlockedReason) return false;
-        if (document.getElementById('chkEsCondominio').checked && !document.getElementById('chkCondominioCasa').value.trim()) {
-          return false;
-        }
+        if (document.getElementById('chkEsCondominio').checked && !document.getElementById('chkCondominioCasa').value.trim()) return false;
       }
       return true;
     }
@@ -1419,21 +1358,14 @@
       formExpanded = typeof forceExpand === 'boolean' ? forceExpand : !formExpanded;
       const detailsEl = document.getElementById('checkoutDetailsSections');
       const btn = document.getElementById('btnToggleFormDetails');
-
       detailsEl.style.display = formExpanded ? 'block' : 'none';
-      if (btn) {
-        btn.innerHTML = formExpanded
-          ? 'Ocultar formulario detallado &#9652;'
-          : 'Revisar / Editar datos de esta orden &#9662;';
-      }
-
+      if (btn) btn.innerHTML = formExpanded ? 'Ocultar formulario detallado &#9652;' : 'Revisar / Editar datos de esta orden &#9662;';
       if (formExpanded) {
         initMap();
         setTimeout(() => {
           if (map) map.invalidateSize();
-          if (currentLat === null && currentLng === null) {
-            openMapChoiceOverlay();
-          } else {
+          if (currentLat === null && currentLng === null) openMapChoiceOverlay();
+          else {
             document.getElementById('mapChoiceOverlay').classList.add('hidden');
             setManualMapSearchEnabled(false);
           }
@@ -1459,16 +1391,12 @@
         detailsEl.style.display = 'block';
         formExpanded = true;
         initMap();
-        setTimeout(() => {
-          if (map) map.invalidateSize();
-          openMapChoiceOverlay();
-        }, 120);
+        setTimeout(() => { if (map) map.invalidateSize(); openMapChoiceOverlay(); }, 120);
       } else {
         if (guestBanner) guestBanner.style.display = 'none';
         refreshCompactSummary();
         if (prefilledCard) prefilledCard.style.display = 'block';
-        const shouldCollapse = isAuthenticatedFormComplete();
-        toggleExpandedForm(!shouldCollapse);
+        toggleExpandedForm(!isAuthenticatedFormComplete());
       }
     }
 
@@ -1490,9 +1418,7 @@
       const normalized = String(rawPres || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
       if (!normalized) return 0;
       if (/4\s*porciones/.test(normalized)) return 1000;
-
-      let grams = 0;
-      let matched = false;
+      let grams = 0, matched = false;
       const rx = /(\d+(?:[.,]\d+)?)\s*(kg|k|grs|gms|g|ml)\b/gi;
       let m;
       while ((m = rx.exec(normalized)) !== null) {
@@ -1503,7 +1429,6 @@
         grams += (unit === 'kg' || unit === 'k') ? val * 1000 : val;
       }
       if (matched) return grams;
-
       const num = normalized.match(/(\d+(?:[.,]\d+)?)/);
       return num ? (parseFloat(num[1].replace(',', '.')) || 0) : 0;
     }
@@ -1511,9 +1436,7 @@
     function getCartWeightKg() {
       const grams = cart.reduce((sum, it) => {
         const qty = Number(it.qty) || 1;
-        const g = (typeof it.pesoGramos === 'number' && it.pesoGramos > 0)
-          ? it.pesoGramos
-          : parsePresentationWeightGrams(it.presentacion);
+        const g = (typeof it.pesoGramos === 'number' && it.pesoGramos > 0) ? it.pesoGramos : parsePresentationWeightGrams(it.presentacion);
         return sum + (qty * g);
       }, 0);
       return grams / 1000;
@@ -1533,22 +1456,13 @@
 
     function computeShippingQuote() {
       shippingBlockedReason = '';
-      if (modality === 'RETIRO_LABORATORIO') {
-        shippingCost = 0;
-        return;
-      }
-      if (!selectedZone) {
-        shippingCost = 0;
-        return;
-      }
-
+      if (modality === 'RETIRO_LABORATORIO' || !selectedZone) { shippingCost = 0; return; }
       const dow = getTargetDeliveryDayOfWeek();
       if (dow === 6 && selectedZone.saturdayEnabled === false) {
         shippingCost = 0;
         shippingBlockedReason = 'Repartico no tiene habilitada la programación en sábado para este comercio. Puedes elegir Retiro en Ikigai.';
         return;
       }
-
       const weightKg = getCartWeightKg();
       const p2 = Number(selectedZone.precio2kg) || Number(selectedZone.costo) || 0;
       const p4 = Number(selectedZone.precio4kg) || (p2 + 565);
@@ -1556,29 +1470,20 @@
       const step = Number(selectedZone.saltoKgExtra) || 565;
 
       let base = p2;
-      if (weightKg <= 2.0) {
-        base = p2;
-      } else if (weightKg <= 4.0) {
-        base = p4;
-      } else if (weightKg <= 6.0) {
-        base = p6;
-      } else {
-        base = p6 + (Math.ceil(weightKg - 6.0) * step);
-      }
+      if (weightKg <= 2.0) base = p2;
+      else if (weightKg <= 4.0) base = p4;
+      else if (weightKg <= 6.0) base = p6;
+      else base = p6 + (Math.ceil(weightKg - 6.0) * step);
 
       let factor = 1;
-      if (dow === 0) {
-        factor = Number(selectedZone.factorDomingo) > 0 ? Number(selectedZone.factorDomingo) : 1.15;
-      } else if (dow === 6 && selectedZone.saturdayEnabled === true) {
-        factor = Number(selectedZone.factorSabado) > 0 ? Number(selectedZone.factorSabado) : 1;
-      }
+      if (dow === 0) factor = Number(selectedZone.factorDomingo) > 0 ? Number(selectedZone.factorDomingo) : 1.15;
+      else if (dow === 6 && selectedZone.saturdayEnabled === true) factor = Number(selectedZone.factorSabado) > 0 ? Number(selectedZone.factorSabado) : 1;
 
       shippingCost = Math.round(base * factor);
     }
 
     function toggleChkFactura() {
-      const active = document.getElementById('chkRequiereFactura').checked;
-      document.getElementById('chkFacturaFields').classList.toggle('visible', active);
+      document.getElementById('chkFacturaFields').classList.toggle('visible', document.getElementById('chkRequiereFactura').checked);
       refreshCompactSummary();
     }
 
@@ -1587,15 +1492,12 @@
       const input = document.getElementById('chkNumeroCedula');
       const label = document.getElementById('chkCedulaLabel');
       const hint = document.getElementById('chkCedulaHint');
-
       if (tipo === 'JURIDICA') {
-        input.maxLength = 10;
-        input.placeholder = 'Ej: 3101123456 (sin guiones)';
+        input.maxLength = 10; input.placeholder = 'Ej: 3101123456 (sin guiones)';
         label.textContent = 'Número de Cédula Jurídica (10 dígitos) *';
         hint.textContent = 'Ingresa exactamente 10 números, sin espacios ni guiones.';
       } else {
-        input.maxLength = 9;
-        input.placeholder = 'Ej: 101110222 (sin guiones)';
+        input.maxLength = 9; input.placeholder = 'Ej: 101110222 (sin guiones)';
         label.textContent = 'Número de Cédula Física (9 dígitos) *';
         hint.textContent = 'Ingresa exactamente 9 números, sin espacios ni guiones.';
         if (input.value.length > 9) input.value = input.value.slice(0, 9);
@@ -1621,34 +1523,24 @@
           deliveryWindow = data.deliveryWindow || null;
           if (deliveryWindow) {
             document.getElementById('deliveryWindowHint').textContent =
-              `Próxima entrega: ${deliveryWindow.etiqueta}. ${deliveryWindow.corteInfo}`;
+              `Próxima entrega: ${formatDeliveryLabel(deliveryWindow)}. ${deliveryWindow.corteInfo}`;
           }
           populateProvincias();
         }
-      } catch (e) {
-        console.error("Error cargando zonas:", e);
-      }
+      } catch (e) { console.error("Error cargando zonas:", e); }
 
-      if (currentToken) {
-        await loadAuthenticatedProfile(currentToken);
-      } else {
-        setDetailsVisibility(false, false);
-      }
+      if (currentToken) await loadAuthenticatedProfile(currentToken);
+      else setDetailsVisibility(false, false);
 
       hideLoading();
     }
 
     function initMap() {
       if (mapInitialized) return;
-      const defaultLat = 9.9281;
-      const defaultLng = -84.0907;
-      map = L.map('checkoutMap').setView([defaultLat, defaultLng], 12);
+      map = L.map('checkoutMap').setView([9.9281, -84.0907], 12);
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap' }).addTo(map);
-      marker = L.marker([defaultLat, defaultLng], { draggable: true }).addTo(map);
-      marker.on('dragend', () => {
-        const pos = marker.getLatLng();
-        setMapPosition(pos.lat, pos.lng, 16, true);
-      });
+      marker = L.marker([9.9281, -84.0907], { draggable: true }).addTo(map);
+      marker.on('dragend', () => { const pos = marker.getLatLng(); setMapPosition(pos.lat, pos.lng, 16, true); });
       map.on('click', (e) => setMapPosition(e.latlng.lat, e.latlng.lng, 16, true));
       mapInitialized = true;
     }
@@ -1657,7 +1549,6 @@
       const labelEl = document.getElementById('mapCoordLabel');
       const previewEl = document.getElementById('overlayAddressPreview');
       labelEl.innerHTML = `<strong>✓ Ubicación fijada en el mapa:</strong> ${lat.toFixed(5)}, ${lng.toFixed(5)}<br><span style="color: var(--text-muted);">Obteniendo dirección del mapa...</span>`;
-
       try {
         const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&accept-language=es`);
         const data = await res.json();
@@ -1665,13 +1556,8 @@
           const a = data.address;
           const parts = [a.road || a.neighbourhood || a.suburb || '', a.city_district || a.town || a.village || a.city || a.county || '', a.state || ''].filter(Boolean);
           lastMapAddress = parts.length > 0 ? parts.join(', ') : (data.display_name || '');
-        } else {
-          lastMapAddress = 'Dirección no disponible para este punto';
-        }
-      } catch (e) {
-        lastMapAddress = 'No se pudo consultar la dirección del mapa';
-      }
-
+        } else lastMapAddress = 'Dirección no disponible para este punto';
+      } catch (e) { lastMapAddress = 'No se pudo consultar la dirección del mapa'; }
       updateLocationSummary();
       if (previewEl && !document.getElementById('mapChoiceOverlay').classList.contains('hidden')) {
         previewEl.innerHTML = `<strong>Punto actual en el mapa</strong>${lastMapAddress}<br><span style="color:var(--text-muted); font-size:0.75rem;">Coords: ${lat.toFixed(5)}, ${lng.toFixed(5)}</span>`;
@@ -1682,48 +1568,36 @@
       const labelEl = document.getElementById('mapCoordLabel');
       if (currentLat !== null && currentLng !== null) {
         labelEl.innerHTML = `<strong>✓ Ubicación fijada en el mapa:</strong> ${currentLat.toFixed(5)}, ${currentLng.toFixed(5)}` + (lastMapAddress ? `<br><span style="color:#cfd5dc;">${lastMapAddress}</span>` : '');
-      } else {
-        labelEl.innerHTML = `<strong>Sin punto en el mapa (opcional).</strong> Si lo prefieres, te asistimos por WhatsApp.`;
-      }
+      } else labelEl.innerHTML = `<strong>Sin punto en el mapa (opcional).</strong> Si lo prefieres, te asistimos por WhatsApp.`;
     }
 
     function openMapChoiceOverlay() {
       setManualMapSearchEnabled(false);
-
       const overlay = document.getElementById('mapChoiceOverlay');
       const titleEl = document.getElementById('overlayTitle');
       const descEl = document.getElementById('overlayDesc');
       const previewEl = document.getElementById('overlayAddressPreview');
       const keepBtn = document.getElementById('btnKeepLocation');
       const gpsBtn = document.getElementById('btnUseGps');
-
       if (currentLat !== null && currentLng !== null) {
         titleEl.textContent = 'Tu ubicación guardada';
         descEl.textContent = 'Confirma si este punto sigue siendo correcto o elige cómo actualizarlo:';
         previewEl.style.display = 'block';
         previewEl.innerHTML = `<strong>Punto actual en el mapa</strong>${lastMapAddress || 'Consultando dirección del mapa...'}<br><span style="color:var(--text-muted); font-size:0.75rem;">Coords: ${currentLat.toFixed(5)}, ${currentLng.toFixed(5)}</span>`;
-        keepBtn.style.display = 'inline-flex';
-        keepBtn.textContent = '✓ Conservar Ubicación Guardada';
-        gpsBtn.className = 'btn-outline';
-        gpsBtn.textContent = '📍 Actualizar con mi Ubicación Actual';
+        keepBtn.style.display = 'inline-flex'; keepBtn.textContent = '✓ Conservar Ubicación Guardada';
+        gpsBtn.className = 'btn-outline'; gpsBtn.textContent = '📍 Actualizar con mi Ubicación Actual';
       } else {
         titleEl.textContent = '¿Cómo prefieres indicar tu ubicación?';
         descEl.textContent = 'Este paso es opcional. Puedes usar tu ubicación actual, buscar manualmente o continuar sin marcar el mapa.';
-        previewEl.style.display = 'none';
-        keepBtn.style.display = 'none';
-        gpsBtn.className = 'btn-gold';
-        gpsBtn.textContent = '📍 Usar mi Ubicación Actual';
+        previewEl.style.display = 'none'; keepBtn.style.display = 'none';
+        gpsBtn.className = 'btn-gold'; gpsBtn.textContent = '📍 Usar mi Ubicación Actual';
       }
       overlay.classList.remove('hidden');
     }
 
     function setMapPosition(lat, lng, zoom = 16, closeOverlay = false) {
-      currentLat = lat;
-      currentLng = lng;
-      if (marker && map) {
-        marker.setLatLng([lat, lng]);
-        map.setView([lat, lng], zoom);
-      }
+      currentLat = lat; currentLng = lng;
+      if (marker && map) { marker.setLatLng([lat, lng]); map.setView([lat, lng], zoom); }
       document.getElementById('chkMapsUrl').value = `https://www.google.com/maps?q=${lat.toFixed(6)},${lng.toFixed(6)}`;
       if (closeOverlay) document.getElementById('mapChoiceOverlay').classList.add('hidden');
       reverseGeocode(lat, lng);
@@ -1732,24 +1606,15 @@
     function dismissMapOverlay(enableManualSearch = false) {
       document.getElementById('mapChoiceOverlay').classList.add('hidden');
       setManualMapSearchEnabled(enableManualSearch);
-      if (enableManualSearch) {
-        setTimeout(() => document.getElementById('mapSearchInput').focus(), 100);
-      }
+      if (enableManualSearch) setTimeout(() => document.getElementById('mapSearchInput').focus(), 100);
     }
 
     function useGpsOnCheckout() {
       setManualMapSearchEnabled(false);
-      if (!navigator.geolocation) {
-        alert("Tu navegador no soporta geolocalización. Usa la búsqueda manual.");
-        dismissMapOverlay(true);
-        return;
-      }
+      if (!navigator.geolocation) { alert("Tu navegador no soporta geolocalización. Usa la búsqueda manual."); dismissMapOverlay(true); return; }
       navigator.geolocation.getCurrentPosition(
         (pos) => setMapPosition(pos.coords.latitude, pos.coords.longitude, 17, true),
-        () => {
-          alert("No pudimos obtener tu ubicación actual. Puedes buscar manualmente en el mapa.");
-          dismissMapOverlay(true);
-        },
+        () => { alert("No pudimos obtener tu ubicación actual. Puedes buscar manualmente en el mapa."); dismissMapOverlay(true); },
         { enableHighAccuracy: true, timeout: 10000 }
       );
     }
@@ -1758,78 +1623,56 @@
       const q = document.getElementById('mapSearchInput').value.trim();
       if (!q) return;
       document.getElementById('mapChoiceOverlay').classList.add('hidden');
-
       try {
         const photonRes = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q + ' Costa Rica')}&limit=1`);
         const photonData = await photonRes.json();
         if (photonData.features && photonData.features.length > 0) {
           const [lng, lat] = photonData.features[0].geometry.coordinates;
-          setMapPosition(lat, lng, 16, true);
-          return;
+          setMapPosition(lat, lng, 16, true); return;
         }
       } catch (e) {}
-
       try {
         const nomRes = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(q + ', Costa Rica')}&limit=1`);
         const nomData = await nomRes.json();
-        if (nomData && nomData.length > 0) {
-          setMapPosition(parseFloat(nomData[0].lat), parseFloat(nomData[0].lon), 16, true);
-          return;
-        }
+        if (nomData && nomData.length > 0) { setMapPosition(parseFloat(nomData[0].lat), parseFloat(nomData[0].lon), 16, true); return; }
       } catch (e) {}
-
       alert("No encontramos ese lugar exacto. Mueve el pin manualmente en el mapa o ingresa las señas exactas.");
     }
 
     function populateProvincias() {
       const provSelect = document.getElementById('chkProvincia');
       const provs = [...new Set(zones.map(z => z.provincia))];
-      provSelect.innerHTML = `<option value="">Selecciona provincia...</option>` +
-        provs.map(p => `<option value="${p}">${p}</option>`).join('');
+      provSelect.innerHTML = `<option value="">Selecciona provincia...</option>` + provs.map(p => `<option value="${p}">${p}</option>`).join('');
     }
-
     function onProvinciaChange() {
       const prov = document.getElementById('chkProvincia').value;
       const cantSelect = document.getElementById('chkCanton');
       const cantones = [...new Set(zones.filter(z => z.provincia === prov).map(z => z.canton))];
-      cantSelect.innerHTML = `<option value="">Selecciona cantón...</option>` +
-        cantones.map(c => `<option value="${c}">${c}</option>`).join('');
+      cantSelect.innerHTML = `<option value="">Selecciona cantón...</option>` + cantones.map(c => `<option value="${c}">${c}</option>`).join('');
       document.getElementById('chkDistrito').innerHTML = `<option value="">Selecciona distrito...</option>`;
-      selectedZone = null;
-      shippingCost = 0;
+      selectedZone = null; shippingCost = 0;
       document.getElementById('shippingCoverageMsg').className = 'status-msg';
-      refreshCompactSummary();
-      renderSummary();
+      refreshCompactSummary(); renderSummary();
     }
-
     function onCantonChange() {
       const prov = document.getElementById('chkProvincia').value;
       const cant = document.getElementById('chkCanton').value;
       const distSelect = document.getElementById('chkDistrito');
       const matches = zones.filter(z => z.provincia === prov && z.canton === cant);
-      distSelect.innerHTML = `<option value="">Selecciona distrito...</option>` +
-        matches.map((m, idx) => `<option value="${m.distrito || cant}" data-zone-idx="${idx}">${m.distrito || cant}</option>`).join('');
-      selectedZone = null;
-      shippingCost = 0;
+      distSelect.innerHTML = `<option value="">Selecciona distrito...</option>` + matches.map((m, idx) => `<option value="${m.distrito || cant}" data-zone-idx="${idx}">${m.distrito || cant}</option>`).join('');
+      selectedZone = null; shippingCost = 0;
       document.getElementById('shippingCoverageMsg').className = 'status-msg';
-      refreshCompactSummary();
-      renderSummary();
+      refreshCompactSummary(); renderSummary();
     }
-
     function onDistritoChange() {
       const prov = document.getElementById('chkProvincia').value;
       const cant = document.getElementById('chkCanton').value;
       const dist = document.getElementById('chkDistrito').value;
       selectedZone = zones.find(z => z.provincia === prov && z.canton === cant && (z.distrito || z.canton) === dist) || null;
       computeShippingQuote();
-
-      if (shippingBlockedReason) {
-        showMsg('shippingCoverageMsg', 'error', shippingBlockedReason);
-      } else {
-        document.getElementById('shippingCoverageMsg').className = 'status-msg';
-      }
-      refreshCompactSummary();
-      renderSummary();
+      if (shippingBlockedReason) showMsg('shippingCoverageMsg', 'error', shippingBlockedReason);
+      else document.getElementById('shippingCoverageMsg').className = 'status-msg';
+      refreshCompactSummary(); renderSummary();
     }
 
     function setModality(mod) {
@@ -1839,101 +1682,55 @@
       document.getElementById('deliveryFieldsBlock').style.display = mod === 'DELIVERY' ? 'block' : 'none';
       document.getElementById('pickupInfoBlock').style.display = mod === 'RETIRO_LABORATORIO' ? 'block' : 'none';
       if (mod === 'DELIVERY' && map) setTimeout(() => map.invalidateSize(), 150);
-      computeShippingQuote();
-      refreshCompactSummary();
-      renderSummary();
+      computeShippingQuote(); refreshCompactSummary(); renderSummary();
     }
 
     function toggleCondominioField() {
-      const checked = document.getElementById('chkEsCondominio').checked;
-      document.getElementById('condominioNameGroup').style.display = checked ? 'block' : 'none';
+      document.getElementById('condominioNameGroup').style.display = document.getElementById('chkEsCondominio').checked ? 'block' : 'none';
       refreshCompactSummary();
     }
 
     async function requestOTP() {
       const telefono = document.getElementById('otpPhone').value.trim();
       const email = document.getElementById('otpEmail').value.trim();
-      if (!telefono) {
-        showMsg('otpStatusMsg', 'error', 'Por favor ingresa tu número de teléfono.');
-        return;
-      }
+      if (!telefono) { showMsg('otpStatusMsg', 'error', 'Por favor ingresa tu número de teléfono.'); return; }
       showMsg('otpStatusMsg', 'info', 'Enviando solicitud...');
       try {
-        const res = await fetch(API_URL, {
-          method: 'POST',
-          body: JSON.stringify({ action: 'requestOTP', telefono, email })
-        });
+        const res = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: 'requestOTP', telefono, email }) });
         const data = await res.json();
-        if (data.status === 'need_email') {
-          document.getElementById('newUserEmailSection').style.display = 'block';
-          showMsg('otpStatusMsg', 'info', 'Ingresa tu correo electrónico en el campo superior para enviarte el código.');
-        } else if (data.status === 'success') {
-          document.getElementById('otpVerifySection').style.display = 'block';
-          showMsg('otpStatusMsg', 'success', data.message);
-        } else {
-          showMsg('otpStatusMsg', 'error', data.message || 'No se pudo enviar el código.');
-        }
-      } catch (e) {
-        showMsg('otpStatusMsg', 'error', 'Error de conexión. Intenta nuevamente.');
-      }
+        if (data.status === 'need_email') { document.getElementById('newUserEmailSection').style.display = 'block'; showMsg('otpStatusMsg', 'info', 'Ingresa tu correo electrónico en el campo superior para enviarte el código.'); }
+        else if (data.status === 'success') { document.getElementById('otpVerifySection').style.display = 'block'; showMsg('otpStatusMsg', 'success', data.message); }
+        else showMsg('otpStatusMsg', 'error', data.message || 'No se pudo enviar el código.');
+      } catch (e) { showMsg('otpStatusMsg', 'error', 'Error de conexión. Intenta nuevamente.'); }
     }
 
     async function verifyOTP() {
       const telefono = document.getElementById('otpPhone').value.trim();
       const otp = document.getElementById('otpCode').value.trim();
       const email = document.getElementById('otpEmail').value.trim();
-      if (!otp) {
-        showMsg('otpStatusMsg', 'error', 'Ingresa el código de 6 dígitos.');
-        return;
-      }
+      if (!otp) { showMsg('otpStatusMsg', 'error', 'Ingresa el código de 6 dígitos.'); return; }
       showLoading("Verificando tu código...");
       try {
-        const res = await fetch(API_URL, {
-          method: 'POST',
-          body: JSON.stringify({ action: 'verifyOTP', telefono, otp, email })
-        });
+        const res = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: 'verifyOTP', telefono, otp, email }) });
         const data = await res.json();
         hideLoading();
         if (data.status === 'success') {
-          currentToken = data.token;
-          localStorage.setItem('ikigai_token', data.token);
+          currentToken = data.token; localStorage.setItem('ikigai_token', data.token);
           const p = data.profile || {};
-          if (!p.nombre || !p.apellidos || !p.provincia) {
-            window.location.href = 'perfil.html?onboarding=1&from=checkout';
-            return;
-          }
-          guestMode = false;
-          applyProfileToCheckout(p);
-          setDetailsVisibility(true, false);
+          if (!p.nombre || !p.apellidos || !p.provincia) { window.location.href = 'perfil.html?onboarding=1&from=checkout'; return; }
+          guestMode = false; applyProfileToCheckout(p); setDetailsVisibility(true, false);
           showMsg('otpStatusMsg', 'success', '¡Sesión iniciada correctamente!');
-        } else {
-          showMsg('otpStatusMsg', 'error', data.message || 'Código inválido.');
-        }
-      } catch (e) {
-        hideLoading();
-        showMsg('otpStatusMsg', 'error', 'Error al verificar el código.');
-      }
+        } else showMsg('otpStatusMsg', 'error', data.message || 'Código inválido.');
+      } catch (e) { hideLoading(); showMsg('otpStatusMsg', 'error', 'Error al verificar el código.'); }
     }
 
     async function loadAuthenticatedProfile(token) {
       try {
-        const res = await fetch(API_URL, {
-          method: 'POST',
-          body: JSON.stringify({ action: 'getProfile', token })
-        });
+        const res = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: 'getProfile', token }) });
         const data = await res.json();
-        if (data.status === 'success' && data.profile) {
-          guestMode = false;
-          applyProfileToCheckout(data.profile);
-          setDetailsVisibility(true, false);
-        } else {
-          localStorage.removeItem('ikigai_token');
-          currentToken = '';
-          setDetailsVisibility(false, false);
-        }
-      } catch (e) {
-        setDetailsVisibility(false, false);
-      }
+        if (data.status === 'success' && data.profile) { guestMode = false; applyProfileToCheckout(data.profile); setDetailsVisibility(true, false); }
+        else { localStorage.removeItem('ikigai_token'); currentToken = ''; setDetailsVisibility(false, false); }
+      } catch (e) { setDetailsVisibility(false, false); }
     }
 
     function applyProfileToCheckout(p) {
@@ -1945,62 +1742,33 @@
       document.getElementById('loggedBanner').style.display = 'flex';
       document.getElementById('loggedUserName').textContent = `✓ ${[p.nombre, p.apellidos].filter(Boolean).join(' ') || 'Cliente Verificado'}`;
       document.getElementById('loggedUserEmail').textContent = p.email || '';
-
       document.getElementById('chkNombre').value = p.nombre || '';
       document.getElementById('chkApellidos').value = p.apellidos || '';
       document.getElementById('chkTelefono').value = p.telefono || '';
       document.getElementById('chkEmail').value = p.email || '';
-
       if (p.provincia) {
-        document.getElementById('chkProvincia').value = p.provincia;
-        onProvinciaChange();
-        if (p.canton) {
-          document.getElementById('chkCanton').value = p.canton;
-          onCantonChange();
-          if (p.distrito) {
-            document.getElementById('chkDistrito').value = p.distrito;
-            onDistritoChange();
-          }
-        }
+        document.getElementById('chkProvincia').value = p.provincia; onProvinciaChange();
+        if (p.canton) { document.getElementById('chkCanton').value = p.canton; onCantonChange(); if (p.distrito) { document.getElementById('chkDistrito').value = p.distrito; onDistritoChange(); } }
       }
-
-      document.getElementById('chkEsCondominio').checked = !!p.esCondominio;
-      toggleCondominioField();
+      document.getElementById('chkEsCondominio').checked = !!p.esCondominio; toggleCondominioField();
       document.getElementById('chkCondominioCasa').value = p.condominioCasa || '';
       document.getElementById('chkSenas').value = p.senas || '';
-
       if (p.mapsUrl) {
         document.getElementById('chkMapsUrl').value = p.mapsUrl;
         const m = p.mapsUrl.match(/q=(-?\d+\.\d+),(-?\d+\.\d+)/);
-        if (m) {
-          setManualMapSearchEnabled(false);
-          setMapPosition(parseFloat(m[1]), parseFloat(m[2]), 16, true);
-        }
-      } else {
-        updateLocationSummary();
-      }
-
+        if (m) { setManualMapSearchEnabled(false); setMapPosition(parseFloat(m[1]), parseFloat(m[2]), 16, true); }
+      } else updateLocationSummary();
       setModality(p.modalidadDefault === 'RETIRO_LABORATORIO' ? 'RETIRO_LABORATORIO' : 'DELIVERY');
-
       const hasBillingData = !!p.requiereFactura;
       document.getElementById('chkRequiereFactura').checked = hasBillingData;
-      if (p.tipoCedula) {
-        document.getElementById('chkTipoCedula').value = p.tipoCedula === 'JURIDICA' ? 'JURIDICA' : 'FISICA';
-      }
+      if (p.tipoCedula) document.getElementById('chkTipoCedula').value = p.tipoCedula === 'JURIDICA' ? 'JURIDICA' : 'FISICA';
       onChkTipoCedulaChange();
       if (p.numeroCedula) document.getElementById('chkNumeroCedula').value = String(p.numeroCedula).replace(/\D/g, '');
-      if (p.emailFactura) {
-        document.getElementById('chkEmailFactura').value = p.emailFactura;
-        document.getElementById('chkEmailFacturaConfirm').value = p.emailFactura;
-      }
-      toggleChkFactura();
-      refreshCompactSummary();
+      if (p.emailFactura) { document.getElementById('chkEmailFactura').value = p.emailFactura; document.getElementById('chkEmailFacturaConfirm').value = p.emailFactura; }
+      toggleChkFactura(); refreshCompactSummary();
     }
 
-    function logoutSession() {
-      localStorage.removeItem('ikigai_token');
-      window.location.reload();
-    }
+    function logoutSession() { localStorage.removeItem('ikigai_token'); window.location.reload(); }
 
     async function applyCode() {
       const code = document.getElementById('promoCodeInput').value.trim().toUpperCase();
@@ -2009,109 +1777,58 @@
       try {
         const res = await fetch(`${API_URL}?action=validateCode&code=${encodeURIComponent(code)}`);
         const data = await res.json();
-        if (data.status === 'success') {
-          appliedCode = data.codeData;
-          showMsg('promoStatusMsg', 'success', `Código "${appliedCode.codigo}" aplicado.`);
-          renderSummary();
-        } else {
-          appliedCode = null;
-          showMsg('promoStatusMsg', 'error', data.message || 'Código no válido.');
-          renderSummary();
-        }
-      } catch (e) {
-        showMsg('promoStatusMsg', 'error', 'No se pudo validar el código.');
-      }
+        if (data.status === 'success') { appliedCode = data.codeData; showMsg('promoStatusMsg', 'success', `Código "${appliedCode.codigo}" aplicado.`); renderSummary(); }
+        else { appliedCode = null; showMsg('promoStatusMsg', 'error', data.message || 'Código no válido.'); renderSummary(); }
+      } catch (e) { showMsg('promoStatusMsg', 'error', 'No se pudo validar el código.'); }
     }
 
     function renderSummary() {
       const container = document.getElementById('summaryItemsContainer');
-      if (cart.length === 0) {
-        container.innerHTML = `<p style="color: var(--text-muted); font-size: 0.88rem;">Tu carrito está vacío.</p>`;
-      } else {
-        container.innerHTML = cart.map(it => `
-          <div class="summary-item">
-            <span>${it.qty}x ${it.nombre}</span>
-            <span>${(it.qty * Number(it.precio)).toLocaleString('es-CR')}</span>
-          </div>
-        `).join('');
-      }
+      if (cart.length === 0) container.innerHTML = `<p style="color: var(--text-muted); font-size: 0.88rem;">Tu carrito está vacío.</p>`;
+      else container.innerHTML = cart.map(it => `<div class="summary-item"><span>${it.qty}x ${it.nombre}</span><span>${(it.qty * Number(it.precio)).toLocaleString('es-CR')}</span></div>`).join('');
 
       computeShippingQuote();
-
       const subtotal = cart.reduce((s, it) => s + (it.qty * Number(it.precio)), 0);
       const env = modality === 'RETIRO_LABORATORIO' ? 0 : shippingCost;
       const baseTotal = subtotal + env;
 
       let discount = 0;
       if (appliedCode) {
-        if (appliedCode.modoValor === 'PORCENTAJE') {
-          discount = Math.round(subtotal * (appliedCode.valorInicial / 100));
-        } else {
-          discount = Math.min(appliedCode.saldoDisponible, baseTotal);
-        }
+        if (appliedCode.modoValor === 'PORCENTAJE') discount = Math.round(subtotal * (appliedCode.valorInicial / 100));
+        else discount = Math.min(appliedCode.saldoDisponible, baseTotal);
       }
 
       const grand = Math.max(0, baseTotal - discount);
-
       document.getElementById('summarySubtotal').textContent = subtotal.toLocaleString('es-CR');
-      document.getElementById('summaryShippingLabel').textContent =
-        modality === 'RETIRO_LABORATORIO' ? 'Retiro en Ikigai' : 'Envío';
-      document.getElementById('summaryShipping').textContent =
-        modality === 'RETIRO_LABORATORIO'
-          ? '0'
-          : (shippingBlockedReason ? 'No disponible' : (env > 0 ? env.toLocaleString('es-CR') : 'Selecciona zona'));
+      document.getElementById('summaryShippingLabel').textContent = modality === 'RETIRO_LABORATORIO' ? 'Retiro en Ikigai' : 'Envío';
+      document.getElementById('summaryShipping').textContent = modality === 'RETIRO_LABORATORIO' ? '0' : (shippingBlockedReason ? 'No disponible' : (env > 0 ? env.toLocaleString('es-CR') : 'Selecciona zona'));
       document.getElementById('summaryDiscountRow').style.display = discount > 0 ? 'flex' : 'none';
       document.getElementById('summaryDiscount').textContent = `-${discount.toLocaleString('es-CR')}`;
       document.getElementById('summaryTotal').textContent = grand.toLocaleString('es-CR');
     }
 
     async function submitOrder() {
-      if (cart.length === 0) {
-        showMsg('orderStatusMsg', 'error', 'Tu carrito está vacío.');
-        return;
-      }
-
-      if (!currentToken && !guestMode) {
-        showMsg('orderStatusMsg', 'error', 'Primero inicia sesión o elige "Continuar como invitado" en el paso 1.');
-        return;
-      }
+      if (cart.length === 0) { showMsg('orderStatusMsg', 'error', 'Tu carrito está vacío.'); return; }
+      if (!currentToken && !guestMode) { showMsg('orderStatusMsg', 'error', 'Primero inicia sesión o elige "Continuar como invitado" en el paso 1.'); return; }
 
       const nombre = document.getElementById('chkNombre').value.trim();
       const apellidos = document.getElementById('chkApellidos').value.trim();
       const telefono = document.getElementById('chkTelefono').value.trim();
       const email = document.getElementById('chkEmail').value.trim();
 
-      if (!nombre || !apellidos || !telefono || !email) {
-        if (currentToken && !formExpanded) toggleExpandedForm(true);
-        showMsg('orderStatusMsg', 'error', 'Completa todos tus datos de contacto.');
-        return;
-      }
+      if (!nombre || !apellidos || !telefono || !email) { if (currentToken && !formExpanded) toggleExpandedForm(true); showMsg('orderStatusMsg', 'error', 'Completa todos tus datos de contacto.'); return; }
 
       const requiereFactura = document.getElementById('chkRequiereFactura').checked;
       let tipoCedula = '', numeroCedula = '', emailFactura = '';
-
       if (requiereFactura) {
         tipoCedula = document.getElementById('chkTipoCedula').value;
         numeroCedula = document.getElementById('chkNumeroCedula').value.replace(/\D/g, '');
         emailFactura = document.getElementById('chkEmailFactura').value.trim().toLowerCase();
         const emailFacturaConfirm = document.getElementById('chkEmailFacturaConfirm').value.trim().toLowerCase();
-
         const expectedDigits = (tipoCedula === 'JURIDICA') ? 10 : 9;
-        if (numeroCedula.length !== expectedDigits) {
-          if (currentToken && !formExpanded) toggleExpandedForm(true);
-          showMsg('orderStatusMsg', 'error', tipoCedula === 'JURIDICA' ? 'La Cédula Jurídica debe contener exactamente 10 dígitos numéricos.' : 'La Cédula Física debe contener exactamente 9 dígitos numéricos.');
-          return;
-        }
-        if (!emailFactura || !emailFactura.includes('@')) {
-          if (currentToken && !formExpanded) toggleExpandedForm(true);
-          showMsg('orderStatusMsg', 'error', 'Ingresa un correo electrónico válido para la factura electrónica.');
-          return;
-        }
-        if (emailFactura !== emailFacturaConfirm) {
-          if (currentToken && !formExpanded) toggleExpandedForm(true);
-          showMsg('orderStatusMsg', 'error', 'Los correos electrónicos de facturación no coinciden. Verifícalos por favor.');
-          return;
-        }
+        if (numeroCedula.length !== expectedDigits) { if (currentToken && !formExpanded) toggleExpandedForm(true); showMsg('orderStatusMsg', 'error', tipoCedula === 'JURIDICA' ? 'La Cédula Jurídica debe contener exactamente 10 dígitos numéricos.' : 'La Cédula Física debe contener exactamente 9 dígitos numéricos.'); return; }
+        if (!emailFactura || !emailFactura.includes('@')) { if (currentToken && !formExpanded) toggleExpandedForm(true); showMsg('orderStatusMsg', 'error', 'Ingresa un correo electrónico válido para la factura electrónica.'); return; }
+        if (emailFactura !== emailFacturaConfirm) { if (currentToken && !formExpanded) toggleExpandedForm(true); showMsg('orderStatusMsg', 'error', 'Los correos electrónicos de facturación no coinciden. Verifícalos por favor.'); return; }
       }
 
       const payload = {
@@ -2123,18 +1840,11 @@
         fechaEntregaISO: deliveryWindow ? deliveryWindow.fechaISO : '',
         items: cart,
         codigoPromocional: appliedCode ? appliedCode.codigo : '',
-        requiereFactura,
-        tipoCedula,
-        numeroCedula,
-        emailFactura
+        requiereFactura, tipoCedula, numeroCedula, emailFactura
       };
 
       if (modality === 'DELIVERY') {
-        if (shippingBlockedReason) {
-          if (currentToken && !formExpanded) toggleExpandedForm(true);
-          showMsg('orderStatusMsg', 'error', shippingBlockedReason);
-          return;
-        }
+        if (shippingBlockedReason) { if (currentToken && !formExpanded) toggleExpandedForm(true); showMsg('orderStatusMsg', 'error', shippingBlockedReason); return; }
         const provincia = document.getElementById('chkProvincia').value;
         const canton = document.getElementById('chkCanton').value;
         const distrito = document.getElementById('chkDistrito').value;
@@ -2142,49 +1852,33 @@
         const condominioCasa = document.getElementById('chkCondominioCasa').value.trim();
         const senas = document.getElementById('chkSenas').value.trim();
         const mapsUrl = document.getElementById('chkMapsUrl').value.trim();
-
-        if (!provincia || !canton || !senas) {
-          if (currentToken && !formExpanded) toggleExpandedForm(true);
-          showMsg('orderStatusMsg', 'error', 'Completa tu provincia, cantón y señas exactas.');
-          return;
-        }
-        if (esCondominio && !condominioCasa) {
-          if (currentToken && !formExpanded) toggleExpandedForm(true);
-          showMsg('orderStatusMsg', 'error', 'Indica el nombre del condominio y número de casa o apartamento.');
-          return;
-        }
-
+        if (!provincia || !canton || !senas) { if (currentToken && !formExpanded) toggleExpandedForm(true); showMsg('orderStatusMsg', 'error', 'Completa tu provincia, cantón y señas exactas.'); return; }
+        if (esCondominio && !condominioCasa) { if (currentToken && !formExpanded) toggleExpandedForm(true); showMsg('orderStatusMsg', 'error', 'Indica el nombre del condominio y número de casa o apartamento.'); return; }
         Object.assign(payload, { provincia, canton, distrito, esCondominio, condominioCasa, senas, mapsUrl, envio: shippingCost });
       }
 
       showLoading("Registrando tu pedido...");
       try {
-        const res = await fetch(API_URL, {
-          method: 'POST',
-          body: JSON.stringify(payload)
-        });
+        const res = await fetch(API_URL, { method: 'POST', body: JSON.stringify(payload) });
         const data = await res.json();
         hideLoading();
-
         if (data.status === 'success') {
           localStorage.removeItem('ikigai_cart');
           document.getElementById('checkoutMainView').style.display = 'none';
           document.getElementById('pageHeaderBlock').style.display = 'none';
           document.getElementById('confirmationView').style.display = 'block';
 
+          const confEntrega = data.fechaEntregaLegible
+            ? `${data.fechaEntregaLegible} (${data.fechaEntregaISO || ''})`
+            : data.diaEntrega;
+
           document.getElementById('confOrderId').textContent = data.orderId;
-          document.getElementById('confDeliveryDay').textContent = data.diaEntrega;
+          document.getElementById('confDeliveryDay').textContent = confEntrega;
           document.getElementById('confTotalAmount').textContent = `${Number(data.total).toLocaleString('es-CR')} colones`;
           document.getElementById('confUserEmail').textContent = email;
-
           window.scrollTo({ top: 0, behavior: 'smooth' });
-        } else {
-          showMsg('orderStatusMsg', 'error', data.message || 'No se pudo procesar tu pedido.');
-        }
-      } catch (e) {
-        hideLoading();
-        showMsg('orderStatusMsg', 'error', 'Error de conexión al registrar tu pedido.');
-      }
+        } else showMsg('orderStatusMsg', 'error', data.message || 'No se pudo procesar tu pedido.');
+      } catch (e) { hideLoading(); showMsg('orderStatusMsg', 'error', 'Error de conexión al registrar tu pedido.'); }
     }
 
     function copyText(text, btn) {
